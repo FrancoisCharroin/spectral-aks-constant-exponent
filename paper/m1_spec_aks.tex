@@ -1,0 +1,1427 @@
+\documentclass[10pt,letterpaper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[top=0.65in,bottom=0.67in,left=0.68in,right=0.68in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+
+\makeatletter
+\g@addto@macro\normalsize{%
+  \setlength\abovedisplayskip{4.5pt plus 1.5pt minus 1.5pt}%
+  \setlength\belowdisplayskip{4.5pt plus 1.5pt minus 1.5pt}%
+  \setlength\abovedisplayshortskip{3pt plus 1pt minus 1pt}%
+  \setlength\belowdisplayshortskip{3pt plus 1pt minus 1pt}%
+}
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.1ex plus -0.5ex minus -0.2ex}{0.9ex plus 0.2ex}{\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-1.5ex plus -0.4ex minus -0.2ex}{0.5ex plus 0.2ex}{\normalfont\normalsize\bfseries}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}{1.2ex plus 0.3ex minus -0.1ex}{-0.8em}{\normalfont\normalsize\bfseries}}
+\makeatother
+
+\setlist{topsep=2pt,itemsep=1pt,parsep=0pt}
+
+\newtheoremstyle{compactplain}{5pt}{5pt}{\itshape}{}{\bfseries}{.}{0.5em}{}
+\newtheoremstyle{compactremark}{4pt}{4pt}{\normalfont}{}{\itshape}{.}{0.5em}{}
+
+\theoremstyle{compactplain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{compactremark}
+\newtheorem{remark}[lemma]{Remark}
+
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\op}{op}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\spn}{span}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dbar}{\bar{d}}
+\newcommand{\Csp}{C_{\mathrm{sp}}}
+\newcommand{\Cvar}{C_{\mathrm{var}}^{\mathrm{cf}}}
+\newcommand{\mlb}{m_{\mathrm{lb}}}
+\newcommand{\msub}{m_{\mathrm{sub}}}
+\newcommand{\Wsh}{W_{\mathrm{sh}}}
+\newcommand{\lmaxp}{\lambda_{\max}^\perp}
+\newcommand{\lminp}{\lambda_{\min}^\perp}
+\newcommand{\Lbox}{\Lambda_{\mathrm{box}}}
+\newcommand{\Esyn}{E_{\mathrm{syn}}}
+\newcommand{\Lsyn}{L_{\mathrm{syn}}}
+\newcommand{\cpoly}{c_r^{\mathrm{poly}}}
+\newcommand{\lean}[1]{\texttt{\scriptsize #1}}
+
+\hypersetup{
+  pdftitle={Constant-Exponent One-Sided Spectral Almost-Regular Induced Subgraphs: Classical Second Eigenvalue and Bounded Positive Excess Rank},
+  pdfauthor={Francois Charroin}
+}
+
+\title{\vspace{-1.2em}\Large\bfseries Constant-Exponent One-Sided Spectral Almost-Regular Induced Subgraphs:\\[2pt]
+\large\normalfont Classical $\lambda_2(A)$ Without Centered Projection and Bounded Positive Excess Rank $\lambda_{r+1}(A)$}
+
+\author{Fran\c{c}ois Charroin}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\vspace{-0.6em}
+
+\begin{abstract}
+\noindent We establish a three-part spectral theory of large $(1+\eps)$-nearly regular induced subgraphs in finite simple $0/1$ graphs, strictly superseding the $\eps/\ln(1/\eps)$ unilateral spectral bound of our earlier working draft~\cite{Cha26sp} and standing as the flagship spectral pillar alongside our companion manuscripts~\cite{Cha26,Cha26ub,Cha26hyp}.
+
+First (Theorem~\ref{thm:unilateral}), under the strictly one-sided centered spectral cap $\lambda_{\max}(P_n A P_n)\le\Lambda$ (imposing no constraint on negative eigenvalues, regularity, cut discrepancy, or $4$-cycle counts), a five-line Shifted CND Scale-Transfer Inequality combined with \emph{Decoupled-Budget Shifted Saturated Peeling} collapses the dense exponent in $p^{E}n$ from $\Theta(\frac{1}{\eps}\ln\frac{1}{\eps})$ all the way to the \emph{$\eps$-independent constant} $E_0=2$---yielding $f^+(G,1+\eps)>\frac{\eps}{92\ln(40/\eps)}\,p^2 n$ and $f(G,1+\eps)\ge n^{\frac{1}{4}\beta}$ whenever $\lambda_{\max}(P_n A P_n)\le n^{1-\beta}$---and indeed to $E_0=1+\delta$ for every $\delta\in(0,1]$, yielding $f^+(G,1+\eps)>\frac{\eps\gamma_0(\delta)}{25\ln(512/(3\eps\gamma_0(\delta)))}\,p^{1+\delta}n$, the $\eps$-independent sparse exponent $f(G,1+\eps)\ge n^{\min(\beta,1/2)-\delta'}$, and a continuum CND Graphon Rigidity Corollary resolving Conjecture~5.1 of~\cite{Cha26ub} on all conditionally negative-definite graphons up to $p^\delta/\ln(1/\eps)$. Companion trade-offs remove $\ln(1/\eps)$ entirely from both exponent and mass ($E\le 46/\eps$, $\alpha=\frac{1}{24}\eps$) and furnish an adaptive-cap engine at $E=240/\eps$.
+
+Second (Theorem~\ref{thm:lambda2}), we eliminate the centered projector $P_n$ completely in favor of the classical second adjacency eigenvalue $\lambda_2(A)\le\Lambda$. A zero-$O(\cdot)$ finite-$m$ Master Degree Variance inequality $\Var(d/\dbar)\le \Cvar(E)E^{-3/2}$ valid for all $m\ge 40$ and $E\ge 50$---proved via exact lower floor $\delta_{\mathrm{low}}\equiv 0$, discrete over-cancellation $\Delta_{\mathrm{disc}}\le 0$, and zero-residual two-zone ceiling rounding---controls Perron-eigenvector misalignment on post-increment subgraphs, delivering $f^+(G,1+\eps)>\frac{1}{14}\sqrt{\frac{\eps}{\ln(e/\eps)}}\,p^{240(\ln(e/\eps))^{1/3}/\eps}n$ as well as exact preservation of the $\Csp(\eps)$ baseline on $(0,1]$.
+
+Third (Theorem~\ref{thm:posrank}), we extend both regimes to arbitrary fixed \emph{bounded positive excess rank} $\lambda_{r+1}(A)\le\Lambda$ ($r\ge 2$), while permitting unbounded negative rank (total rank $\Theta(n)$), unbounded VC-dimension $\Omega(\log n)$, and $\max(\omega(G),\alpha(G))=O(\log n)$---strictly orthogonal to bounded VC-dimension and bounded total-rank Erd\H{o}s--Hajnal results~\cite{NSS23,SWZ26}. Sparse $r$-dimensional grid bucketing coupled with Theorem~\ref{thm:unilateral} gives $\eps$-independent $f(G,1+\eps)\ge n^{\min(\frac{2\beta}{r+2},\frac{1}{2}-\frac{r\beta}{2(r+2)})-\delta'}$ (capturing the record clique-capped bipartite geometric star $W_{\mathrm{bg}}^*$ of~\cite{Cha26ub} sharply at $r=2$, where we prove exact rank-$3$ signature $(+,+,-)$), while a paired-box cut-vector engine yields linear-order positive-degree $f^+(G,1+\eps)>\cpoly(\eps)\,p^{2000(\ln(e/\eps))^{1/3}/\eps+1}n$ for all $p\le\frac{1}{2}$ and $r$-independent sparse exponents. All finite-graph theorems and the algebraic rank-$3$ signature of $W_{\mathrm{bg}}^*$ are unconditionally kernel-verified in standalone Lean~4 + Mathlib ($14$ files, $18{,}568$ lines, $77$ audited headline theorems, zero \texttt{sorry}, standard axioms only), and every analytic constant and extremal witness is independently certified in Python.
+\end{abstract}
+
+\smallskip
+\noindent\textbf{Keywords:} nearly regular induced subgraph, one-sided spectral bound, classical second eigenvalue, bounded positive excess rank, conditionally negative-definite graphon, concave quadratic programming, density increment, Lean~4.\\
+\textbf{MSC 2020:} 05C35, 05C50, 05C55, 05C80, 90C20.
+
+%=============================================================================
+\section{Introduction and Main Results}\label{sec:intro}
+%=============================================================================
+
+\subsection{Notation, Density Normalizations, and Spectral Preliminaries}\label{subsec:notation}
+
+All graphs $G=(V,E)$ in this paper are finite, simple, and undirected on $n=|V|\ge 2$ vertices (identified without loss of generality with $[n]:=\{1,\dots,n\}$), with symmetric adjacency matrix $A=A(G)\in\{0,1\}^{n\times n}$ satisfying $A_{ii}=0$ for every $i\in[n]$. For any nonempty subset $U\subseteq V$, let $G[U]$ denote the induced subgraph on $U$, $e_G(U):=|E(G[U])|$, $A_U\in\{0,1\}^{U\times U}$ the principal submatrix of $A$ on $U$, and $e_G(X,Y):=|\{\{u,v\}\in E: u\in X,\,v\in Y\}|$ for disjoint $X,Y\subseteq V$. Write $\deg_{G[U]}(v):=(A_U\ind_U)_v$, $\Delta(G[U]):=\max_{v\in U}\deg_{G[U]}(v)$, $\delta(G[U]):=\min_{v\in U}\deg_{G[U]}(v)$, and $\dbar(G[U]):=\frac{1}{|U|}\sum_{v\in U}\deg_{G[U]}(v)=\frac{2e_G(U)}{|U|}$.
+
+\paragraph{Exact density conversions.}
+Because finite-$m$ proofs distinguish combinatorial edge density from matrix quadratic density by an exact factor $1-\frac{1}{m}$, we enforce the following conventions throughout: for $U\subseteq V$ of size $m=|U|\ge 2$, define the \emph{combinatorial density} and \emph{quadratic density} by
+\begin{equation}\label{eq:density-bridge}
+  d(G[U]) := \frac{e_G(U)}{\binom{m}{2}} = \frac{2e_G(U)}{m(m-1)} \in [0,1],
+  \qquad
+  \rho(G[U]) := \frac{2e_G(U)}{m^2} = \frac{\ind_U^\top A_U\ind_U}{m^2} = \left(1-\frac{1}{m}\right)d(G[U]),
+\end{equation}
+so that writing $p':=d(G[U])$ and $\rho':=\rho(G[U])$ yields the exact average-degree bridge $\dbar(G[U])=(m-1)p'=m\rho'$ and $\rho'<p'=\frac{m}{m-1}\rho'$. Every dense theorem below is stated under $d(G)\ge p>0$; since $d(G)=\frac{n}{n-1}\rho(G)>\rho(G)$, every lower bound proved under $d(G)\ge p$ holds \emph{a fortiori} under the quadratic density hypothesis $\frac{2|E|}{n^2}\ge p$.
+
+\paragraph{Fractional polytopes and quadratic density.}
+For a real symmetric matrix $M\in\R^{m\times m}$, $S\subseteq[m]$, and $\gamma\in(0,1]$, set
+\begin{equation}\label{eq:frac-polytope}
+  \mathcal{F}_m(\gamma) := \left\{w\in[0,1]^m : \frac{1}{m}\sum_{i=1}^m w_i = \gamma\right\},
+  \qquad
+  \mathcal{P}(S,\gamma) := \bigl\{w\in\mathcal{F}_m(\gamma) : \supp(w)\subseteq S\bigr\},
+\end{equation}
+where $\supp(w):=\{i\in[m]:w_i>0\}$, and define the \emph{fractional quadratic density} at mass scale $\gamma$ by
+\begin{equation}\label{eq:def-gM}
+  g_M(\gamma) := \max_{w\in\mathcal{F}_m(\gamma)} \frac{w^\top M w}{(\gamma m)^2}.
+\end{equation}
+Thus $g_{A_U}(1)=\rho(G[U])=(1-\frac{1}{m})d(G[U])$. Whenever $M\ge 0$ entrywise (in particular $M=A_U$), the map $\gamma\mapsto g_M(\gamma)$ is non-increasing on $(0,1]$, because rescaling $w\in\mathcal{F}_m(\gamma_2)$ to $\tilde{w}:=\frac{\gamma_1}{\gamma_2}w\in\mathcal{F}_m(\gamma_1)$ ($0<\gamma_1<\gamma_2\le 1$) preserves $\frac{w^\top M w}{(\gamma m)^2}$.
+
+\paragraph{Ordered spectra, centered projection, near-regularity, and graphon capacities.}
+Let $\ind_n\in\R^n$ be the all-ones vector, $\ind_n^\perp:=\{x\in\R^n:\ind_n^\top x=0\}$, and $P_n:=I_n-\frac{1}{n}\ind_n\ind_n^\top$ the orthogonal projector onto $\ind_n^\perp$ (similarly $P_U:=I_U-\frac{1}{|U|}\ind_U\ind_U^\top$). For any real symmetric matrix $M\in\R^{n\times n}$ ($n\ge 2$), let $\lambda_1(M)\ge\lambda_2(M)\ge\dots\ge\lambda_n(M)$ be the ordered eigenvalues of $M$, and let $\lambda_1^\perp(M)\ge\lambda_2^\perp(M)\ge\dots\ge\lambda_{n-1}^\perp(M)$ be the ordered eigenvalues of the $(n-1)$-dimensional restriction $P_n M P_n|_{\ind_n^\perp}$. Thus
+\[
+  \lmaxp(M) := \lambda_1^\perp(M) = \max_{\substack{x\in\ind_n^\perp\\ \|x\|_2=1}} x^\top M x,
+  \qquad
+  \lambda_{\max}(P_n M P_n) = \max\bigl(0,\lmaxp(M)\bigr)\ge 0,
+\]
+and dually $\lminp(M):=\lambda_{n-1}^\perp(M)$, $\lambda_{\min}(P_n M P_n)=\min(0,\lminp(M))\le 0$. By Courant--Fischer on the $(n-k)$-dimensional subspace $\ind_n^\perp\cap\{v_1^\perp,\dots,v_{k-1}^\perp\}^\perp$, for every integer $1\le k\le n-1$,
+\begin{equation}\label{eq:cf-perp}
+  \lambda_{k+1}(M) = \min_{\dim S = n-k}\,\max_{\substack{x\in S\\ \|x\|_2=1}} x^\top M x \;\le\; \lambda_k^\perp(M).
+\end{equation}
+In particular, $\lambda_2(A)\le\lmaxp(A)\le\lambda_{\max}(P_n A P_n)$, $\lambda_{r+1}(A)\le\lambda_r^\perp(A)$, and $\lambda_{r+2}(A)\le\lambda_{r+1}^\perp(A)$.
+
+Following Alon, Krivelevich, and Sudakov~\cite{AKS08}, for $c=1+\eps\ge 1$ ($\eps\ge 0$), a nonempty graph $H$ is \emph{$c$-nearly regular} if $\Delta(H)\le c\,\delta(H)$ (independent sets satisfy this vacuously with $\Delta=\delta=0$). Define
+\begin{align*}
+  f(G,1+\eps) &:= \max\bigl\{|W| : \emptyset\neq W\subseteq V(G),\; G[W]\text{ is $(1+\eps)$-nearly regular}\bigr\},\\
+  f^+(G,1+\eps) &:= \max\bigl\{|W| : \emptyset\neq W\subseteq V(G),\; G[W]\text{ is $(1+\eps)$-nearly regular and }\delta(G[W])\ge 1\bigr\}
+\end{align*}
+(setting $f^+(G,1+\eps):=0$ if no such $W$ exists), $f(n,1+\eps):=\min_{|V(G)|=n} f(G,1+\eps)$, $F(G):=f(G,1)$, $\alpha(G)$ for the independence number, and $f_{\mathrm{add}}(G,K):=\max\{|W|:\Delta(G[W])-\delta(G[W])\le K\}$ for additive spread $K\in\Z_{\ge 0}$.
+
+A \emph{graphon}~\cite{Lov12} is a symmetric Lebesgue-measurable kernel $W:[0,1]^2\to[0,1]$ with integral operator $(T_W h)(u):=\int_0^1 W(u,t)h(t)\,dt$ on $L^2([0,1])$ and density $p(W):=\iint_{[0,1]^2} W(u,t)\,du\,dt$. We call $W$ \emph{conditionally negative definite (CND)} ($PWP\preceq 0$) if $\langle u,T_W u\rangle\le 0$ for all $u\in L^2([0,1])$ with $\int_0^1 u=0$. Following~\cite{Cha26ub}, the positive-degree $(1+\eps)$-nearly regular graphon capacity and worst-case density-$p$ capacity are
+\begin{align*}
+  \Phi_{1+\eps}^+(W) &:= \sup\left\{\int_0^1 x\,d\mu : x:[0,1]\to[0,1]\text{ meas.},\;\exists\,t_0>0,\; t_0\le(T_W x)(u)\le(1+\eps)t_0\text{ a.e.\ on }\{x>0\}\right\},\\
+  \Psi^+(p,\eps) &:= \inf\bigl\{\Phi_{1+\eps}^+(W) : W:[0,1]^2\to[0,1]\text{ symmetric meas.},\; p(W)=p\bigr\}.
+\end{align*}
+
+Finally, for reference against our earlier working draft~\cite{Cha26sp} (henceforth \texttt{F3}), we fix for $\eps\in(0,1]$ the locked \texttt{F3} density-increment exponent and Bernoulli cap floor:
+\begin{equation}\label{eq:Csp-def}
+  \Csp(\eps) := \frac{\ln\bigl(12\sqrt{2}/\sqrt{\eps}\bigr)}{\ln\bigl(1+\frac{3}{128}\eps\bigr)},
+  \qquad
+  \frac{120.8}{\eps} < \frac{128\ln(12\sqrt{2})}{3\eps} < \Csp(\eps) \le \frac{131}{3}\frac{\ln(17/\sqrt{\eps})}{\eps} < \frac{44\ln(17/\sqrt{\eps})}{\eps},
+\end{equation}
+with $\Csp(1)=122.220\dots>120.8$, and $m_0^{\mathrm{F3}}(\eps):=\frac{864}{\eps}\ln(\frac{175}{\eps})>4{,}462$.
+
+%-----------------------------------------------------------------------------
+\subsection{2026 Literature Context and Flagship Positioning in the AKS Suite}\label{subsec:lit}
+
+\paragraph{Strictly regular induced subgraphs ($c=1$, Erd\H{o}s Problem~\#82) and non-induced contrasts.}
+The strictly regular case $c=1$ is Erd\H{o}s Problem~\#82~\cite{Erd92,FMRS95,CG98}, asking whether $F(n)/\log n\to\infty$. On December~12, 2026, Howe, Huffman, Kohlmeyer, and Kruer~\cite{HHKK26} had a Lean~4 kernel-verified proof (\texttt{Erdos82.erdos\_82}) of this qualitative limit accepted on \texttt{conjectures.io} (standard axioms only); however, their certified theorem is strictly qualitative with no explicit quantitative growth rate, leaving every quantitative lower bound (such as $(\log n)^{1+\delta}$ or $n^c$) open. On the upper-bound side, Bollob\'as's $O(n^{1/2+\delta})$ and Alon--Krivelevich--Sudakov's $O(n^{1/2}\log^{3/4}n)$~\cite{AKS08} were recently sharpened by Dyson and McKay~\cite{DM26} to $F(n)\le(\sqrt{2e}+o(1))n^{1/2}$ via a type-based random graph model ($W_{\mathrm{DM}}(x,y)=\frac{x+y}{2}$). In the Dyson--McKay type-based model, Levy~\cite{Lev26} conjectures a matching $(\sqrt{2e}-o(1))n^{1/2}$ lower bound and proves $n^{1/2-\eps}$ conditionally; Dyson~\cite{Dys26} tightened small-order regular Ramsey bounds to $N_{\ge 6}\le 29$ and $N_6\le 52$; and Ramos, Hulak, and de Queiroz~\cite{RHdQ26} developed modular $q\to 2q$ pair-trace absorption certificates (explicitly disclaiming improvements to worst-case $F(n)$). In random graphs, Krivelevich, Sudakov, and Wormald~\cite{KSW11} proved $F(G(n,1/2))=\Theta(n^{2/3})$ a.a.s., whereas for \emph{non-induced} regular subgraphs, Janzer and Sudakov~\cite{JS23} resolved the Erd\H{o}s--Sauer problem and Janzer, Sudakov, and Tomon~\cite{JST24} resolved its linear-hypergraph analogue (both orthogonal to induced $f(G,1+\eps)$).
+
+\paragraph{Multiplicative near-regularity ($c=1+\eps$) and bounded VC-dimension/total-rank boundaries.}
+Alon, Krivelevich, and Sudakov~\cite{AKS08} initiated the multiplicative study of $f(G,1+\eps)$, proving $f(G,1+\eps)\ge 0.5\,p^{\frac{144\ln(6/\eps)}{\eps^2}}n$ ($d(G)\ge p$), $f(n,1+\eps)\ge n^{\frac{\eps^2}{250\ln(1/\eps)}}$, large-$c$ $f(n,c)\ge n^{1-b/c}$ ($c\ge 2.1$), and the upper bound $f(n,c)\le 7cn/\ln n$ ($c\ge 2$). In two-sided pseudorandom graphs ($\max(|\lmaxp(A)|,|\lminp(A)|)=o(n)$~\cite{CGW89,KS06}), near-regularity is immediate via Expander Mixing. On the structured side, Sun, Wang, and Zeng~\cite{SWZ26} (sharpening Nguyen, Scott, and Seymour~\cite{NSS23}) recently proved a single-exponential Erd\H{o}s--Hajnal bound $\max\{\omega(G),\alpha(G)\}\ge n^{(Cd)^{-d}}$ for graphs of VC-dimension at most~$d$, covering semialgebraic, NIP, bounded \emph{total} adjacency-matrix rank, and bounded sign-rank graphs. Because every homogeneous set is $1$-regular, this automatically breaks $\eps^2$ for unconstrained $f(G,1+\eps)$ in bounded total-rank and bounded VC-dimension classes. By contrast, our spectral hypotheses cap only the \emph{positive} spectrum ($\lambda_{\max}(P_n A P_n)$, $\lambda_2(A)$, or $\lambda_{r+1}(A)$), permitting unbounded negative rank (total adjacency rank $\Theta(n)$), unbounded VC-dimension $\Omega(\log n)$, $\max(\omega(G),\alpha(G))=O(\log n)$, and guaranteeing \emph{linear-order positive-degree} $f^+(G,1+\eps)=\Theta(n)$ (Section~\ref{subsec:posrank-barriers}).
+
+\paragraph{Self-contained flagship positioning in our AKS suite.}
+This manuscript is the flagship spectral pillar of our AKS almost-regular induced subgraph program, standing cleanly alongside our three companion manuscripts without overlap and strictly superseding our earlier unilateral working draft \texttt{F3}~\cite{Cha26sp}:
+\begin{itemize}[leftmargin=1.5em]
+  \item \emph{\texttt{Improved AKS} v2~\cite{Cha26}:} Eliminates $\ln(1/\eps)$ from~\cite{AKS08} on arbitrary graphs with sharp constant $27/4$, proving $f^+(G,1+\eps)>(1-\eps)p^{\frac{27/4+O(\eps)}{\eps^2}}n$, $f(n,1+\eps)\ge n^{\frac{4}{27+O(\eps)}\eps^2}$, and the CND graphon barrier $\Omega_\gamma(\eps_0^{(1+\gamma)/(2+\gamma)})\to\eps_0^{1/2}$ blocking constant-mass extraction.
+  \item \emph{\texttt{F1} v2~\cite{Cha26ub}:} Proves the simultaneous rank-$1$ upper bound $f(G_n,c)\le(2+o(1))\frac{\ln c}{\ln n}n$ for all $c\ge 1+(\ln n)^{-1}$, poses Conjecture~5.1 (Linear Variational Rigidity $\Psi^+(p,\eps)=(c(\eps)+o_p(1))\eps p$), and constructs the 1D CND witness $W_{a(p)}$, the Bipartite Geometric Star $W_{\mathrm{bg}}$, and its record clique-capped refinement $W_{\mathrm{bg}}^*$.
+  \item \emph{\texttt{F2} Hypergraph AKS~\cite{Cha26hyp}:} Lifts the two-sided lower bound ($C^*(k)=\frac{27(k-1)}{2k}$), simultaneous rank-$1$ upper bound ($\frac{k}{k-1}\frac{\ln c}{\ln n}n$), and uniform $(k-2)$-link spectral $\eps^2$-barrier breaking to $k$-uniform hypergraphs ($k\ge 3$).
+  \item \emph{Strict superseding of working draft \texttt{F3}~\cite{Cha26sp}:} Earlier draft \texttt{F3} broke $\eps^2\to\eps/\ln(1/\eps)$ under $\lambda_{\max}(P_n A P_n)\le\Lambda$, yielding $f^+(G,1+\eps)>\frac{1}{10}\sqrt{\eps}\,p^{\Csp(\eps)}n$ and $f(G,1+\eps)\ge n^{\frac{2\beta}{3\Csp(\eps)}}$. The present paper is completely self-contained and strictly supersedes \texttt{F3}'s unilateral exponent: Theorem~\ref{thm:unilateral} collapses $\Csp(\eps)=\Theta(\frac{1}{\eps}\ln\frac{1}{\eps})$ all the way to the $\eps$-independent constants $E_0=2$ and $E_0=1+\delta$ (and upgrades the sparse exponent to $\min(\beta,1/2)-\delta'$); Theorem~\ref{thm:lambda2} removes the centered projector $P_n$ to classical $\lambda_2(A)\le\Lambda$ while shaving the dense exponent to $240(\ln(e/\eps))^{1/3}/\eps$; and Theorem~\ref{thm:posrank} extends both $\eps$-independent sparse extraction and dense linear-order $f^+$ to all fixed bounded positive excess ranks $r\ge 2$, capturing $W_{\mathrm{bg}}^*$ sharply at $r=2$.
+\end{itemize}
+
+%-----------------------------------------------------------------------------
+\subsection{Main Results and Master Comparison}\label{subsec:main-results}
+
+Write $L:=L(\eps):=\ln(e/\eps)=1+\ln(1/\eps)\ge 1$ throughout for $\eps\in(0,1]$.
+
+\begin{theorem}[Constant-Exponent Unilateral Spectral AKS under $\lambda_{\max}(P_n A P_n)\le\Lambda$]\label{thm:unilateral}
+Let $\eps\in(0,1]$, and let $G=([n],E)$ ($n\ge 2$) be any finite simple $0/1$ graph with adjacency matrix $A$ obeying $\lambda_{\max}(P_n A P_n)\le\Lambda$ ($\Lambda\ge 0$, with no constraint on $\lambda_{\min}(P_n A P_n)$, regularity, cut discrepancy, or $C_4$-count).
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.0em]
+  \item \textup{(Explicit constant-exponent regimes: \texttt{G3-1} at $E_0=2$ and \texttt{G3-3} at $E_0<23$.)}
+  \begin{enumerate}[label=\textup{(\alph*)},leftmargin=1.8em]
+    \item \textup{(Flagship $E_0=2$, non-asymptotic.)} If $d(G)\ge p>0$, $\mlb:=p^2 n\ge 1400$,
+    \begin{equation}\label{eq:g31-hyp}
+      \Lambda \le \frac{\eps^2}{19{,}200\ln(40/\eps)}(\mlb-1),
+      \qquad
+      \mlb-1 \ge \frac{185{,}000\ln(40/\eps)}{\eps^3}\ln(2n+1),
+    \end{equation}
+    then $G$ contains a $(1+\eps)$-nearly regular induced subgraph $G[R]$ with $\delta(G[R])\ge 1$ and
+    \begin{equation}\label{eq:g31-conc}
+      |R| \;>\; \frac{\eps}{92\ln(40/\eps)}\,p^2 n.
+    \end{equation}
+    \emph{\textup{(}Zero-Increment $k=0$ Refinement.\textup{)}} If $G$ already obeys $d(G[S])\le 2\,d(G)$ for all $|S|\ge\frac{1}{4}n$, then requiring only $n\ge 1400$, $\Lambda\le\frac{\eps^2}{19{,}200\ln(40/\eps)}(n-1)p$, and $(n-1)p\ge\frac{185{,}000\ln(40/\eps)}{\eps^3}\ln(2n+1)$ yields $|R|>\frac{\eps}{92\ln(40/\eps)}\,n$ directly.
+
+    Moreover, if $\lambda_{\max}(P_n A P_n)\le n^{1-\beta}$ ($\beta\in(0,1]$), set $M_2:=M_2(\eps,\beta):=\frac{925{,}000\ln(40/\eps)}{\beta\eps^3}$ and $n_1(\eps,\beta):=\bigl(2M_2\ln(6M_2)\bigr)^{5/(2\beta)}$. For every $n\ge n_1(\eps,\beta)$, either $\alpha(G)\ge n^{\frac{1}{4}\beta}$ or $f^+(G,1+\eps)>\frac{\eps}{92\ln(40/\eps)}\,n^{1-\frac{3}{5}\beta}>n^{\frac{1}{4}\beta}$; unconditionally,
+    \begin{equation}\label{eq:g31-sparse}
+      f(G,1+\eps) \;\ge\; n^{\frac{1}{4}\beta}
+      \qquad\bigl(\text{explicitly } f(G,1+\eps)\ge n^{1/8}\text{ at }\beta=\tfrac{1}{2}\bigr).
+    \end{equation}
+
+    \item \textup{(Lean-anchor $E_0^{(3)}=\frac{\ln 4}{\ln(17/16)}\approx 22.8669<23$.)} If $d(G)\ge p>0$, $\mlb:=p^{E_0^{(3)}}n\ge 100$, $\Lambda\le\frac{\eps^2}{1280\ln(16/\eps)}(\mlb-1)$, and $\mlb-1\ge\frac{12{,}300\ln(16/\eps)}{\eps^3}\ln(2n+1)$, then $f^+(G,1+\eps)>\frac{\eps}{37\ln(16/\eps)}\,p^{23}n$. Under $\lambda_{\max}(P_n A P_n)\le n^{1-\beta}$ and $n\ge n_1^{(3)}(\eps,\beta):=(2M_3\ln(6M_3))^{4/\beta}$ ($M_3:=\frac{98{,}400\ln(16/\eps)}{\beta\eps^3}$), unconditionally $f(G,1+\eps)\ge n^{\beta/35}$.
+  \end{enumerate}
+
+  \item \textup{(Arbitrarily sharp $E_0=1+\delta$ family \texttt{G3-2}, CND Graphon Rigidity, and optimal Tur\'an-balanced sparse exponent.)} Fix any $\delta\in(0,1]$ and set
+  \begin{equation}\label{eq:g32-params}
+    \gamma_0(\delta):=4^{-\frac{1+\delta}{\delta}}\le\frac{1}{16},
+    \qquad
+    m_0(\delta):=\left\lceil\frac{8}{\gamma_0(\delta)^2}\ln\!\left(\frac{24}{\gamma_0(\delta)}\right)\right\rceil.
+  \end{equation}
+  \begin{enumerate}[label=\textup{(\alph*)},leftmargin=1.8em]
+    \item \textup{(Dense non-asymptotic.)} If $d(G)\ge p>0$, $\mlb:=p^{1+\delta}n\ge m_0(\delta)$,
+    \begin{equation}\label{eq:g32-hyp}
+      \Lambda \le \frac{\eps^2\gamma_0(\delta)}{5120\ln\bigl(512/(3\eps\gamma_0(\delta))\bigr)}(\mlb-1),
+      \qquad
+      \mlb-1 \ge \frac{49{,}200\ln\bigl(512/(3\eps\gamma_0(\delta))\bigr)}{\gamma_0(\delta)\,\eps^3}\ln(2n+1),
+    \end{equation}
+    then $G$ contains a $(1+\eps)$-nearly regular induced subgraph $G[R]$ with $\delta(G[R])\ge 1$ and
+    \begin{equation}\label{eq:g32-conc}
+      |R| \;>\; \frac{\eps\,\gamma_0(\delta)}{25\ln\bigl(512/(3\eps\gamma_0(\delta))\bigr)}\,p^{1+\delta} n.
+    \end{equation}
+    \item \textup{(CND Graphon Rigidity Corollary.)} For \emph{every} symmetric measurable CND graphon $W:[0,1]^2\to[0,1]$ ($PWP\preceq 0$) of density $p\in(0,1]$, every $\eps\in(0,1]$, and every $\delta\in(0,1]$,
+    \begin{equation}\label{eq:cnd-rigidity}
+      \Phi_{1+\eps}^+(W) \;\ge\; \frac{\eps\,\gamma_0(\delta)}{25\ln\bigl(512/(3\eps\gamma_0(\delta))\bigr)}\,p^{1+\delta},
+    \end{equation}
+    resolving Conjecture~5.1 of~\cite{Cha26ub} on all CND graphons up to $p^\delta/\ln(1/\eps)$.
+    \item \textup{(Sparse $\eps$-independent bound.)} For every $\beta\in(0,1]$, $\eps\in(0,1]$, and $\delta'>0$, setting $d:=\min(\delta',\frac{1}{2})$, $M_2^{(2)}(\eps,d):=\frac{200{,}000\ln(512/(3\eps\gamma_0(d/2)))}{d\,\eps^3\,\gamma_0(d/2)^2}$, and $n_1^{(2)}(\eps,\delta'):=(2M_2^{(2)}\ln(6M_2^{(2)}))^{4/d}$, every graph $G$ on $n\ge n_1^{(2)}(\eps,\delta')$ vertices obeying $\lambda_{\max}(P_n A P_n)\le n^{1-\beta}$ satisfies
+    \begin{equation}\label{eq:g32-sparse}
+      f(G,1+\eps) \;\ge\; n^{\min(\beta,\,1/2)-\delta'}.
+    \end{equation}
+  \end{enumerate}
+
+  \item \textup{(Log-free linear mass \texttt{G3-4} and adaptive pure-$O(1/\eps)$ engine \texttt{G3-5}.)}
+  \begin{enumerate}[label=\textup{(\alph*)},leftmargin=1.8em]
+    \item \textup{(Linear mass, zero $\ln(1/\eps)$ anywhere.)} With $E_{\mathrm{const}}(\eps):=\frac{\ln 4}{\ln(1+\eps/32)}\le\frac{46}{\eps}$ and $m_0^{(4)}(\eps):=\lceil 16\ln(1800/\eps)\rceil$, if $d(G)\ge p>0$, $\mlb:=p^{E_{\mathrm{const}}(\eps)}n\ge m_0^{(4)}(\eps)$, $\Lambda\le\frac{\eps^2}{960}(\mlb-1)$, and $\mlb-1\ge\frac{9220}{\eps^3}\ln(2n+1)$, then $f^+(G,1+\eps)>\frac{1}{28}\eps\,p^{46/\eps}n$; under $\lambda_{\max}(P_n A P_n)\le n^{1-\beta}$ and $n\ge n_1^{(4)}(\eps,\beta)$, $f(G,1+\eps)\ge n^{\beta\eps/69}$.
+    \item \textup{(Adaptive-cap core at $E\ge 240/\eps$.)} Set $E_5(\eps):=\frac{240}{\eps}$, $\alpha_5(\eps):=\frac{1}{12}\sqrt{\frac{\eps}{L}}$, $\kappa_{\max}^{(5)}(\eps):=\frac{\eps^{3/2}}{480\sqrt{L}}$, and $m_0^{(5)}(\eps):=\lceil\frac{1152 L}{\eps}\ln(\frac{2400 L}{\eps})\rceil\ge 8967$. Any induced subgraph $G'=G[U]$ ($m=|U|\le n$, $p'=d(G')>0$) obeying the all-scale discrete cap~\eqref{eq:AC} at any $E\ge\frac{240}{\eps}$ together with $m\ge m_0^{(5)}(\eps)$, $\lambda_{\max}(P_U A_U P_U)\le\kappa_{\max}^{(5)}(\eps)(m-1)p'$, and $(m-1)p'\ge\frac{4610\sqrt{L}}{\eps^{5/2}}\ln(2n+1)$ satisfies $f^+(G',1+\eps)>\frac{1}{14}\sqrt{\frac{\eps}{L}}\,m$. In particular, under $\lambda_{\max}(P_n A P_n)\le\Lambda$ and $\mlb:=p^{240/\eps}n$, $f^+(G,1+\eps)>\frac{1}{14}\sqrt{\frac{\eps}{L}}\,p^{240/\eps}n$ (and $f(G,1+\eps)\ge n^{\beta\eps/360}$ under $\Lambda\le n^{1-\beta}$).
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+Our second main theorem completely removes the centered projector $P_n$, transferring control to the classical second adjacency eigenvalue $\lambda_2(A)\le\Lambda$ via a finite-$m$, zero-$O(\cdot)$ degree-variance bound.
+
+\begin{theorem}[Classical $\lambda_2(A)\le\Lambda$ Without Projector $P_n$ and Finite-$m$ Master Degree Variance]\label{thm:lambda2}
+Let $\eps\in(0,1]$ and $L:=\ln(e/\eps)=1+\ln(1/\eps)\ge 1$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.0em]
+  \item \textup{(Finite-$m$ Master Degree Variance.)} For every $E\ge 50$ and every finite simple graph $G'=G[U]$ on $m\ge m_{\mathrm{var}}:=40$ vertices with $p'=d(G')>0$ and average degree $\dbar=(m-1)p'$ obeying the all-scale discrete cap~\eqref{eq:AC} at exponent~$E$,
+  \begin{equation}\label{eq:master-var-intro}
+    \Var\!\left(\frac{d}{\dbar}\right) := \frac{1}{m}\sum_{v\in U}\left(\frac{\deg_{G'}(v)}{\dbar}-1\right)^2 \;\le\; \frac{\Cvar(E)}{E^{3/2}},
+  \end{equation}
+  where $\Cvar(E)$ is the explicit closed-form function~\eqref{eq:Cvar-cf}, strictly decreasing on $[50,\infty)$ with $\Cvar(50)<2.5715$, $\Cvar(120.8)<1.6543$, $\Cvar(240)<1.4598$, $\Cvar(440)<1.3531$, $\Cvar(500)<1.3359$, and $\lim_{E\to\infty}\Cvar(E)\approx 1.124560$.
+
+  \item \textup{(Classical $\lambda_2(A)\le\Lambda$ dense $f^+$ and sparse extraction.)} Let $G=([n],E)$ ($n\ge 2$) satisfy $\lambda_2(A)\le\Lambda$ ($\Lambda\ge 0$, with no constraint on $\lambda_{\max}(P_n A P_n)$, $\lambda_{\min}(A)$, regularity, or $C_4$-count).
+  \begin{enumerate}[label=\textup{(\alph*)},leftmargin=1.8em]
+    \item \textup{(Upgraded adaptive exponent $E_{\lambda_2}(\eps)=\frac{240(\ln(e/\eps))^{1/3}}{\eps}$.)} Set $E_{\lambda_2}(\eps):=\frac{240 L^{1/3}}{\eps}\ge 240$. If $d(G)\ge p>0$, $\mlb:=p^{E_{\lambda_2}(\eps)}n\ge m_0^{(5)}(\eps)$, $\Lambda\le\frac{\eps^{3/2}}{960\sqrt{L}}(\mlb-1)$, and $\mlb-1\ge\frac{4610\sqrt{L}}{\eps^{5/2}}\ln(2n+1)$, then
+    \begin{equation}\label{eq:thm2-upgraded}
+      f^+(G,1+\eps) \;>\; \frac{1}{14}\sqrt{\frac{\eps}{\ln(e/\eps)}}\,p^{\frac{240(\ln(e/\eps))^{1/3}}{\eps}}\,n.
+    \end{equation}
+    Under $\lambda_2(A)\le n^{1-\beta}$ ($\beta\in(0,1]$) and $n\ge n_1^{(\lambda_2)}(\eps,\beta)$, either $\alpha(G)\ge n^{\frac{\beta\eps}{360 L^{1/3}}}$ or $f^+(G,1+\eps)>\frac{1}{14}\sqrt{\frac{\eps}{L}}\,n^{1-\frac{3}{4}\beta}$. (For unconstrained sparse $f(G,1+\eps)$, Theorem~\ref{thm:posrank}(1) at $r=1$ further yields $\eps$-independent $f(G,1+\eps)\ge n^{\min(\frac{2\beta}{3},\frac{1}{2}-\frac{\beta}{6})-\delta'}$.)
+
+    \item \textup{(Exact \texttt{F3} baseline preservation on $(0,1]$.)} If $d(G)\ge p>0$, $\mlb:=p^{\Csp(\eps)}n\ge m_0^{\mathrm{F3}}(\eps)=\frac{864}{\eps}\ln(\frac{175}{\eps})$, $\Lambda\le\frac{1}{680}\eps^{3/2}(\mlb-1)$, and $\mlb-1\ge\frac{3260}{\eps^{5/2}}\ln(2n+1)$, then
+    \begin{equation}\label{eq:thm2-f3}
+      f^+(G,1+\eps) \;>\; \frac{1}{10}\sqrt{\eps}\,p^{\Csp(\eps)}\,n,
+    \end{equation}
+    and under $\lambda_2(A)\le n^{1-\beta}$ and $n\ge n_1^{\mathrm{F3}}(\eps,\beta):=\bigl[\frac{52{,}160}{\beta\eps^{5/2}}\ln(\frac{156{,}480}{\beta\eps^{5/2}})\bigr]^{4/\beta}$, $G$ satisfies the exact \texttt{F3} spectral dichotomy and $f(G,1+\eps)\ge n^{\frac{2\beta}{3\Csp(\eps)}}$ with zero exponent or threshold degradation.
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+Our third main theorem lifts both $\eps$-independent sparse extraction and dense linear-order positive-degree $f^+$ to arbitrary fixed bounded positive excess rank $r\ge 2$, capturing the record clique-capped bipartite geometric star $W_{\mathrm{bg}}^*$ of~\cite{Cha26ub} sharply at $r=2$.
+
+\begin{theorem}[Bounded Positive Excess Rank $\lambda_{r+1}(A)\le\Lambda$ for Fixed $r\ge 2$]\label{thm:posrank}
+Fix an integer $r\ge 1$, $\eps\in(0,1]$, $L:=\ln(e/\eps)\ge 1$, and let $G=([n],E)$ be a finite simple graph.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.0em]
+  \item \textup{($\eps$-Independent sparse extraction and sharp capture of $W_{\mathrm{bg}}^*$ at $r=2$.)} Fix $\beta\in(0,1]$ and assume $\lambda_{r+1}(A)\le n^{1-\beta}$ (or $\lambda_{r+1}^\perp(A)\le n^{1-\beta}$, with the exact same $r$ and exponents). Setting $\eta_n:=\frac{\ln(2(3r)^r+1/2)}{\ln n}\to 0$:
+  \begin{enumerate}[label=\textup{(\alph*)},leftmargin=1.8em]
+    \item \textup{(Explicit $E_0=2$ bound.)} For all sufficiently large $n\ge n_0^{(1)}(r,\eps,\beta)$, $f(G,1+\eps)\ge n^{\frac{\beta}{2(r+2)}-\frac{\eta_n}{4}}$.
+    \item \textup{(Sharp $E_0=1+\delta$ bound.)} For every $\delta'>0$ and all sufficiently large $n\ge n_0^{(2)}(r,\eps,\beta,\delta')$,
+    \begin{equation}\label{eq:thm3-sparse-sharp}
+      f(G,1+\eps) \;\ge\; n^{\min\!\left(\frac{2\beta}{r+2},\;\frac{1}{2}-\frac{r\beta}{2(r+2)}\right)-\delta'}.
+    \end{equation}
+    \emph{\textup{(}High-$\beta$ $\delta_0$-sharpening.\textup{)}} Choosing grid exponent $\delta_0=\min(\frac{\beta}{r+2},\frac{1}{r+4})$ strictly sharpens~\eqref{eq:thm3-sparse-sharp} to $f(G,1+\eps)\ge n^{\min(\frac{2\beta}{r+2},\frac{2}{r+4})-\delta'}$ for $\beta>\frac{r+2}{r+4}$, while coinciding with $\frac{2\beta}{r+2}-\delta'$ for all $\beta\le\frac{r+2}{r+4}$ (in particular $\beta\le\frac{1}{2}$).
+  \end{enumerate}
+  Moreover (Proposition~\ref{prop:wbgstar}), $W_{\mathrm{bg}}^*$ has exact rank~$3$ and signature $(+,+,-)$, so $G(n,W_{\mathrm{bg}}^*)$ violates Theorems~\ref{thm:unilateral} and~\ref{thm:lambda2} ($\lambda_2=\Theta(n)$) yet obeys $\lambda_3(A)\le 4\sqrt{n}$ w.h.p.\ and is sharply captured at $r=2$.
+
+  \item \textup{(Dense linear-order positive-degree $f^+$ and $r$-independent sparse bounds for $r\ge 2$.)} Fix $r\ge 2$ and suppose $\lambda_{r+1}(A)\le\Lambda$ ($\Lambda\ge 0$; under $\lambda_{r+1}^\perp(A)\le\Lambda$, \eqref{eq:cf-perp} gives $\lambda_{r+2}(A)\le\Lambda$, so Parts~\textup{(2A)--(2B)} apply verbatim with $r\mapsto r+1$ and identical $p$- and $n$-exponents).
+  \begin{enumerate}[label=\textup{(\Alph*)},leftmargin=2.2em]
+    \item \textup{(Primary Synergy: Gate~2 $\times$ Gate~3.)} Define the explicit parameters
+    \begin{align*}
+      \Esyn(\eps) &:= \frac{500 L^{1/3}}{\eps}\ge 500,
+      & c_1^{\mathrm{syn}}(\eps) &:= \frac{\eps^{3/2}}{200{,}000\sqrt{L}},\\
+      \Lsyn(r,\eps) &:= \left\lceil 1{,}300{,}000\,r\,\eps^{-7/4}L^{1/4}\sqrt{\ln(40/\eps)}\right\rceil,
+      & c_{\mathrm{lb}}^{\mathrm{syn}}(r,\eps) &:= \frac{1}{10\,\Lsyn(r,\eps)^{2r}\,8^{\Esyn(\eps)}},\\
+      c_{\mathrm{sub}}^{\mathrm{syn}}(r,\eps) &:= \frac{1}{9}\bigl(c_1^{\mathrm{syn}}(\eps)\bigr)^4 c_{\mathrm{lb}}^{\mathrm{syn}}(r,\eps),
+      & \cpoly(\eps) &:= \frac{\eps}{92\ln(40/\eps)}\cdot\frac{(c_1^{\mathrm{syn}}(\eps))^4}{90\,\Lsyn(r,\eps)^{2r}}.
+    \end{align*}
+    Assume $d(G)\ge p>0$, set $\msub^{\mathrm{syn}}:=c_{\mathrm{sub}}^{\mathrm{syn}}(r,\eps)\,p^{\Esyn(\eps)+1}n$, and suppose
+    \[
+      \msub^{\mathrm{syn}}\ge m_0^{(5)}(\eps),
+      \quad
+      \Lambda\le\frac{39}{80}\frac{\eps^2}{19{,}200\ln(40/\eps)}c_1^{\mathrm{syn}}(\eps)\msub^{\mathrm{syn}},
+      \quad
+      \frac{39}{40}c_1^{\mathrm{syn}}(\eps)\msub^{\mathrm{syn}}\ge\frac{185{,}000\ln(40/\eps)}{\eps^3}\ln(2n+1).
+    \]
+    Then
+    \begin{equation}\label{eq:thm3-syn-general}
+      f^+(G,1+\eps) \;>\; \cpoly(\eps)\,8^{-\Esyn(\eps)}\,p^{\Esyn(\eps)+1}\,n,
+      \qquad
+      \cpoly(\eps)=\Omega_r\!\left(\frac{\eps^{7+\frac{7}{2}r}}{(\ln(40/\eps))^{3+\frac{3}{2}r}}\right).
+    \end{equation}
+    In particular, for \emph{every} $p\in(0,\frac{1}{2}]$, $8^{-\Esyn(\eps)}\ge p^{3\Esyn(\eps)}$ absorbs cleanly to yield a true polynomial prefactor $\mathrm{poly}_r(\eps)$:
+    \begin{equation}\label{eq:thm3-syn-half}
+      f^+(G,1+\eps) \;>\; \cpoly(\eps)\,p^{4\Esyn(\eps)+1}\,n \;=\; \cpoly(\eps)\,p^{\frac{2000(\ln(e/\eps))^{1/3}}{\eps}+1}\,n
+      \qquad\bigl(\forall\,p\in(0,\tfrac{1}{2}]\bigr).
+    \end{equation}
+    (As $p\to 1$, the Step~3 factor $8^{-\Esyn(\eps)}$ remains $\exp(-\Omega(\Esyn(\eps)))$ in~\eqref{eq:thm3-syn-general}.) Under $\lambda_{r+1}(A)\le n^{1-\beta}$ and $n\ge n_1^{\mathrm{syn}}(r,\eps,\beta)$, $f(G,1+\eps)\ge n^{\frac{2\beta}{3(\Esyn(\eps)+1)}}$ with an $r$-independent exponent.
+
+    \item \textup{(Standalone Gate~2 without Gate~3 peeling.)} Define $E_2(\eps):=\max(2\Csp(\eps),\frac{440}{\eps})$, $c_1(\eps):=\frac{\eps^{3/2}}{280{,}000}$, $L(r,\eps):=\lceil 210{,}000\,r\,\eps^{-3/2}\rceil$, $c_{\mathrm{lb}}(r,\eps):=(10\,L^{2r}8^{E_2})^{-1}$, $c_{\mathrm{sub}}(r,\eps):=\frac{1}{9}c_1^{2\Csp(\eps)}c_{\mathrm{lb}}(r,\eps)$, and $c_r(\eps):=\frac{\sqrt{\eps}}{10}c_{\mathrm{sub}}(r,\eps)$. Suppose $d(G)\ge p>0$, $\msub:=c_{\mathrm{sub}}(r,\eps)\,p^{E_2(\eps)+1}n\ge m_0^{\mathrm{F3}}(\eps)$, $\Lambda\le\frac{39}{27{,}200}\eps^{3/2}c_1(\eps)\msub$, and $\frac{39}{40}c_1(\eps)\msub\ge\frac{3260}{\eps^{5/2}}\ln(2n+1)$. Then
+    \begin{equation}\label{eq:thm3-standalone}
+      f^+(G,1+\eps) \;>\; c_r(\eps)\,p^{E_2(\eps)+1}\,n,
+    \end{equation}
+    where $c_r(\eps)=\exp\bigl(-\Theta(\frac{\ln^2(1/\eps)}{\eps}+r\ln(r/\eps))\bigr)$ is sub-polynomial in~$\eps$ due to both $c_1(\eps)^{2\Csp(\eps)}$ and $8^{-E_2(\eps)}$. Under $\lambda_{r+1}(A)\le n^{1-\beta}$ and $n\ge n_1(r,\eps,\beta)$, unconditionally $f(G,1+\eps)\ge n^{\frac{2\beta}{3(E_2(\eps)+1)}}\ge n^{\frac{\beta\eps}{235\ln(17/\sqrt{\eps})}}$.
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+Table~\ref{tab:master-comp} summarizes the progression from Alon--Krivelevich--Sudakov~\cite{AKS08} through \texttt{Improved AKS} v2~\cite{Cha26} and the superseded draft \texttt{F3}~\cite{Cha26sp} to Theorems~\ref{thm:unilateral}--\ref{thm:posrank} of the present manuscript.
+
+\begin{table}[htbp]
+\centering
+\caption{Master comparison of dense positive-degree $f^+(G,1+\eps)$ and general/sparse $f(G,1+\eps)$ bounds across the AKS program ($L:=\ln(e/\eps)=1+\ln(1/\eps)$; $\Csp(\eps)<\frac{44\ln(17/\sqrt{\eps})}{\eps}$; $\gamma_0(\delta):=4^{-(1+\delta)/\delta}$).}
+\label{tab:master-comp}
+\scriptsize
+\renewcommand{\arraystretch}{1.38}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Result / Paper & Spectral Hypothesis & Dense Exponent $E$ in $p^E n$ & Dense Prefactor & Sparse $f(G,1+\eps)$ ($\Lambda\le n^{1-\beta}$) \\
+\midrule
+AKS (2008)~\cite{AKS08} & None & $\frac{144\ln(6/\eps)}{\eps^2}$ & $0.5$ & $n^{\frac{\eps^2}{250\ln(1/\eps)}}$ \\
+\texttt{Improved AKS} v2~\cite{Cha26} & None & $\frac{27/4+O(\eps)}{\eps^2}$ & $1-\eps$ & $n^{\frac{4}{27+O(\eps)}\eps^2}$ \\
+\texttt{F3}~\cite{Cha26sp} \emph{(superseded)} & $\lambda_{\max}(PAP)\le\Lambda$ & $\Csp(\eps)<\frac{44\ln(17/\sqrt{\eps})}{\eps}$ & $\frac{1}{10}\sqrt{\eps}$ & $n^{\frac{2\beta}{3\Csp(\eps)}}\ge n^{\frac{\beta\eps}{66\ln(17/\sqrt{\eps})}}$ \\
+\midrule
+\textbf{Thm~\ref{thm:unilateral}(1a)} (\texttt{G3-1}) & $\lambda_{\max}(PAP)\le\Lambda$ & \textbf{$2$ (const)} & $\frac{\eps}{92\ln(40/\eps)}$ & \textbf{$n^{\frac{1}{4}\beta}$} ($n^{1/8}$ at $\beta=\frac{1}{2}$) \\
+\textbf{Thm~\ref{thm:unilateral}(1b)} (\texttt{G3-3}) & $\lambda_{\max}(PAP)\le\Lambda$ & $\frac{\ln 4}{\ln(17/16)}<23$ & $\frac{\eps}{37\ln(16/\eps)}$ & $n^{\beta/35}$ \\
+\textbf{Thm~\ref{thm:unilateral}(2)} (\texttt{G3-2}) & $\lambda_{\max}(PAP)\le\Lambda$ & \textbf{$1+\delta$ ($\forall\,\delta\in(0,1]$)} & $\frac{\eps\gamma_0(\delta)}{25\ln(512/(3\eps\gamma_0))}$ & \textbf{$n^{\min(\beta,1/2)-\delta'}$} ($\eps$-indep.) \\
+\textbf{Thm~\ref{thm:unilateral}(3a)} (\texttt{G3-4}) & $\lambda_{\max}(PAP)\le\Lambda$ & $\frac{\ln 4}{\ln(1+\eps/32)}\le\frac{46}{\eps}$ & $\frac{1}{28}\eps$ (zero $\ln$) & $n^{\beta\eps/69}$ (zero $\ln$) \\
+\textbf{Thm~\ref{thm:unilateral}(3b)} (\texttt{G3-5}) & $\lambda_{\max}(PAP)\le\Lambda$ & $\frac{240}{\eps}$ (adaptive) & $\frac{1}{14}\sqrt{\eps/L}$ & $n^{\beta\eps/360}$ \\
+\midrule
+\textbf{Thm~\ref{thm:lambda2}(2a)} (Upgraded $\lambda_2$) & $\lambda_2(A)\le\Lambda$ (no $P_n$) & $E_{\lambda_2}(\eps)=\frac{240 L^{1/3}}{\eps}$ & $\frac{1}{14}\sqrt{\eps/L}$ & $n^{\frac{\beta\eps}{360 L^{1/3}}}$ (or Thm~\ref{thm:posrank}(1), $r=1$) \\
+\textbf{Thm~\ref{thm:lambda2}(2b)} (\texttt{F3} on $\lambda_2$) & $\lambda_2(A)\le\Lambda$ (no $P_n$) & $\Csp(\eps)$ (exact \texttt{F3}) & $\frac{1}{10}\sqrt{\eps}$ & $n^{\frac{2\beta}{3\Csp(\eps)}}$ (exact \texttt{F3} $n_1$) \\
+\midrule
+\textbf{Thm~\ref{thm:posrank}(1)} (Sparse rank $r$) & $\lambda_{r+1}(A)$ or $\lambda_{r+1}^\perp\le n^{1-\beta}$ & --- & --- & \textbf{$n^{\min(\frac{2\beta}{r+2},\frac{1}{2}-\frac{r\beta}{2(r+2)})-\delta'}$} \\
+\textbf{Thm~\ref{thm:posrank}(2A)} (Synergy) & $\lambda_{r+1}(A)\le\Lambda$ ($r\ge 2$) & $\frac{2000 L^{1/3}}{\eps}+1$ ($p\le\frac{1}{2}$) & $\cpoly(\eps)$ ($p\le\frac{1}{2}$) & $n^{\frac{2\beta}{3(\Esyn(\eps)+1)}}$ ($r$-indep.) \\
+\textbf{Thm~\ref{thm:posrank}(2B)} (Standalone) & $\lambda_{r+1}(A)\le\Lambda$ ($r\ge 2$) & $\max(2\Csp(\eps),\frac{440}{\eps})+1$ & $c_r(\eps)$ (sub-poly) & $n^{\frac{2\beta}{3(E_2(\eps)+1)}}$ ($r$-indep.) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Organization.}
+Section~\ref{sec:thm1} develops the six self-contained foundational engines, explains why fixed-budget peeling and naive dyadic halving fail on CND graphons, proves the Shifted CND Scale-Transfer Inequality and Decoupled-Budget Shifted Saturated Peeling, completes all parts of Theorem~\ref{thm:unilateral}, and audits sharpness and non-contradiction across six extremal witnesses. Section~\ref{sec:thm2} proves the finite-$m$ Master Degree Variance inequality, the five-line Perron-alignment reduction, and Theorem~\ref{thm:lambda2}. Section~\ref{sec:thm3} proves Theorem~\ref{thm:posrank}(1), establishes the exact rank-$3$ signature $(+,+,-)$ of $W_{\mathrm{bg}}^*$, proves the four paired-box Gate~2 lemmas and Theorem~\ref{thm:posrank}(2A)--(2B), and analyzes the weighted $P_4$ sharpness witness, unbounded-rank barriers, and orthogonality to~\cite{SWZ26}. Section~\ref{sec:cert} documents the standalone Lean~4 formalization manifest and Python certification results. Section~\ref{sec:open} concludes with four open problems.
+
+%=============================================================================
+\section{Constant-Exponent Unilateral Spectral AKS (Theorem~\ref{thm:unilateral})}\label{sec:thm1}
+%=============================================================================
+
+\subsection{Self-Contained Foundational Analytic and Combinatorial Engines}\label{subsec:engines}
+
+To make this manuscript completely self-contained, we first state and prove the six analytic and combinatorial engines shared across Theorems~\ref{thm:unilateral}, \ref{thm:lambda2}, and~\ref{thm:posrank} (generalized from~\cite{Cha26sp} to arbitrary scale, budget, and adaptive-cap parameters).
+
+\begin{lemma}[Hereditary $\ind^\perp$-Subspace Interlacing and Comparison Against $\lambda_2(A)$]\label{lem:interlacing}
+Let $A\in\R^{n\times n}$ ($n\ge 2$) be any real symmetric matrix.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=1.9em]
+  \item \textup{(Hereditary $\ind^\perp$-interlacing.)} For every $U\subseteq[n]$ with $|U|=m\ge 2$ and every $1\le k\le m-1$,
+  \begin{equation}\label{eq:interlace}
+    \lambda_k^\perp(A_U) \;\le\; \lambda_k^\perp(A),
+    \qquad
+    \lambda_{\max}(P_U A_U P_U) \;\le\; \lambda_{\max}(P_n A P_n),
+  \end{equation}
+  and dually $\lminp(A_U)\ge\lminp(A)$.
+  \item \textup{(Regular equality vs.\ non-regular Perron leakage.)} For the adjacency matrix $A$ of a simple graph $G$, $\lambda_2(A)\le\lmaxp(A)\le\lambda_{\max}(P_n A P_n)$, with equality $\lmaxp(A)=\lambda_2(A)$ whenever $G$ is regular. On non-regular graphs, $\lambda_2(A)$ fails to bound $\lambda_{\max}(P_n A P_n)$: on $K_r\sqcup\overline{K}_r$ ($n=2r\ge 4$), $\lambda_2(A)=0$ while $\lambda_{\max}(P_n A P_n)=\frac{r-1}{2}=\frac{n-2}{4}$; on connected $\{v_0\}\vee(K_r\sqcup\overline{K}_r)$ ($n=2r+1\ge 5$), $0<\lambda_2(A)<\sqrt{r}<\sqrt{n/2}$ while $\lambda_{\max}(P_n A P_n)\ge\lambda_{\max}(P_{V\setminus\{v_0\}}A_{V\setminus\{v_0\}}P_{V\setminus\{v_0\}})=\frac{n-3}{4}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Zero-extension $\iota:\ind_U^\perp\hookrightarrow\ind_n^\perp$ (setting $\tilde{v}_i:=v_i$ on $U$ and $0$ on $[n]\setminus U$) is an isometric linear embedding satisfying $\tilde{v}^\top A\tilde{v}=v^\top A_U v$. By Courant--Fischer, for every $1\le k\le m-1$,
+\[
+  \lambda_k^\perp(A_U)
+  = \max_{\substack{W\subseteq\ind_U^\perp\\ \dim W = k}}\min_{\substack{v\in W\\ \|v\|_2=1}} v^\top A_U v
+  = \max_{\substack{W\subseteq\iota(\ind_U^\perp)\\ \dim W = k}}\min_{\substack{\tilde{v}\in W\\ \|\tilde{v}\|_2=1}} \tilde{v}^\top A\tilde{v}
+  \;\le\; \max_{\substack{W\subseteq\ind_n^\perp\\ \dim W = k}}\min_{\substack{\tilde{v}\in W\\ \|\tilde{v}\|_2=1}} \tilde{v}^\top A\tilde{v}
+  = \lambda_k^\perp(A).
+\]
+Setting $k=1$ and taking $\max(0,\cdot)$ yields~\eqref{eq:interlace}; replacing $A$ by $-A$ gives the dual lower bound.
+
+(2) Equation~\eqref{eq:cf-perp} at $k=1$ yields $\lambda_2(A)\le\lmaxp(A)\le\lambda_{\max}(P_n A P_n)$. If $G$ is $d$-regular, $A\ind_n=d\ind_n$ and $|x^\top A x|\le d\|x\|_2^2$ by AM--GM, so $\ind_n$ is a top eigenvector and the remaining eigenvectors span $\ind_n^\perp$, giving $\lmaxp(A)=\lambda_2(A)$. On $K_r\sqcup\overline{K}_r$, the spectrum is $\{r-1,0^{(r)},(-1)^{(r-1)}\}$ ($\lambda_2=0$), while $z:=\frac{1}{\sqrt{2r}}(\ind_{K_r}-\ind_{\overline{K}_r})\in\ind_n^\perp$ obeys $z^\top A z=\frac{r-1}{2}$. On $\{v_0\}\vee(K_r\sqcup\overline{K}_r)$, the $3\times 3$ quotient on $\spn(e_{v_0},r^{-1/2}\ind_{K_r},r^{-1/2}\ind_{\overline{K}_r})$ has characteristic polynomial $p(\mu)=\mu^3-(r-1)\mu^2-2r\mu+r(r-1)$, which satisfies $p(-r)<0<p(-\sqrt{r})$ and $p(0)>0>p(\sqrt{r})$, so $\lambda_2(A)=\mu_2\in(0,\sqrt{r})$, whereas Part~(1) on $U=V\setminus\{v_0\}$ gives $\lambda_{\max}(P_n A P_n)\ge\frac{r-1}{2}=\frac{n-3}{4}$.
+\end{proof}
+
+\begin{lemma}[Diagonal-Shift Concavification and Negative-Diagonal Shifted Density Floor---\texttt{Shifted B-W2}]\label{lem:shifted-bw2}
+Let $G'=G[U]$ ($m=|U|\ge 2$) have adjacency matrix $A_U$ ($(A_U)_{ii}=0$), $p':=d(G')>0$, $\rho':=(1-\frac{1}{m})p'>0$, $\lambda_+:=\lambda_{\max}(P_U A_U P_U)\ge 0$, spectral ratio $\kappa:=\frac{\lambda_+}{m\rho'}=\frac{\lambda_+}{(m-1)p'}\ge 0$, and shifted matrix and energy
+\[
+  \Wsh := A_U - \lambda_+ I_m, \qquad F_{\mathrm{sh}}(w) := \frac{1}{2m^2} w^\top \Wsh w.
+\]
+Then $P_U\Wsh P_U\preceq 0$ (so $F_{\mathrm{sh}}(w')-F_{\mathrm{sh}}(w)\le\frac{1}{m^2}(\Wsh w)^\top(w'-w)$ for all $w,w'\in\mathcal{P}(S,\alpha)$) and $\rho_{\mathrm{sh}}:=\frac{1}{m^2}\ind_m^\top\Wsh\ind_m=(1-\kappa)\rho'$. Furthermore, suppose $g_{A_U}(\gamma_{\mathrm{cap}})\le(1+\tilde{\eps}_0)\rho'$ for some $\gamma_{\mathrm{cap}}\in(0,1)$ and $\tilde{\eps}_0\ge 0$, and set $\tau:=\tilde{\eps}_0+\sqrt{\tilde{\eps}_0(1+\tilde{\eps}_0)}\ge 0$ (so $1+\tilde{\eps}_0=\frac{(1+\tau)^2}{1+2\tau}$). For any $S\subseteq[m]$ with $|S|/m=1-\eta$ ($\eta\in[0,1)$) and shifted internal density $d_{\mathrm{sh}}(S):=\frac{1}{|S|^2}\ind_S^\top\Wsh\ind_S$:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=1.9em]
+  \item \textup{(Master family.)} For $\eta\in(0,1)$ and every $u\in(\max(\eta,\gamma_{\mathrm{cap}}),1)$,
+  \begin{equation}\label{eq:bw2-master}
+    \frac{d_{\mathrm{sh}}(S)}{\rho'} \;\ge\; \frac{\frac{u-\eta}{1-\eta}-(1+\tilde{\eps}_0)u^2}{(u-\eta)(1-u)} - \frac{\kappa}{1-\eta}.
+  \end{equation}
+  \item \textup{(Exact sharp bound.)} For $\eta\in(0,1)$, whenever $\eta\ge\gamma_{\mathrm{cap}}$ (or, when $\tilde{\eps}_0>0$, whenever $u^*:=\frac{\eta(1+2\tau)}{\eta+(1+\eta)\tau}\ge\gamma_{\mathrm{cap}}$),
+  \begin{equation}\label{eq:bw2-sharp}
+    \frac{d_{\mathrm{sh}}(S)}{\rho'} \;\ge\; 1 - \frac{\eta^2+2\eta\tau}{(1-\eta)^2} - \frac{\kappa}{1-\eta}.
+  \end{equation}
+  \item \textup{(Unconditional closed-form on $[0,1/3]$.)} Whenever $\gamma_{\mathrm{cap}}\le\frac{1}{2}$ and $\eta\in[0,1/3]$,
+  \begin{equation}\label{eq:bw2-closed}
+    \frac{d_{\mathrm{sh}}(S)}{\rho'} \;\ge\; 1 - 2\left(\frac{\eta}{1-\eta}\right)^2 - \tilde{\eps}_0\left(\frac{1+\eta}{1-\eta}\right)^2 - \frac{\kappa}{1-\eta},
+  \end{equation}
+  and the right-hand side is strictly decreasing in $\eta\in[0,1/3]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For any $u\in\ind_m^\perp$, $u^\top\Wsh u=u^\top A_U u-\lambda_+\|u\|_2^2\le(\lmaxp(A_U)-\lambda_+)\|u\|_2^2\le 0$. Expanding the quadratic $F_{\mathrm{sh}}(w')$ around $w$ yields concavity on $\mathcal{P}(S,\alpha)$, and $\frac{1}{m^2}\ind_m^\top\Wsh\ind_m=\rho'-\frac{\lambda_+}{m}=(1-\kappa)\rho'$.
+
+For (1)--(3), set $B:=[m]\setminus S$ ($|B|=\eta m$), $X_{\mathrm{sh}}:=\frac{1}{m^2}\ind_S^\top\Wsh\ind_S=(1-\eta)^2 d_{\mathrm{sh}}(S)$, $Y_{\mathrm{sh}}:=\frac{1}{m^2}\ind_B^\top\Wsh\ind_B$, and $Z_{\mathrm{sh}}:=\frac{2}{m^2}\ind_S^\top\Wsh\ind_B$. Since $A_U\ge 0$ has zero diagonal, $Y_{\mathrm{sh}}=\frac{1}{m^2}\ind_B^\top A_U\ind_B-\frac{\lambda_+|B|}{m^2}\ge-\kappa\eta\rho'$, and $X_{\mathrm{sh}}+Y_{\mathrm{sh}}+Z_{\mathrm{sh}}=\rho_{\mathrm{sh}}=(1-\kappa)\rho'$. Fix $u\in(\max(\eta,\gamma_{\mathrm{cap}}),1)$, set $c:=\frac{u-\eta}{1-\eta}\in(0,1)$ ($1-c=\frac{1-u}{1-\eta}>0$), and test $w(c):=\ind_B+c\ind_S\in\mathcal{F}_m(u)$. Substituting $Z_{\mathrm{sh}}=\rho_{\mathrm{sh}}-X_{\mathrm{sh}}-Y_{\mathrm{sh}}$ on the left while retaining $\|w(c)\|_2^2=m(\eta+c^2(1-\eta))$ and using $g_{A_U}(u)\le(1+\tilde{\eps}_0)\rho'$ on the right gives
+\[
+  c\rho_{\mathrm{sh}} + (1-c)Y_{\mathrm{sh}} - c(1-c)X_{\mathrm{sh}}
+  = \frac{1}{m^2}w(c)^\top\Wsh w(c)
+  \;\le\; (1+\tilde{\eps}_0)\rho' u^2 - \kappa\rho'\bigl(\eta+c^2(1-\eta)\bigr).
+\]
+Using $(1-c)Y_{\mathrm{sh}}\ge-(1-c)\kappa\eta\rho'$ and the exact identity $-c-(1-c)\eta+\eta+c^2(1-\eta)=-c(1-c)(1-\eta)$ yields
+\[
+  c(1-c)X_{\mathrm{sh}} \;\ge\; c\rho' - (1+\tilde{\eps}_0)\rho' u^2 - c(1-c)(1-\eta)\kappa\rho'.
+\]
+Dividing by $c(1-c)(1-\eta)^2=(u-\eta)(1-u)>0$ proves~\eqref{eq:bw2-master}.
+
+For~(2), if $\tilde{\eps}_0=0$ ($\tau=0$), use $\frac{u-\eta}{1-\eta}-u^2=\frac{(1-u)(u(1-\eta)-\eta)}{1-\eta}$ and let $u\uparrow 1^-$. If $\tilde{\eps}_0>0$, set $D:=\eta+(1+\eta)\tau$ and substitute $u=u^*=\frac{\eta(1+2\tau)}{D}$ ($u^*-\eta=\frac{\eta(1-\eta)(1+\tau)}{D}>0$, $1-u^*=\frac{(1-\eta)\tau}{D}>0$, $1+\tilde{\eps}_0=\frac{(1+\tau)^2}{1+2\tau}$) into~\eqref{eq:bw2-master} to obtain $\frac{\tau(1-2\eta-2\eta\tau)}{(1-\eta)^2\tau}-\frac{\kappa}{1-\eta}=1-\frac{\eta^2+2\eta\tau}{(1-\eta)^2}-\frac{\kappa}{1-\eta}$. For~(3), at $\eta=0$ we have $d_{\mathrm{sh}}([m])/\rho'=1-\kappa\ge 1-\tilde{\eps}_0-\kappa$; for $\eta\in(0,1/3]$ and $\gamma_{\mathrm{cap}}\le\frac{1}{2}$, testing $u=\frac{1+\eta}{2}\in(\max(\eta,\gamma_{\mathrm{cap}}),1)$ ($u-\eta=1-u=\frac{1-\eta}{2}$) in~\eqref{eq:bw2-master} yields~\eqref{eq:bw2-closed}, whose subtracted terms are strictly increasing on $[0,1/3]$.
+\end{proof}
+
+\begin{lemma}[Fixed-Scale and Adaptive-Scale Combinatorial Density Increment]\label{lem:di}
+Let $G=(V,E)$ be a finite simple graph on $n\ge 2$ vertices with combinatorial density $d(G)\ge p>0$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=1.9em]
+  \item \textup{(Fixed-scale density increment.)} Let $\gamma_0\in(0,1)$ and $\eps_0>0$ obey $(1+\eps_0)\gamma_0<1$, set $E_0:=\frac{\ln(1/\gamma_0)}{\ln(1+\eps_0)}>1$ and $\mlb:=p^{E_0}n$, and assume $\mlb\ge 2/\gamma_0$. Then there exist an integer $0\le k\le k_{\max}:=\frac{\ln(1/p)}{\ln(1+\eps_0)}$ and a chain $G=G_0\supsetneq G_1\supsetneq\dots\supsetneq G_k=G[U]$ ($m:=|U|$, $p':=d(G[U])$) such that at every step $0\le i\le k$ ($n_i:=|V(G_i)|$, $p_i:=d(G_i)$),
+  \begin{equation}\label{eq:di-fixed}
+    n_i \ge \gamma_0^i n \ge \mlb \ge \frac{2}{\gamma_0},
+    \qquad
+    p_i \ge (1+\eps_0)^i p,
+    \qquad
+    p_i n_i \ge \mlb,
+    \qquad
+    (n_i-1)p_i \ge \mlb - 1,
+  \end{equation}
+  and at termination every $S\subseteq U$ with $|S|\ge\gamma_0 m$ obeys $2e_{G[U]}(S)\le(1+\eps_0)p'|S|(|S|-1)$.
+  \item \textup{(Adaptive-scale density increment---all-scale cap \textup{(AC)}.)} For any real $E>1$, set $\mlb:=p^E n$ and assume $\mlb\ge 2$. Iteratively replacing $G_i$ by any $G_i[S]$ ($|S|\ge 2$) obeying $d(G_i[S])>d(G_i)(|V(G_i)|/|S|)^{1/E}$ halts at an induced subgraph $G'=G[U]$ ($m:=|U|\ge 2$, $p':=d(G')\ge p>0$) satisfying
+  \begin{equation}\label{eq:di-adapt}
+    (p')^E m \ge p^E n = \mlb,
+    \qquad
+    m \ge \mlb,
+    \qquad
+    p' m \ge \mlb,
+    \qquad
+    (m-1)p' \ge \mlb - 1,
+  \end{equation}
+  and the \emph{all-scale discrete cap} down to $|S|=2$:
+  \begin{equation*}
+    \forall\, S\subseteq U\text{ with } 2\le |S|\le m:\qquad
+    2e_{G'}(S) \;\le\; p'\left(\frac{m}{|S|}\right)^{1/E}|S|(|S|-1). \tag{AC}\label{eq:AC}
+  \end{equation*}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) At each step $i$, $1\ge p_i\ge(1+\eps_0)^i p$ forces $i\le k_{\max}$, so $n_i\ge\gamma_0^i n\ge\gamma_0^{k_{\max}}n=p^{E_0}n=\mlb\ge 2/\gamma_0$ (whence $|S|\ge\gamma_0 n_i\implies |S|\ge 2$). Any cap violation $S\subseteq V(G_i)$ has $|S|<n_i$ strictly, forcing termination at some $k\le\lfloor k_{\max}\rfloor$. Since $(1+\eps_0)\gamma_0<1$, $i\mapsto((1+\eps_0)\gamma_0)^i$ is decreasing on $[0,k_{\max}]$, so $p_i n_i\ge p((1+\eps_0)\gamma_0)^{k_{\max}}n=\mlb$ and $(n_i-1)p_i=p_i n_i-p_i\ge\mlb-1$.
+
+(2) Each step strictly increases $d(G_i)^E|V(G_i)|$ and strictly decreases $|V(G_i)|$, forcing termination at $G'=G[U]$ obeying~\eqref{eq:AC} and $(p')^E m\ge\mlb$. Since $p'\in(0,1]$ and $E>1$, $m\ge p'm\ge(p')^E m\ge\mlb$ and $(m-1)p'=p'm-p'\ge\mlb-1$.
+\end{proof}
+
+\begin{lemma}[General Exact Bernoulli Cap Lifting---Zero $O(1/(\gamma m))$ Loss]\label{lem:bern-cap}
+Let $G'=G[U]$ ($m=|U|\ge 2$, $p'=d(G')>0$, $\rho'=(1-\frac{1}{m})p'$) obey $2e_{G'}(S)\le(1+\eps_0)p'|S|(|S|-1)$ for every $S\subseteq U$ with $|S|\ge\gamma_0 m$, where $0<\gamma_0<\gamma\le 1$ and $\eps_0\ge 0$. Then
+\begin{equation}\label{eq:bern-cap}
+  \frac{g_{A_U}(\gamma)}{\rho'} \;\le\; 1 + \eps_0 + \frac{1}{2}\left(\frac{\gamma_0}{\gamma}\right)^2 m^2 e^{-2(\gamma-\gamma_0)^2 m}.
+\end{equation}
+In particular, when $\gamma_0=\frac{1}{2}\gamma$, $\frac{g_{A_U}(\gamma)}{\rho'}\le 1+\eps_0+\frac{m^2}{8}e^{-\frac{1}{2}\gamma^2 m}$; and under the \texttt{F3} tuple $(\gamma_0=\frac{\sqrt{\eps}}{12\sqrt{2}},\,\eps_0=\frac{3}{128}\eps,\,\gamma\ge\alpha=\frac{\sqrt{\eps}}{6\sqrt{2}})$, every $m\ge m_0^{\mathrm{F3}}(\eps):=\frac{864}{\eps}\ln(\frac{175}{\eps})$ satisfies $m>2/\gamma_0$ and $g_{A_U}(\gamma)\le(1+\frac{1}{32}\eps)\rho'$.
+\end{lemma}
+
+\begin{proof}
+Fix $w\in\mathcal{F}_m(\gamma)$, set $W:=\gamma m$, draw independent $X_v\sim\mathrm{Bernoulli}(w_v)$ ($v\in U$), and let $X:=\{v\in U:X_v=1\}$, $S:=|X|$ ($\E[S]=W$). Since $(A_U)_{vv}=0$, $\E[2e_{G'}(X)]=w^\top A_U w$. Splitting on $\{S\ge\gamma_0 m\}$ and $\{S<\gamma_0 m\}$ (using $2e_{G'}(X)\le S(S-1)<(\gamma_0 m)^2$) yields $2e_{G'}(X)\le(1+\eps_0)p' S(S-1)+\ind_{\{S<\gamma_0 m\}}(\gamma_0 m)^2$. By Cauchy--Schwarz ($\sum_v w_v^2\ge W^2/m$),
+\[
+  \E[S(S-1)] = W^2 + \sum_{v\in U} w_v(1-w_v) - W = W^2 - \sum_{v\in U} w_v^2 \;\le\; \left(1-\frac{1}{m}\right)W^2,
+\]
+absorbing $1-\frac{1}{m}$ cleanly into $\rho'=(1-\frac{1}{m})p'$ with zero $O(1/(\gamma m))$ loss. By Hoeffding's inequality~\cite{Hoe63}, $\Prob(S<\gamma_0 m)=\Prob(W-S>(\gamma-\gamma_0)m)\le e^{-2(\gamma-\gamma_0)^2 m}$. Taking expectations, dividing by $W^2=(\gamma m)^2$, and using $\rho'=\frac{2e(G')}{m^2}\ge\frac{2}{m^2}$ (since $p'>0\implies e(G')\ge 1$) yields~\eqref{eq:bern-cap}. For the \texttt{F3} tuple, $2(\gamma-\gamma_0)^2\ge\frac{\eps}{144}$, $(\gamma_0/\gamma)^2\le\frac{1}{4}$, and setting $u:=\frac{\eps m}{576}$ ($\ln u<u$) gives $\frac{\eps}{144}m-2\ln m>\frac{\eps}{288}m-2\ln(\frac{576}{\eps})\ge 3\ln(\frac{175}{\eps})-2\ln(\frac{576}{\eps})>\ln(\frac{16}{\eps})$ (since $175^3=5{,}359{,}375>5{,}308{,}416=16\cdot 576^2$), whence $\frac{m^2}{8}e^{-\frac{\eps}{144}m}<\frac{\eps}{128}$ and $\eps_0+\frac{\eps}{128}=\frac{\eps}{32}$.
+\end{proof}
+
+\begin{lemma}[Self-Contained General Bernoulli Rounding]\label{lem:bern-round}
+Let $G'=G[U]$ ($m=|U|\le n$), $\eps\in(0,1]$, and let $w\in[0,1]^m$ on $S:=\supp(w)$ have total mass $W_S:=\sum_{v\in S}w_v=\alpha m>0$ and satisfy $d_{\min}\le(A_U w)_v\le(1+\frac{11}{20}\eps)d_{\min}$ for every $v\in S$, with $0<d_{\min}\le W_S$. If $\frac{\eps^2}{192}d_{\min}>\ln(2n+1)$, then there exists $R\subseteq S$ such that $G[R]$ is $(1+\eps)$-nearly regular, $\delta(G[R])\ge 1$, and
+\begin{equation}\label{eq:bern-round}
+  |R| \;>\; \left(1-\frac{1}{8}\eps\right)\alpha m \;\ge\; \frac{7}{8}\alpha m.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Include each $v\in S$ in $R$ independently with probability $w_v$ ($Z_v\sim\mathrm{Bernoulli}(w_v)$), and set $\delta_r:=\frac{1}{8}\eps\in(0,\frac{1}{8}]$. For any sum $Y=\sum_j Y_j$ of independent $[0,1]$-valued random variables with mean $\mu>0$, Markov's inequality on $\E[e^{tY}]\le\exp(\mu(e^t-1))$ at $t=\ln(1\pm\delta_r)$ yields $\Prob(Y\le(1-\delta_r)\mu)\le e^{-\frac{1}{2}\delta_r^2\mu}$ and $\Prob(Y\ge(1+\delta_r)\mu)\le e^{-\frac{1}{3}\delta_r^2\mu}$ (using $(1-x)\ln(1-x)+x\ge\frac{1}{2}x^2$ and $(1+x)\ln(1+x)-x\ge\frac{1}{3}x^2$ on $[0,1]$). Here $|R|=\sum_{v\in S}Z_v$ has mean $W_S\ge d_{\min}$, and because $(A_U)_{vv}=0$, for every $v\in S$ the induced degree $\deg_{G[R]}(v)=\sum_{u\in S\setminus\{v\}}(A_U)_{vu}Z_u$ is independent of $Z_v$ with mean $d_v:=(A_U w)_v\ge d_{\min}$. Weighting the union bound by $\Prob(v\in R)=w_v$ (using $\frac{1}{3}\delta_r^2=\frac{\eps^2}{192}$ and $2W_S\le 2m\le 2n$):
+\begin{align*}
+  \Prob\Bigl(|R|\le(1-\delta_r)W_S\text{ or }\exists\,v\in R:\deg_{G[R]}(v)\notin\bigl((1-\delta_r)d_v,(1+\delta_r)d_v\bigr)\Bigr)
+  &\;\le\; e^{-\frac{\delta_r^2}{2}W_S} + \sum_{v\in S} 2w_v e^{-\frac{\delta_r^2}{3}d_{\min}}\\
+  &\;\le\; (2n+1)e^{-\frac{\eps^2}{192}d_{\min}} < 1.
+\end{align*}
+Hence some $R\subseteq S$ obeys $|R|>(1-\frac{1}{8}\eps)\alpha m$ and $(1-\delta_r)d_{\min}<\deg_{G[R]}(v)<(1+\delta_r)(1+\frac{11}{20}\eps)d_{\min}$ for all $v\in R$. Thus $\delta(G[R])\ge 1$, and $(1-\frac{1}{8}\eps)(1+\eps)-(1+\frac{1}{8}\eps)(1+\frac{11}{20}\eps)=\frac{\eps(32-31\eps)}{160}>0$ on $(0,1]$ yields $\Delta(G[R])<(1+\eps)\delta(G[R])$.
+\end{proof}
+
+\begin{lemma}[Elementary $x/\ln(3x)$ Inversion and Sub-Gaussian Spectral Norm Bound]\label{lem:xlog-net}
+\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=1.9em]
+  \item \textup{(Inversion claim.)} For every $M\ge 1$ and every $x\ge 2M\ln(6M)$, we have $\frac{x}{\ln(3x)}>M$.
+  \item \textup{(Sub-Gaussian operator norm.)} Let $A\in\{0,1\}^{n\times n}$ ($n\ge 2$) be a symmetric random adjacency matrix with $A_{ii}=0$ and independent upper-triangular entries $A_{ij}\sim\mathrm{Bernoulli}(M_{ij})$ ($1\le i<j\le n$, $M_{ii}=0$). Then $\Prob(\|A-M\|_{\op}\ge 4\sqrt{n})\le 2e^{-1.8n}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Set $x_0:=2M\ln(6M)$ and $y:=\ln(6M)\ge\ln 6>1$. On $[x_0,\infty)$, $3x>e$ so $x/\ln(3x)$ is strictly increasing, and $y>\ln y$ gives $2y>y+\ln y=\ln(6My)=\ln(3x_0)$, hence $x_0/\ln(3x_0)=2My/\ln(3x_0)>M$.
+
+(2) For any unit $x\in S^{n-1}$, $x^\top(A-M)x=2\sum_{i<j}x_i x_j(A_{ij}-M_{ij})$ is a sum of independent mean-zero variables in intervals of length $2|x_i x_j|$ with $\sum_{i<j}(2|x_i x_j|)^2\le 2(\sum_i x_i^2)^2=2$, so Hoeffding's inequality~\cite{Hoe63} gives $\Prob(|x^\top(A-M)x|\ge t)\le 2e^{-t^2}$. A maximal $\frac{1}{4}$-separated net $\mathcal{N}\subset S^{n-1}$ satisfies $|\mathcal{N}|\le 9^n$ (by disjoint open balls of radius $1/8$ inside $B(0,9/8)$) and $\|A-M\|_{\op}\le 2\max_{y\in\mathcal{N}}|y^\top(A-M)y|$. Union-bounding at $t=2\sqrt{n}$ ($4-\ln 9>1.802>1.8$) gives $\Prob(\|A-M\|_{\op}\ge 4\sqrt{n})\le 9^n\cdot 2e^{-4n}<2e^{-1.8n}$.
+\end{proof}
+
+%-----------------------------------------------------------------------------
+\subsection{CND Falsification Contrast: Why Fixed-Budget Peeling and Naive Dyadic Halving Fail}\label{subsec:cnd-falsify}
+
+In~\cite{Cha26sp}, single-pass shifted peeling sets the peeled-mass halting budget equal to the fractional output mass ($D_r<\alpha=\frac{1}{6\sqrt{2}}\sqrt{\eps}$), giving Case~A exponential decay only $e^{-\eps'}$ and forcing density-increment shrinkage $\gamma_0=\frac{1}{2}\alpha=\Theta(\sqrt{\eps})$---the sole source of $\ln(1/\eps)$ in $\Csp(\eps)$. Three explicit CND constructions prove that naive fixed-budget single-pass peeling and naive dyadic halving are strictly blocked from removing $\ln(1/\eps)$:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=1.9em]
+  \item \emph{Constant-scale cap falsification ($W_{\mathrm{step}}$):} Fix $0<\delta\ll\alpha<\frac{1}{2}$ and $0\le q_1<q_0\le 1$ ($\Delta:=q_0-q_1>0$), and set $W_{\mathrm{step}}(\delta,q_0,q_1)(x,y):=q_0$ if $\min(x,y)<\delta$ and $q_1$ otherwise. Since $W_{\mathrm{step}}=q_0 J-\Delta\ind_{[\delta,1]}\ind_{[\delta,1]}^\top$, we have $P W_{\mathrm{step}} P\preceq 0$ identically (exact CND). Its density is $p=q_0-\Delta(1-\delta)^2$ and $g_{W_{\mathrm{step}}}(\gamma)=q_0-\Delta(1-\delta/\gamma)_+^2$, whence
+  \begin{equation}\label{eq:wstep-sharp}
+    \frac{g_{W_{\mathrm{step}}}(\alpha)-p}{g_{W_{\mathrm{step}}}(1/2)-p}
+    = \frac{(1-\delta)^2-(1-\delta/\alpha)^2}{(1-\delta)^2-(1-2\delta)^2}
+    \;\xrightarrow{\;\delta\to 0^+\;}\; \frac{1-\alpha}{\alpha},
+  \end{equation}
+  attaining Lemma~\ref{lem:scale-transfer} below with exact constant~$1$. Under a constant-scale cap $g_W(1/2)\le(1+c\eps)p$ at $\alpha=\Theta(\sqrt{\eps})$, $W_{\mathrm{step}}$ drives $g_W(\alpha)/p-1\to\frac{1-\alpha}{\alpha}c\eps=\Theta(\sqrt{\eps})\gg\eps$, defeating single-pass decay $e^{-\eps'}$.
+  \item \emph{Adaptive-scale pure-$O(1/\eps)$ cap falsification ($W_{\mathrm{pow}}$):} For $\sigma:=\frac{\eps}{C}\in(0,\frac{1}{2})$ and $c_0\in(0,\frac{1}{2}]$, set $W_{\mathrm{pow}}(\sigma,c_0)(x,y):=\min(1,c_0\min(x,y)^{-\sigma})$. Because $q(t)=\min(1,c_0 t^{-\sigma})$ is non-increasing, $W_{\mathrm{pow}}$ is exact CND (Remark~\ref{rem:sharpness}(1)) and its maximizer on $\mathcal{F}(\gamma)$ is $\ind_{[0,\gamma]}$. For every $\gamma\ge t_0:=c_0^{1/\sigma}=c_0^{C/\eps}$,
+  \[
+    g_{W_{\mathrm{pow}}}(\gamma)
+    = \frac{2}{\gamma^2}\int_0^\gamma (\gamma-t)q(t)\,dt
+    = \frac{2c_0}{(1-\sigma)(2-\sigma)}\gamma^{-\sigma} - O\!\left(\frac{t_0^{1-\sigma}}{\gamma}\right)
+    = \gamma^{-\eps/C}p\bigl(1-O(t_0)\bigr),
+  \]
+  while $g_{W_{\mathrm{pow}}}(\gamma)=1\le\gamma^{-\sigma}p$ for $\gamma\le t_0$. Thus $W_{\mathrm{pow}}(\eps/C)$ obeys $g_W(\gamma)\le\gamma^{-\eps/C}p$ at \emph{every} $\gamma\in(0,1]$ and saturates it at $\alpha=\Theta(\sqrt{\eps})$, giving $g_{W_{\mathrm{pow}}}(\alpha)/p-1=\frac{\eps}{2C}\ln(1/\eps)+O(\eps)=\Omega(\eps\ln(1/\eps))\gg\eps$---again defeating single-pass decay $e^{-\eps'}$.
+  \item \emph{Failure of naive dyadic halving:} Iteratively passing to a top-half induced subgraph $U_0\supset R_1\supset\dots\supset R_J$ without density increment amplifies cap excess whenever density remains flat on coarse scales: if $|R_j|=2^{-j}m$ and $\rho(R_j)\approx\rho_0$, then $g_{R_j}(\gamma)\le g_{U_0}(2^{-j}\gamma)$ roughly doubles $g_{R_j}(1/2)/\rho(R_j)-1$ at every halving (certified empirically at $4.87\times$ amplification in Section~\ref{subsec:py-cert}).
+\end{enumerate}
+
+%-----------------------------------------------------------------------------
+\subsection{The Shifted CND Scale-Transfer Inequality}\label{subsec:scale-transfer}
+
+The key structural discovery is that although $g_W(\alpha)$ can inflate by $\frac{1-\alpha}{\alpha}$ relative to $g_W(\beta)$ on a CND graph, the \emph{shifted} matrix $\Wsh=A_U-\lambda_+ I_m$ obeys a sharp five-line transfer inequality with \emph{exact cancellation of $-\kappa$} (zero $1/\alpha$ amplification of the spectral error $\kappa$).
+
+\begin{lemma}[Shifted CND Scale-Transfer Inequality---\texttt{Lemma G3.0}]\label{lem:scale-transfer}
+Let $G'=G[U]$ ($m=|U|\ge 2$, $p'=d(G')>0$, $\rho'=(1-\frac{1}{m})p'$, $\lambda_+=\lambda_{\max}(P_U A_U P_U)\ge 0$, $\kappa=\frac{\lambda_+}{(m-1)p'}$, $\Wsh=A_U-\lambda_+ I_m$). Fix $0<\alpha<\beta<1$ and suppose $g_{A_U}(\beta)\le(1+\tilde{\eps}_0(\beta))\rho'$. Then for every $w\in\mathcal{F}_m(\alpha)$, writing $g_{\mathrm{sh}}(w):=\frac{w^\top\Wsh w}{(\alpha m)^2}=\frac{2 F_{\mathrm{sh}}(w)}{\alpha^2}$,
+\begin{equation}\label{eq:scale-transfer}
+  \frac{g_{\mathrm{sh}}(w)}{\rho'} \;\le\; 1 - \kappa + \frac{\beta(1-\alpha)}{\alpha(1-\beta)}\,\tilde{\eps}_0(\beta).
+\end{equation}
+In particular, setting $H_0:=\max_{w\in\mathcal{F}_m(\alpha)} F_{\mathrm{sh}}(w)$, $\frac{H_0}{\frac{1}{2}\alpha^2\rho'}\le 1-\kappa+\frac{\beta(1-\alpha)}{\alpha(1-\beta)}\tilde{\eps}_0(\beta)$ (and at $\beta=\frac{1}{2}$, $\le 1-\kappa+\frac{1-\alpha}{\alpha}\tilde{\eps}_0(1/2)$).
+\end{lemma}
+
+\begin{proof}
+1.~Set $u:=w-\alpha\ind_m\in\ind_m^\perp$. Since $P_U\Wsh P_U\preceq 0$ and $\frac{1}{m^2}\ind_m^\top\Wsh\ind_m=\rho_{\mathrm{sh}}:=(1-\kappa)\rho'$,
+\[
+  0 \;\ge\; u^\top\Wsh u = w^\top\Wsh w - 2\alpha\,\ind_m^\top\Wsh w + \alpha^2 m^2\rho_{\mathrm{sh}}
+  \quad\Longrightarrow\quad
+  \frac{2\,\ind_m^\top\Wsh w}{m^2} \;\ge\; \alpha\,g_{\mathrm{sh}}(w) + \alpha\,\rho_{\mathrm{sh}}.
+\]
+
+2.~Set $c:=\frac{\beta-\alpha}{1-\alpha}\in(0,1)$ and $1-c=\frac{1-\beta}{1-\alpha}\in(0,1)$ (so $c+(1-c)\alpha=\beta$), and form the convex combination $w':=c\,\ind_m+(1-c)w\in\mathcal{F}_m(\beta)$.
+
+3.~Expanding $\frac{1}{m^2}(w')^\top\Wsh w'=c^2\rho_{\mathrm{sh}}+c(1-c)\frac{2\,\ind_m^\top\Wsh w}{m^2}+(1-c)^2\alpha^2 g_{\mathrm{sh}}(w)$ and substituting Step~1 gives
+\[
+  \frac{1}{m^2}(w')^\top\Wsh w'
+  \;\ge\; c\bigl(c+(1-c)\alpha\bigr)\rho_{\mathrm{sh}} + (1-c)\alpha\bigl(c+(1-c)\alpha\bigr)g_{\mathrm{sh}}(w)
+  = \frac{\beta(\beta-\alpha)}{1-\alpha}(1-\kappa)\rho' + \frac{\alpha\beta(1-\beta)}{1-\alpha}\,g_{\mathrm{sh}}(w).
+\]
+
+4.~Conversely, Cauchy--Schwarz gives $\|w'\|_2^2\ge\frac{1}{m}(\sum_{i=1}^m w'_i)^2=\beta^2 m$, so using $\lambda_+\ge 0$ and $g_{A_U}(\beta)\le(1+\tilde{\eps}_0(\beta))\rho'$:
+\[
+  \frac{1}{m^2}(w')^\top\Wsh w'
+  = \frac{1}{m^2}(w')^\top A_U w' - \frac{\lambda_+}{m^2}\|w'\|_2^2
+  \;\le\; \beta^2 g_{A_U}(\beta) - \beta^2\kappa\rho'
+  \;\le\; \beta^2\bigl(1-\kappa+\tilde{\eps}_0(\beta)\bigr)\rho'.
+\]
+
+5.~Applying the exact identity $\beta^2-\frac{\beta(\beta-\alpha)}{1-\alpha}=\frac{\alpha\beta(1-\beta)}{1-\alpha}$, subtracting $\frac{\beta(\beta-\alpha)}{1-\alpha}(1-\kappa)\rho'$ cancels $(1-\kappa)$ identically across both sides, and dividing by $\frac{\alpha\beta(1-\beta)}{1-\alpha}\rho'>0$ yields~\eqref{eq:scale-transfer}.
+\end{proof}
+
+%-----------------------------------------------------------------------------
+\subsection{Decoupled-Budget Shifted Saturated Peeling}\label{subsec:decoupled-peeling}
+
+The breakthrough mechanism of Theorem~\ref{thm:unilateral} is to \emph{decouple} the peeled-mass halting budget $\eta_{\mathrm{stop}}$ from the fractional output mass $\alpha$ ($\alpha\ll\eta_{\mathrm{stop}}$): because each saturated peeling step still peels mass at most $\alpha$ while paying multiplicative energy decay $e^{-\eps' t_r/\alpha}$, raising the halting budget to $\eta_{\mathrm{stop}}$ boosts Case~A exponential decay from $e^{-\eps'}$ to $e^{-\eps'\eta_{\mathrm{stop}}/\alpha}$ at zero extra density-increment cost, crushing the polynomial blow-up $B_0=O(1/\alpha)$ from Lemma~\ref{lem:scale-transfer} with $\alpha=\Theta(\frac{\eps}{\ln(1/\eps)})$!
+
+\begin{proposition}[Decoupled-Budget Shifted Saturated Peeling and Shift Removal]\label{prop:decoupled-peeling}
+Let $G'=G[U]$ ($m=|U|\ge 2$, $p'=d(G')>0$, $\rho'=(1-\frac{1}{m})p'$, $\lambda_+=\lambda_{\max}(P_U A_U P_U)\ge 0$, $\kappa=\frac{\lambda_+}{(m-1)p'}$, $\Wsh=A_U-\lambda_+ I_m$). Fix $\eps\in(0,1]$, set $\eps':=\frac{1}{2}\eps\in(0,\frac{1}{2}]$, and let $0<\alpha<\eta_{\mathrm{stop}}<1$ satisfy $\eta_{\mathrm{stop}}+2\alpha<1$ and $\alpha m>1$. Suppose there exist constants $c_{\mathrm{act}}\ge c_{\mathrm{mid}}>0$, $c_{\mathrm{halt}}>0$, and $B_0>0$ such that:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=1.9em]
+  \item \textup{(Initial energy cap.)} $\frac{H_0}{\frac{1}{2}\alpha^2\rho'}\le B_0$, where $H_0:=\max_{w\in\mathcal{P}([m],\alpha)} F_{\mathrm{sh}}(w)$;
+  \item \textup{(Uniform intermediate positivity and active-zone floor.)} For every $S\subseteq[m]$ with $1-|S|/m\in[0,\eta_{\mathrm{stop}}+\alpha]$, $\frac{d_{\mathrm{sh}}(S)}{\rho'}\ge c_{\mathrm{mid}}>0$, and on the active halting zone $1-|S|/m\in[0,\eta_{\mathrm{stop}})$, $\frac{d_{\mathrm{sh}}(S)}{\rho'}\ge c_{\mathrm{act}}\ge c_{\mathrm{mid}}$;
+  \item \textup{(Halting-zone density floor.)} For every $S\subseteq[m]$ with $1-|S|/m\in[\eta_{\mathrm{stop}},\eta_{\mathrm{stop}}+\alpha]$, $\frac{d_{\mathrm{sh}}(S)}{\rho'}\ge c_{\mathrm{halt}}>0$;
+  \item \textup{(Boosted exponential contradiction.)} $B_0\exp\bigl(-\frac{\eps'\eta_{\mathrm{stop}}}{\alpha}\bigr)<c_{\mathrm{halt}}$.
+\end{enumerate}
+Then Decoupled-Budget Saturated Peeling halts at some step $r\ge 0$ with $D_r<\eta_{\mathrm{stop}}$, outputting $w\in\mathcal{P}(U_r,\alpha)$ on $S:=\supp(w)$ with $\sum_{i\in S} w_i=\alpha m$ such that every $i\in S$ obeys
+\begin{equation}\label{eq:decoupled-sh}
+  \mu_{\mathrm{sh}} \;\le\; (\Wsh w)_i \;\le\; (1+\eps')\mu_{\mathrm{sh}},
+  \qquad
+  \mu_{\mathrm{sh}} \;\ge\; \frac{c_{\mathrm{act}}}{1+\eps'}\,\alpha(m-1)p' \;\ge\; \frac{2}{3}\,c_{\mathrm{act}}\,\alpha(m-1)p'.
+\end{equation}
+Furthermore, if $\kappa\le\frac{1}{20}\eps\cdot\frac{c_{\mathrm{act}}}{1+\eps'}\,\alpha$ (in particular, if $\kappa\le\frac{1}{30}c_{\mathrm{act}}\eps\alpha$), then setting $d_{\min}:=\mu_{\mathrm{sh}}\in(0,\alpha m]$ yields, for every $i\in S$,
+\begin{equation}\label{eq:decoupled-unsh}
+  d_{\min} \;\le\; (A_U w)_i \;\le\; \left(1+\frac{11}{20}\eps\right)d_{\min}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1 (Exact KKT optimality on $\mathcal{P}(U_r,\alpha)$).} Whenever $|U_r|/m=1-D_r>\alpha$, the polytope $\mathcal{P}(U_r,\alpha)$ is nonempty (containing $\frac{\alpha}{1-D_r}\ind_{U_r}$), compact, and convex, so continuous concave $F_{\mathrm{sh}}$ attains its maximum $H_r:=F_{\mathrm{sh}}(w^{(r)})$ at some $w^{(r)}\in\mathcal{P}(U_r,\alpha)$. Set $d_i^{(r)}:=\frac{1}{m}(\Wsh w^{(r)})_i$, $\dbar^{(r)}:=\frac{1}{\alpha m}\sum_{i\in U_r}w_i^{(r)}d_i^{(r)}=\frac{2H_r}{\alpha}$, $I_{>0}:=\{i\in U_r:w_i^{(r)}>0\}$, and $I_{<1}:=\{j\in U_r:w_j^{(r)}<1\}$. Since $0<\alpha m<|U_r|$, both $I_{>0}$ and $I_{<1}$ are nonempty. For every $i\in I_{>0}$, $j\in I_{<1}$, and small $t>0$, $w(t):=w^{(r)}-te_i+te_j\in\mathcal{P}(U_r,\alpha)$ obeys $0\ge F_{\mathrm{sh}}(w(t))-F_{\mathrm{sh}}(w^{(r)})=\frac{t}{m}(d_j^{(r)}-d_i^{(r)})+O(t^2)$; letting $t\downarrow 0$ gives $d_i^{(r)}\ge d_j^{(r)}$. Setting $\mu^{(r)}:=\min_{i\in I_{>0}} d_i^{(r)}$, every $i\in U_r$ obeys $w_i^{(r)}>0\Rightarrow d_i^{(r)}\ge\mu^{(r)}$ and $w_i^{(r)}<1\Rightarrow d_i^{(r)}\le\mu^{(r)}$. Hence every vertex in $T^{(r)}:=\{i\in U_r:d_i^{(r)}>\mu^{(r)}\}$ is strictly saturated ($w_i^{(r)}=1$, forcing $|T^{(r)}|/m\le\alpha$ regardless of $\eta_{\mathrm{stop}}$), and
+\begin{equation}\label{eq:kkt-excess}
+  \frac{1}{m}\sum_{i\in T^{(r)}}\bigl(d_i^{(r)}-\mu^{(r)}\bigr)
+  = \frac{1}{m}\sum_{i\in I_{>0}} w_i^{(r)}\bigl(d_i^{(r)}-\mu^{(r)}\bigr)
+  = \alpha\bigl(\dbar^{(r)}-\mu^{(r)}\bigr) = 2H_r - \alpha\mu^{(r)}.
+\end{equation}
+
+\emph{Step 2 (Universal concave linear descent).} Let $S_r\subseteq T^{(r)}$ have mass $t_r:=|S_r|/m\le\alpha$, set $U_{r+1}:=U_r\setminus S_r$, and assume $1-D_{r+1}>\alpha$ ($D_{r+1}:=D_r+t_r$). Zero-padding $w^{(r+1)}\in\arg\max_{\mathcal{P}(U_{r+1},\alpha)}F_{\mathrm{sh}}$ onto $S_r$ and setting $u:=w^{(r+1)}-w^{(r)}\in\ind_m^\perp$, Lemma~\ref{lem:shifted-bw2}'s concavity and $\sum_{i\in U_r}u_i=0$ give
+\begin{equation}\label{eq:concave-descent}
+  H_{r+1}-H_r \;\le\; \frac{1}{m}\sum_{i\in U_r}\bigl(d_i^{(r)}-\mu^{(r)}\bigr)u_i
+  \;\le\; -\frac{1}{m}\sum_{i\in S_r}\bigl(d_i^{(r)}-\mu^{(r)}\bigr),
+\end{equation}
+because $u_i=-1$ on $S_r\subseteq T^{(r)}$ while KKT forces $(d_i^{(r)}-\mu^{(r)})u_i\le 0$ for every $i\in U_r\setminus S_r$.
+
+\emph{Step 3 (Decoupled peeling loop, Case~B elimination, and boosted Case~A decay).} Initialize $U_0:=[m]$ ($D_0:=0$). While $D_r<\eta_{\mathrm{stop}}$, compute $w^{(r)},H_r,\dbar^{(r)},\mu^{(r)}$. Note $1-D_r>1-\eta_{\mathrm{stop}}-\alpha>\alpha$, and for any $S_r\subseteq T^{(r)}$, $D_{r+1}=D_r+t_r<\eta_{\mathrm{stop}}+\alpha$ (so $1-D_{r+1}>\alpha$). By Hypothesis~(2), testing $v_s:=\frac{\alpha}{1-D_s}\ind_{U_s}\in\mathcal{P}(U_s,\alpha)$ yields $H_s\ge F_{\mathrm{sh}}(v_s)=\frac{1}{2}\alpha^2 d_{\mathrm{sh}}(U_s)\ge\frac{1}{2}c_{\mathrm{mid}}\alpha^2\rho'>0$ (and $\dbar^{(s)}>0$) for every step $s$ with $D_s\le\eta_{\mathrm{stop}}+\alpha$.
+\begin{itemize}[leftmargin=1.5em]
+  \item \emph{Case~B ($\mu^{(r)}<\frac{1}{2}\dbar^{(r)}$, including $\mu^{(r)}\le 0$):} Peel $S_r:=T^{(r)}$. By~\eqref{eq:kkt-excess}, $\frac{1}{m}\sum_{i\in T^{(r)}}(d_i^{(r)}-\mu^{(r)})=2H_r-\alpha\mu^{(r)}>2H_r-\frac{1}{2}\alpha\dbar^{(r)}=H_r>0$, so $T^{(r)}\neq\emptyset$ and~\eqref{eq:concave-descent} forces $H_{r+1}<0$, contradicting $H_{r+1}\ge\frac{1}{2}c_{\mathrm{mid}}\alpha^2\rho'>0$. Thus Case~B never occurs.
+  \item \emph{Case~A ($\mu^{(r)}\ge\frac{1}{2}\dbar^{(r)}>0$):} Set $T_+^{(r)}:=\{i\in U_r:d_i^{(r)}>(1+\eps')\mu^{(r)}\}\subseteq T^{(r)}$. If $T_+^{(r)}=\emptyset$, halt and output $w:=w^{(r)}$. Otherwise peel $S_r:=T_+^{(r)}$ ($t_r=|S_r|/m\in(0,\alpha]$). By~\eqref{eq:concave-descent}, $H_r-H_{r+1}>\eps'\mu^{(r)}t_r\ge\frac{\eps' t_r}{2}\dbar^{(r)}=\frac{\eps' t_r}{\alpha}H_r$, whence $0<H_{r+1}<(1-\frac{\eps' t_r}{\alpha})H_r\le e^{-\eps' t_r/\alpha}H_r$.
+\end{itemize}
+
+\emph{Step 4 (Halting contradiction).} If peeling never halted while $D_r<\eta_{\mathrm{stop}}$, since each step removes at least one vertex, there is a first step $R\ge 1$ with $D_R\ge\eta_{\mathrm{stop}}$. Since $D_{R-1}<\eta_{\mathrm{stop}}$ and $t_{R-1}\le\alpha$, we have $D_R\in[\eta_{\mathrm{stop}},\eta_{\mathrm{stop}}+\alpha)$. Multiplying Case~A decay over $r=0,\dots,R-1$ ($\sum_{r=0}^{R-1}t_r=D_R\ge\eta_{\mathrm{stop}}$) and using Hypotheses~(1), (4), and~(3):
+\[
+  c_{\mathrm{halt}} \;\le\; \frac{d_{\mathrm{sh}}(U_R)}{\rho'} \;\le\; \frac{H_R}{\frac{1}{2}\alpha^2\rho'}
+  \;<\; \frac{H_0}{\frac{1}{2}\alpha^2\rho'}\exp\!\left(-\frac{\eps' D_R}{\alpha}\right)
+  \;\le\; B_0\exp\!\left(-\frac{\eps'\eta_{\mathrm{stop}}}{\alpha}\right) \;<\; c_{\mathrm{halt}},
+\]
+a contradiction. Thus peeling halts at some $D_r<\eta_{\mathrm{stop}}$ in Case~A with $T_+^{(r)}=\emptyset$. Setting $\mu_{\mathrm{sh}}:=m\mu^{(r)}$ gives $\mu_{\mathrm{sh}}\le(\Wsh w)_i\le(1+\eps')\mu_{\mathrm{sh}}$ on $S=\supp(w)$. Averaging $d_i^{(r)}\le(1+\eps')\mu^{(r)}$ weighted by $w_i$ gives $\dbar^{(r)}\le(1+\eps')\mu^{(r)}$, hence by Hypothesis~(2) on $D_r<\eta_{\mathrm{stop}}$, $\mu_{\mathrm{sh}}\ge\frac{2m H_r}{(1+\eps')\alpha}\ge\frac{d_{\mathrm{sh}}(U_r)}{1+\eps'}\alpha m\ge\frac{c_{\mathrm{act}}}{1+\eps'}\alpha(m-1)p'$, proving~\eqref{eq:decoupled-sh}.
+
+\emph{Step 5 (Shift removal).} For every $i\in S$, $(A_U w)_i=(\Wsh w)_i+\lambda_+ w_i$ with $0<w_i\le 1$ and $\lambda_+\ge 0$, so $d_{\min}:=\mu_{\mathrm{sh}}\le(A_U w)_i\le(1+\eps'+\frac{\lambda_+}{\mu_{\mathrm{sh}}})d_{\min}$. Under $\kappa\le\frac{1}{20}\eps\cdot\frac{c_{\mathrm{act}}}{1+\eps'}\alpha$, $\frac{\lambda_+}{\mu_{\mathrm{sh}}}\le\frac{(1+\eps')\kappa}{c_{\mathrm{act}}\alpha}\le\frac{1}{20}\eps$, giving $1+\eps'+\frac{\lambda_+}{\mu_{\mathrm{sh}}}\le 1+\frac{11}{20}\eps$. Picking any $i\in S$ gives $d_{\min}\le(A_U w)_i\le\sum_{j\in S}w_j=\alpha m$.
+\end{proof}
+
+%-----------------------------------------------------------------------------
+\subsection{Proof of Theorem~\ref{thm:unilateral}(1): Constant-Exponent Regimes (\texttt{G3-1} and \texttt{G3-3})}\label{subsec:proof-thm1-1}
+
+\begin{proof}[Proof of Theorem~\ref{thm:unilateral}(1a) (\texttt{G3-1}, $E_0=2$)]
+Set $\eps':=\frac{1}{2}\eps\in(0,\frac{1}{2}]$, $\gamma_0:=\frac{1}{4}$, $\eps_0:=1$, $\beta_{\mathrm{cap}}:=\frac{1}{3}$, $\tilde{\eps}_0:=1.05$, $u:=0.40$, $\eta_{\mathrm{stop}}:=\frac{1}{20}$, $z:=2\ln(40/\eps)$, and $\alpha:=\frac{\eps'\eta_{\mathrm{stop}}}{z}=\frac{\eps}{80\ln(40/\eps)}\in(0,0.0034)$.
+
+\emph{Dense regime.}
+(i)~\emph{Density increment (Lemma~\ref{lem:di}(1)):} $(1+\eps_0)\gamma_0=\frac{1}{2}<1$, $E_0=\frac{\ln 4}{\ln 2}=2$, and $\mlb=p^2 n\ge 1400>8=2/\gamma_0$, yielding $G'=G[U]$ ($m:=|U|\ge\mlb$, $p':=d(G')\ge p$, $(m-1)p'\ge\mlb-1$) obeying $2e_{G'}(S)\le 2p'|S|(|S|-1)$ on all $|S|\ge\frac{1}{4}m$. (In the Zero-Increment refinement, take $U=V$, $m=n$, $(m-1)p'\ge(n-1)p$ directly.)
+
+(ii)~\emph{Bernoulli cap at $\beta_{\mathrm{cap}}=\frac{1}{3}$ (Lemma~\ref{lem:bern-cap}):} Here $(\gamma_0/\beta_{\mathrm{cap}})^2=\frac{9}{16}$ and $2(\beta_{\mathrm{cap}}-\gamma_0)^2=\frac{1}{72}$. Since $m\mapsto m^2 e^{-m/72}$ is strictly decreasing for $m\ge 144$, every $m\ge 1400$ satisfies $\frac{9}{32}m^2 e^{-m/72}\le\frac{9}{32}\cdot 1400^2 e^{-1400/72}<0.00199<0.05$, giving $g_{A_U}(1/3)\le 2.05\,\rho'=(1+\tilde{\eps}_0)\rho'$.
+
+(iii)~\emph{Hereditary interlacing (Lemma~\ref{lem:interlacing}(1)):} $\lambda_+:=\lambda_{\max}(P_U A_U P_U)\le\Lambda$, so $\kappa=\frac{\lambda_+}{(m-1)p'}\le\frac{\Lambda}{\mlb-1}\le\frac{\eps^2}{19{,}200\ln(40/\eps)}=\frac{1}{240}\eps\alpha<1.5\times 10^{-5}$.
+
+(iv)~\emph{Initial energy cap (Lemma~\ref{lem:scale-transfer} at $\beta=\frac{1}{3}$):} Since $\frac{\beta}{1-\beta}=\frac{1}{2}$,
+\[
+  \frac{H_0}{\frac{1}{2}\alpha^2\rho'} \;\le\; 1 - \kappa + \frac{1-\alpha}{2\alpha}(1.05) \;<\; 1 + \frac{0.525}{\alpha} = 1 + \frac{42\ln(40/\eps)}{\eps} =: B_0.
+\]
+
+(v)~\emph{Uniform \texttt{Shifted B-W2} floor (Lemma~\ref{lem:shifted-bw2}(1) at $u=0.40$):} Note $\eta_{\mathrm{stop}}+\alpha<0.05+0.0034<0.06<u=0.40$ and $u>\beta_{\mathrm{cap}}=\frac{1}{3}$. At $\eta=0$, $d_{\mathrm{sh}}([m])/\rho'=1-\kappa>0.99$; for every $\eta\in(0,0.06]$, $\frac{u-\eta}{1-\eta}\ge\frac{0.34}{0.94}>0.36170$, $(1+\tilde{\eps}_0)u^2=2.05(0.16)=0.328$, and $(u-\eta)(1-u)<0.24$, so~\eqref{eq:bw2-master} yields uniformly for all $\eta\in[0,0.06]$:
+\[
+  \frac{d_{\mathrm{sh}}(S)}{\rho'} \;\ge\; \frac{0.36170-0.328}{0.24} - \frac{\kappa}{0.94} \;>\; 0.1404 - 0.0001 \;>\; 0.14 =: c_{\mathrm{mid}} = c_{\mathrm{act}} = c_{\mathrm{halt}}.
+\]
+
+(vi)~\emph{Decoupled peeling, shift removal, and Bernoulli rounding:} From~\eqref{eq:g31-hyp} ($n\ge 2\implies 2n+1\ge 5$), $\alpha m>\frac{185{,}000}{80}\ln 5>3721\gg 1$ and $\eta_{\mathrm{stop}}+2\alpha<0.06<1$. Since $t\mapsto t\ln(40/t)$ is increasing on $(0,1]$,
+\[
+  B_0 e^{-\eps'\eta_{\mathrm{stop}}/\alpha}
+  = \left(1+\frac{42\ln(40/\eps)}{\eps}\right)\frac{\eps^2}{1600}
+  \;\le\; \frac{1+42\ln 40}{1600} \;<\; 0.098 \;<\; 0.14 = c_{\mathrm{halt}}.
+\]
+Proposition~\ref{prop:decoupled-peeling} outputs $w$ of mass $\alpha m$ with $\mu_{\mathrm{sh}}\ge\frac{0.14}{1.5}\alpha(m-1)p'>\frac{1}{12}\alpha(m-1)p'$. Since $\frac{12\kappa}{\alpha}\le\frac{12}{240}\eps=\frac{1}{20}\eps$, shift removal yields $d_{\min}\le(A_U w)_i\le(1+\frac{11}{20}\eps)d_{\min}$ with $d_{\min}>\frac{\eps}{960\ln(40/\eps)}(\mlb-1)$. By~\eqref{eq:g31-hyp}, $\frac{\eps^2}{192}d_{\min}>\frac{\eps^3}{184{,}320\ln(40/\eps)}(\mlb-1)>\ln(2n+1)$ ($184{,}320<185{,}000$), so Lemma~\ref{lem:bern-round} returns $R\subseteq S$ with $\delta(G[R])\ge 1$ and $|R|>\frac{7}{8}\alpha m=\frac{7}{640}\frac{\eps}{\ln(40/\eps)}m>\frac{\eps}{92\ln(40/\eps)}p^2 n$ ($\frac{640}{7}<91.43<92$).
+
+\emph{Sparse dichotomy.}
+Set $a:=\frac{3}{10}\beta$, $a':=\frac{1}{4}\beta$, $p_0:=n^{-a}$, and $x:=n^{2\beta/5}$. From $n\ge n_1(\eps,\beta)$, $M_2\ge 925{,}000\ln 40>3.41\times 10^6$ gives $\ln(6M_2)>16.83$ and $x\ge 2M_2\ln(6M_2)>3\times 10^7\,\beta^{-1}\eps^{-3}\ln(40/\eps)$. If $d(G)<p_0$, Tur\'an's theorem~\cite{Tur41} yields $\alpha(G)\ge\frac{n}{(n-1)d(G)+1}>\frac{n^a}{1+n^{-(1-a)}}$. Since $1-a\ge 0.7$, $a-a'=\frac{1}{20}\beta$, and $\ln n=\frac{5}{2\beta}\ln x$, we have $n^{1-a}(a-a')\ln n\ge x^{7/4}\cdot\frac{1}{8}\ln x>1$, so $n^{a-a'}\ge 1+(a-a')\ln n>1+n^{-(1-a)}$ and $\alpha(G)\ge n^{a'}$. If $d(G)\ge p_0$, then $\mlb=p_0^2 n=n^{1-\frac{3}{5}\beta}\ge n^{2/5}\ge x>1400$ ($\mlb-1\ge\frac{1}{2}x$) and $\frac{\Lambda}{\mlb-1}\le\frac{2}{x}<\frac{\eps^2}{19{,}200\ln(40/\eps)}$. By Lemma~\ref{lem:xlog-net}(1), $\frac{x}{\ln(3x)}>M_2=\frac{925{,}000\ln(40/\eps)}{\beta\eps^3}$, while $\ln(2n+1)<\ln(3n)=\ln 3+\frac{5}{2\beta}\ln x<\frac{5}{2\beta}\ln(3x)$, giving $\mlb-1\ge\frac{1}{2}x>\frac{185{,}000\ln(40/\eps)}{\eps^3}\ln(2n+1)$. The dense bound returns $|R|>\frac{\eps}{92\ln(40/\eps)}n^{1-\frac{3}{5}\beta}$. Since $1-\frac{17}{20}\beta\ge\frac{3}{20}$ and $(3\times 10^7)^{3/8}>636$, we have $n^{1-\frac{17}{20}\beta}\ge x^{3/8}>636\,\eps^{-9/8}(\ln(40/\eps))^{3/8}$; setting $t:=40/\eps\ge 40$ ($\max_{t\ge 40}(\ln t)^{5/8}t^{-1/8}=5^{5/8}e^{-5/8}<1.47$ and $636\cdot 40^{-1/8}>401>92\cdot 1.47$) yields $\frac{\eps}{92\ln(40/\eps)}n^{1-\frac{17}{20}\beta}>\frac{401}{92\cdot 1.47}>2.96>1$, proving $|R|>n^{\frac{1}{4}\beta}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:unilateral}(1b) (\texttt{G3-3}, $E_0<23$)]
+Set $\gamma_0:=\frac{1}{4}$, $\eps_0:=\frac{1}{16}$ ($(1+\eps_0)\gamma_0=\frac{17}{64}<1$, $E_0^{(3)}=\frac{\ln 4}{\ln(17/16)}<22.867<23$), $\beta_{\mathrm{cap}}:=\frac{1}{2}$, $\tilde{\eps}_0:=\frac{1}{12}$, $\eta_{\mathrm{stop}}:=\frac{1}{8}$, $z:=2\ln(16/\eps)$, and $\alpha:=\frac{\eps'\eta_{\mathrm{stop}}}{z}=\frac{\eps}{32\ln(16/\eps)}\in(0,0.0113)$. By Lemma~\ref{lem:bern-cap} at $(\frac{1}{2},\frac{1}{4})$, for all $m\ge 100$, $\frac{m^2}{8}e^{-m/8}\le\frac{100^2}{8}e^{-12.5}<0.00466<\frac{1}{48}=\tilde{\eps}_0-\eps_0$, giving $g_{A_U}(1/2)\le(1+\frac{1}{12})\rho'$. Lemma~\ref{lem:scale-transfer} at $\beta=\frac{1}{2}$ yields $B_0:=1+\frac{1}{12\alpha}=1+\frac{8\ln(16/\eps)}{3\eps}$. Since $\eta_{\mathrm{stop}}+\alpha<\frac{1}{8}+0.0113<\frac{11}{80}<\frac{1}{3}$ and $\kappa\le\frac{\eps^2}{1280\ln(16/\eps)}<0.00029$, Lemma~\ref{lem:shifted-bw2}(3) alone yields uniformly on $[0,\frac{11}{80}]$:
+\[
+  \frac{d_{\mathrm{sh}}(S)}{\rho'} \;\ge\; 1 - 2\left(\frac{11}{69}\right)^2 - \frac{1}{12}\left(\frac{91}{69}\right)^2 - \frac{0.00029}{69/80} \;>\; 0.8038 \;>\; 0.792 =: c_{\mathrm{mid}} = c_{\mathrm{act}} = c_{\mathrm{halt}}.
+\]
+Now $B_0 e^{-z}\le\frac{1+\frac{8}{3}\ln 16}{256}<0.0328<0.792$ ($24\times$ margin), $\alpha m>\frac{12{,}300}{32}\ln 5>618\gg 1$, Proposition~\ref{prop:decoupled-peeling} yields $\mu_{\mathrm{sh}}>\frac{0.792}{1.5}\alpha(m-1)p'>\frac{1}{2}\alpha(m-1)p'$, shift removal obeys $\frac{2\kappa}{\alpha}\le\frac{1}{20}\eps$, and rounding obeys $\frac{\eps^2}{192}d_{\min}>\frac{\eps^3}{12{,}288\ln(16/\eps)}(\mlb-1)>\ln(2n+1)$, yielding $|R|>\frac{7}{8}\alpha m>\frac{\eps}{37\ln(16/\eps)}p^{23}n$. Balancing $a:=\frac{3\beta}{4E_0^{(3)}}$, $a':=\frac{\beta}{35}<\frac{2\beta}{3E_0^{(3)}}$, $p_0:=n^{-a}$, and $x:=n^{\beta/4}\ge 2M_3\ln(6M_3)$ proves the sparse bound identically. (Our Lean~4 formalization also certifies the integer-exponent variant with $\mlb:=p^{23}n$, $a:=\frac{\beta}{30}$, $x:=n^{7\beta/30}$, $M_3^{\mathrm{Lean}}:=\frac{110{,}000\ln(16/\eps)}{\beta\eps^3}$, and $n_1^{\mathrm{Lean},(3)}:=(2M_3^{\mathrm{Lean}}\ln(6M_3^{\mathrm{Lean}}))^{30/(7\beta)}$, yielding the exact same $f(G,1+\eps)\ge n^{\beta/35}$.)
+\end{proof}
+
+%-----------------------------------------------------------------------------
+\subsection{Proof of Theorem~\ref{thm:unilateral}(2): Arbitrarily Sharp \texorpdfstring{$E_0=1+\delta$}{E\_0 = 1 + delta} (\texttt{G3-2}) and CND Graphon Rigidity}\label{subsec:proof-thm1-2}
+
+\begin{proof}[Proof of Theorem~\ref{thm:unilateral}(2) (\texttt{G3-2})]
+Write $\gamma_0:=\gamma_0(\delta)=4^{-(1+\delta)/\delta}\le\frac{1}{16}$, $\eps_0:=4^{1/\delta}-1\ge 3$ (so $(1+\eps_0)\gamma_0=\frac{1}{4}<1$ and $\frac{\ln(1/\gamma_0)}{\ln(1+\eps_0)}=1+\delta$ identically), $\beta_{\mathrm{cap}}:=\frac{3}{2}\gamma_0\le\frac{3}{32}$, $1+\tilde{\eps}_0:=\frac{1}{2\beta_{\mathrm{cap}}}=\frac{1}{3\gamma_0}$, $u:=\frac{4}{3}\beta_{\mathrm{cap}}=2\gamma_0\le\frac{1}{8}$, $\eta_{\mathrm{stop}}:=\frac{1}{8}\beta_{\mathrm{cap}}=\frac{3}{16}\gamma_0$, $z:=2\ln(\frac{32}{\eps\eta_{\mathrm{stop}}})=2\ln(\frac{512}{3\eps\gamma_0})$, and $\alpha:=\frac{\eps'\eta_{\mathrm{stop}}}{z}=\frac{3\eps\gamma_0}{64\ln(512/(3\eps\gamma_0))}$.
+
+\emph{Part (2a) (Dense non-asymptotic).}
+Since $m_0(\delta)\ge\frac{8}{\gamma_0^2}\ln(384)>\frac{2}{\gamma_0}$, Lemma~\ref{lem:di}(1) returns $G'=G[U]$ ($m\ge\mlb\ge m_0(\delta)$, $(m-1)p'\ge\mlb-1$) obeying the discrete cap at $(\gamma_0,\eps_0)$. In Lemma~\ref{lem:bern-cap} at $(\beta_{\mathrm{cap}},\gamma_0)$, $(\gamma_0/\beta_{\mathrm{cap}})^2=\frac{4}{9}$, $2(\beta_{\mathrm{cap}}-\gamma_0)^2=\frac{1}{2}\gamma_0^2$, and $\tilde{\eps}_0-\eps_0=\frac{1}{3\gamma_0}-\frac{1}{4\gamma_0}=\frac{1}{12\gamma_0}$. Setting $t:=\frac{1}{8}\gamma_0^2 m\ge\ln(24/\gamma_0)>0$ and applying $t-2\ln t\ge 2-2\ln 2>0.6137>0$ on $(0,\infty)$:
+\[
+  \frac{1}{2}\gamma_0^2 m - 2\ln m
+  = 3t + (t-2\ln t) - 2\ln\!\left(\frac{8}{\gamma_0^2}\right)
+  \;>\; 3\ln\!\left(\frac{24}{\gamma_0}\right) - \ln 64 + 4\ln\gamma_0
+  = \ln(216\,\gamma_0) \;>\; \ln\!\left(\frac{8}{3}\gamma_0\right),
+\]
+proving $\frac{2}{9}m^2 e^{-\frac{1}{2}\gamma_0^2 m}<\frac{1}{12\gamma_0}=\tilde{\eps}_0-\eps_0$ for all $\delta\in(0,1]$ and $m\ge m_0(\delta)$; hence $g_{A_U}(\beta_{\mathrm{cap}})\le\frac{1}{2\beta_{\mathrm{cap}}}\rho'$.
+
+By Lemma~\ref{lem:scale-transfer} at $\beta=\beta_{\mathrm{cap}}$, since $\beta_{\mathrm{cap}}\tilde{\eps}_0=\frac{1}{2}-\beta_{\mathrm{cap}}$ and $\frac{\frac{1}{2}-\beta_{\mathrm{cap}}}{1-\beta_{\mathrm{cap}}}<\frac{1}{2}$, we get $\frac{H_0}{\frac{1}{2}\alpha^2\rho'}<1+\frac{1}{2\alpha}=:B_0$. Next, $\frac{\alpha}{\eta_{\mathrm{stop}}}=\frac{\eps}{2z}<\frac{1}{4\ln(512/3)}<0.05<1$, so $\eta_{\mathrm{stop}}+\alpha<2\eta_{\mathrm{stop}}=\frac{1}{4}\beta_{\mathrm{cap}}<u=\frac{4}{3}\beta_{\mathrm{cap}}$ and $\frac{1}{1-\eta}\le\frac{128}{125}<1.03$. For every $\eta\in(0,\frac{1}{4}\beta_{\mathrm{cap}}]$, $\frac{u-\eta}{1-\eta}>u-\eta\ge\frac{13}{12}\beta_{\mathrm{cap}}$, $(1+\tilde{\eps}_0)u^2=\frac{8}{9}\beta_{\mathrm{cap}}$, and $(u-\eta)(1-u)<\frac{4}{3}\beta_{\mathrm{cap}}$. Thus Lemma~\ref{lem:shifted-bw2}(1) cancels $\beta_{\mathrm{cap}}$ identically:
+\[
+  \frac{d_{\mathrm{sh}}(S)}{\rho'}
+  \;\ge\; \frac{(\frac{13}{12}-\frac{8}{9})\beta_{\mathrm{cap}}}{\frac{4}{3}\beta_{\mathrm{cap}}} - 1.03\,\kappa
+  = \frac{7}{48} - 1.03\,\kappa \;>\; 0.1458 - 10^{-5} \;>\; 0.14 =: c_{\mathrm{mid}} = c_{\mathrm{act}} = c_{\mathrm{halt}}
+\]
+(as $\kappa\le\frac{1}{240}\eps\alpha<10^{-5}$). Writing $X:=\frac{32}{\eps\eta_{\mathrm{stop}}}\ge\frac{8192}{3}>2730$, we have $z=2\ln X$, $\frac{1}{2\alpha}=\frac{X\ln X}{16}$, and
+\[
+  B_0 e^{-z} = \left(1+\frac{X\ln X}{16}\right)X^{-2} \;\le\; \frac{1}{2730^2} + \frac{\ln 2730}{16\cdot 2730} \;<\; 0.000182 \;<\; 0.14.
+\]
+Also $\alpha m>\frac{3\cdot 49{,}200}{64}\ln 5>3711\gg 1$. Proposition~\ref{prop:decoupled-peeling} gives $\mu_{\mathrm{sh}}>\frac{1}{12}\alpha(m-1)p'$, shift removal holds ($\frac{12\kappa}{\alpha}\le\frac{1}{20}\eps$), and $\frac{\eps^2}{192}d_{\min}>\frac{\eps^3\gamma_0}{49{,}152\ln(512/(3\eps\gamma_0))}(\mlb-1)>\ln(2n+1)$ ($49{,}152<49{,}200$; our Lean~4 formalization uses the slightly cleaner constant $50{,}000$). Lemma~\ref{lem:bern-round} returns $|R|>\frac{7}{8}\alpha m=\frac{21}{512}\frac{\eps\gamma_0}{\ln(512/(3\eps\gamma_0))}m>\frac{\eps\gamma_0}{25\ln(512/(3\eps\gamma_0))}p^{1+\delta}n$ ($\frac{21}{512}>0.041>0.04=\frac{1}{25}$).
+
+\emph{Part (2b) (CND Graphon Rigidity Corollary---6-line $L^2$-compactness proof).}
+Fix a CND graphon $W:[0,1]^2\to[0,1]$ with $p=\iint_{[0,1]^2}W\in(0,1]$ and any $\eta\in(0,p/2)$. Partition $[0,1]=\bigsqcup_{i=1}^n I_i^{(n)}$ into $n$ equal intervals of length $1/n$, let $W_{ij}^{(n)}:=n^2\iint_{I_i^{(n)}\times I_j^{(n)}} W\in[0,1]$ with step-graphon lift $\widehat{W}^{(n)}$ and zero-diagonal matrix $M^{(n)}:=W^{(n)}-\diag(W^{(n)})$. For any $z\in\ind_n^\perp$, $u_z:=\sum_{i=1}^n z_i\ind_{I_i^{(n)}}$ has $\int_0^1 u_z=0$, so $z^\top M^{(n)}z\le z^\top W^{(n)}z=n^2\langle u_z,T_W u_z\rangle\le 0$; hence $P_n M^{(n)} P_n\preceq 0$ identically, and $d(M^{(n)})\ge\frac{np-1}{n-1}\to p$. Sampling $G_n\sim G(n,M^{(n)})$, Lemma~\ref{lem:xlog-net}(2) gives an adjacency matrix $A_n$ with $\|A_n-M^{(n)}\|_{\op}\le 4\sqrt{n}$, hence $\lambda_{\max}(P_n A_n P_n)\le 4\sqrt{n}$ and $d(G_n)\ge p-\eta$ for all large~$n$. Part~(2a) yields $R_n\subseteq[n]$ with $|R_n|>\frac{\eps\gamma_0}{25\ln(512/(3\eps\gamma_0))}(p-\eta)^{1+\delta}n$, $t_n:=\frac{\delta(G_n[R_n])}{n}\in[c_0,1]$, and $t_n\le\frac{(A_n\ind_{R_n})_i}{n}\le(1+\eps)t_n$ on $R_n$, where $c_0:=\frac{7}{96}\alpha(p-\eta)^{1+\delta}>0$ absorbs the $-1$ in $\mlb-1$ cleanly because $\delta(G_n[R_n])>\frac{7}{8}\cdot\frac{0.14}{1.5}\alpha(\mlb-1)=\frac{49}{600}\alpha(\mlb-1)>\frac{7}{96}\alpha\mlb$ for all $\mlb\ge 10$ ($\frac{49}{600}\cdot\frac{9}{10}=0.0735>0.07292=\frac{7}{96}$). Lifting $x_n:=\sum_{i\in R_n}\ind_{I_i^{(n)}}\in L^\infty([0,1];[0,1])$ and $g_n:=\sum_{i=1}^n\frac{(A_n\ind_{R_n})_i}{n}\ind_{I_i^{(n)}}$, weak-$*$ compactness of the $L^\infty$ unit ball yields a subsequence with $x_n\rightharpoonup^* x\in L^\infty([0,1];[0,1])$ and $t_n\to t_0\in[c_0,1]$. By density of $C([0,1]^2)$ in $L^2([0,1]^2)$ and $L^2$-contraction of conditional expectation onto the $n\times n$ grid (or martingale convergence along dyadic $n=2^k$), $\|\widehat{W}^{(n)}-W\|_{L^2([0,1]^2)}\to 0$; by Hilbert--Schmidt compactness of $T_W$, $T_W x_n\to T_W x$ strongly in $L^2([0,1])$, while $\|g_n-T_{\widehat{W}^{(n)}}x_n\|_{L^2}\le n^{-3/2}(\|A_n-M^{(n)}\|_{\op}+\|\diag(W^{(n)})\|_{\op})\sqrt{n}\le\frac{4\sqrt{n}+1}{n}\to 0$, so $g_n\to T_W x$ strongly in $L^2([0,1])$. Since $t_n x_n\le x_n g_n\le(1+\eps)t_n x_n$ everywhere on $[0,1]$, weak-times-strong convergence gives $t_0\int_E x\le\int_E x(T_W x)\le(1+\eps)t_0\int_E x$ for every measurable $E\subseteq[0,1]$, forcing $t_0\le(T_W x)(u)\le(1+\eps)t_0$ for a.e.\ $u\in\{x>0\}$, with $\int_0^1 x=\lim\frac{|R_n|}{n}\ge\frac{\eps\gamma_0}{25\ln(512/(3\eps\gamma_0))}(p-\eta)^{1+\delta}$. Letting $\eta\downarrow 0$ proves~\eqref{eq:cnd-rigidity}.
+
+\emph{Part (2c) (Sparse $\eps$-independent bound).}
+If $\delta'\ge\min(\beta,\frac{1}{2})$, \eqref{eq:g32-sparse} holds trivially via a single vertex ($1\ge n^{\min(\beta,1/2)-\delta'}$). Otherwise set $d:=\min(\delta',\frac{1}{2})$, $a_*:=\min(\beta,\frac{1}{2})-\delta'>0$, $a:=\min(\beta,\frac{1}{2})-\frac{1}{2}d>a_*$, $\delta:=\frac{1}{2}d\in(0,\frac{1}{4}]$, and $p_0:=n^{-a}$. Since $a\le\frac{1}{2}$ and $\delta=\frac{1}{2}d$, we have $a\delta\le\frac{1}{4}d$, whence simultaneously $a(1+\delta)\le\beta-\frac{1}{4}d<\beta$ (so $\mlb/\Lambda=n^{\beta-a(1+\delta)}\ge n^{d/4}$) and $1-a(1+\delta)\ge\frac{1}{2}+\frac{1}{4}d>a_*+\frac{5}{4}d$. If $d(G)<p_0$, Tur\'an's theorem gives $\alpha(G)>\frac{n^a}{1+n^{-(1-a)}}\ge n^{a_*}$ for all $n\ge n_1^{(2)}(\eps,\delta')$. If $d(G)\ge p_0$, then $\mlb=n^{1-a(1+\delta)}\ge n^{1/2}$ and $\mlb/\Lambda\ge n^{d/4}$ clear all hypotheses~\eqref{eq:g32-hyp} (including the $50{,}000$ Lean floor) for all $n\ge n_1^{(2)}(\eps,\delta')$, returning $|R|>\frac{\eps\gamma_0(\delta)}{25\ln(512/(3\eps\gamma_0(\delta)))}n^{1-a(1+\delta)}>n^{a_*}$.
+\end{proof}
+
+%-----------------------------------------------------------------------------
+\subsection{Proof of Theorem~\ref{thm:unilateral}(3): Log-Free Linear Mass (\texttt{G3-4}) and Adaptive Engine (\texttt{G3-5})}\label{subsec:proof-thm1-3}
+
+\begin{proof}[Proof of Theorem~\ref{thm:unilateral}(3a) (\texttt{G3-4})]
+Take $\gamma_0:=\frac{1}{4}$, $\eps_0:=\frac{1}{32}\eps$ ($(1+\eps_0)\gamma_0\le\frac{33}{128}<1$, and $\ln(1+\frac{\eps}{32})\ge\frac{\eps/32}{1+1/32}=\frac{\eps}{33}\implies E_{\mathrm{const}}(\eps)\le\frac{33\ln 4}{\eps}<\frac{45.75}{\eps}<\frac{46}{\eps}$), $\beta_{\mathrm{cap}}:=\frac{1}{2}$, $\tilde{\eps}_0:=\frac{1}{24}\eps$, $\eta_{\mathrm{stop}}:=\frac{1}{6}$, and $\alpha:=\frac{1}{24}\eps$ (so $\frac{\eps'\eta_{\mathrm{stop}}}{\alpha}=2$ identically). Setting $t:=\frac{m}{16}\ge\ln(1800/\eps)>0$ and applying $t-2\ln t\ge 2-2\ln 2$:
+\[
+  \frac{m}{8} - 2\ln m = t + (t-2\ln t) - 2\ln 16 \;\ge\; \ln\!\left(\frac{1800 e^2}{1024\,\eps}\right) \;>\; \ln\!\left(\frac{12}{\eps}\right),
+\]
+since $\frac{1800 e^2}{1024}>12.988>12$. Thus $\frac{m^2}{8}e^{-m/8}<\frac{\eps}{96}=\tilde{\eps}_0-\eps_0$ for all $m\ge m_0^{(4)}(\eps)$, so Lemma~\ref{lem:bern-cap} gives $g_{A_U}(1/2)\le(1+\frac{1}{24}\eps)\rho'$. Lemma~\ref{lem:scale-transfer} at $\beta=\frac{1}{2}$ yields $B_0:=1+\frac{\tilde{\eps}_0}{\alpha}=2$, so $B_0 e^{-2}=2e^{-2}<0.2707$. Since $\eta_{\mathrm{stop}}+\alpha\le\frac{5}{24}<\frac{1}{3}$ and $\kappa\le\frac{1}{960}\eps^2\le\frac{1}{960}$, Lemma~\ref{lem:shifted-bw2}(3) gives uniformly on $[0,\frac{5}{24}]$:
+\[
+  \frac{d_{\mathrm{sh}}(S)}{\rho'} \;\ge\; 1 - 2\left(\frac{5}{19}\right)^2 - \frac{1}{24}\left(\frac{29}{19}\right)^2 - \frac{1/960}{19/24} \;>\; 0.7631 \;>\; 0.762 \;>\; 2e^{-2}.
+\]
+With $\alpha m>\frac{9220}{24}\ln 5>618\gg 1$, Proposition~\ref{prop:decoupled-peeling} gives $\mu_{\mathrm{sh}}>\frac{1}{2}\alpha(m-1)p'$, shift removal obeys $\frac{2\kappa}{\alpha}\le\frac{1}{20}\eps$, and rounding obeys $\frac{\eps^2}{192}d_{\min}>\frac{\eps^3}{9216}(\mlb-1)>\ln(2n+1)$, yielding $|R|>\frac{7}{8}\alpha m>\frac{1}{28}\eps\,p^{46/\eps}n$. Balancing $a=\frac{3\beta}{4(46/\eps)}$ and $a'=\frac{\beta\eps}{69}$ proves the sparse bound identically.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:unilateral}(3b) (\texttt{G3-5})]
+Set $\eta_{\mathrm{stop}}:=\frac{1}{6}\sqrt{\eps L}$. Since $\frac{d}{d\eps}(\eps L)=\ln(1/\eps)\ge 0$ on $(0,1]$, we have $\eps L\in(0,1]$, whence $\eta_{\mathrm{stop}}\le\frac{1}{6}$, $\alpha_5\le\frac{1}{12}$, and $\eta_{\mathrm{stop}}+\alpha_5\le\frac{1}{4}\sqrt{\eps L}\le\frac{1}{4}$.
+
+(i)~\emph{Analytic Bernoulli floor $m_0^{(5)}(\eps)$:} For every $\gamma\in[\alpha_5,1]$, \eqref{eq:AC} at $E\ge\frac{240}{\eps}$ applied at $\gamma_0=\frac{1}{2}\gamma$ gives $2e_{G'}(S)\le(2/\gamma)^{\eps/240}p'|S|(|S|-1)$ on $|S|\ge\frac{1}{2}\gamma m$ (valid as $\frac{1}{2}\alpha_5 m_0^{(5)}>373\gg 2$). In Lemma~\ref{lem:bern-cap}, $\frac{1}{2}\gamma^2\ge\frac{\eps}{288 L}$. Setting $t:=\frac{\eps}{1152 L}m\ge\ln(\frac{2400 L}{\eps})>0$ and using $t-2\ln t\ge 2-2\ln 2$:
+\[
+  \frac{\eps}{288 L}m - 2\ln m = 3t + (t-2\ln t) - 2\ln\!\left(\frac{1152 L}{\eps}\right)
+  \;\ge\; \ln\!\left(\frac{2400^3 e^2}{4\cdot 1152^2}\frac{L}{\eps}\right) \;>\; \ln\!\left(\frac{19{,}242}{\eps}\right) \;>\; \ln\!\left(\frac{30}{\eps}\right),
+\]
+proving $\frac{m^2}{8}e^{-\frac{1}{2}\gamma^2 m}<\frac{\eps}{240}$ for all $\gamma\in[\alpha_5,1]$ and $m\ge m_0^{(5)}(\eps)$. Thus $g_{A_U}(\gamma)\le(1+\tilde{\eps}_0(\gamma))\rho'$ with $\tilde{\eps}_0(\gamma):=(2/\gamma)^{\eps/240}-1+\frac{\eps}{240}$.
+
+(ii)~\emph{Initial energy cap:} Since $\frac{2}{\alpha_5}=24\sqrt{L/\eps}$, $\ln L\le L-1$, and $\ln(1/\eps)=L-1$, we have
+\[
+  x := \frac{\eps}{240}\ln\!\left(\frac{2}{\alpha_5}\right)
+  = \frac{\eps}{240}\left(\ln 24 + \frac{1}{2}\ln L + \frac{1}{2}(L-1)\right)
+  \;\le\; \frac{\eps}{240}\bigl((\ln 24 - 1)+L\bigr) \;<\; \frac{3.18}{240}\eps L \;\le\; 0.0133.
+\]
+Using $e^x-1\le 1.007 x$ on $[0,0.0133]$ gives $\tilde{\eps}_0(\alpha_5)\le\frac{1.007\cdot 3.18+1}{240}\eps L<0.0176\,\eps L<0.02\,\eps L$, whence $H_0\le\frac{1}{2}\alpha_5^2 g_{A_U}(\alpha_5)\le\frac{1}{2}\alpha_5^2(1+0.02\,\eps L)\rho'$ ($B_0:=1+0.02\,\eps L$).
+
+(iii)~\emph{Uniform intermediate, active-zone, and halting-zone floors:} Since $\tilde{\eps}_0(1/2)\le 4^{1/240}-1+\frac{1}{240}<0.0100$ and $\kappa\le\frac{1}{480}$, Lemma~\ref{lem:shifted-bw2}(3) at $\gamma_{\mathrm{cap}}=\frac{1}{2}$ yields for all $\eta\in[0,\frac{1}{4}]$:
+\[
+  \frac{d_{\mathrm{sh}}(S)}{\rho'} \;\ge\; 1 - 2\left(\frac{1}{3}\right)^2 - 0.0100\left(\frac{5}{3}\right)^2 - \frac{4/3}{480} \;>\; 0.747 \;>\; 0.74 =: c_{\mathrm{mid}},
+\]
+and on the active halting zone $D_r<\eta_{\mathrm{stop}}\le\frac{1}{6}$, $\frac{d_{\mathrm{sh}}(U_r)}{\rho'}\ge 1-2(\frac{1}{5})^2-0.0100(\frac{7}{5})^2-\frac{6/5}{480}>0.897>0.85=:c_{\mathrm{act}}$. On the halting zone $D_R\in[\eta_{\mathrm{stop}},\eta_{\mathrm{stop}}+\alpha_5)$, we have $\frac{2}{D_R}\le\frac{12}{\sqrt{\eps L}}\le\frac{12}{\sqrt{\eps}}$, so $y:=\frac{\eps}{240}\ln(\frac{2}{D_R})\le\frac{\ln 12}{240}\eps L<0.01036$, giving $\tilde{\eps}_0(D_R)\le\frac{1.006\ln 12+1}{240}\eps L<0.01459\,\eps L\le 0.01459$ and $\tau(D_R)<0.1363\sqrt{\eps L}$. Since $D_R<\frac{1}{4}\sqrt{\eps L}\le\frac{1}{4}$ and $(1-D_R)^2>\frac{9}{16}$, Lemma~\ref{lem:shifted-bw2}(2) at $\gamma_{\mathrm{cap}}=D_R$ gives
+\[
+  \frac{D_R^2+2D_R\tau(D_R)}{(1-D_R)^2} \;<\; \frac{\frac{1}{16}+2\cdot\frac{1}{4}\cdot 0.1363}{9/16}\,\eps L \;<\; 0.25\,\eps L,
+  \qquad
+  \frac{\kappa}{1-D_R} \;<\; 0.0028\,\eps L,
+\]
+whence $\frac{d_{\mathrm{sh}}(U_R)}{\rho'}>1-0.2528\,\eps L=:c_{\mathrm{halt}}$. Conversely, $\frac{\eps'\eta_{\mathrm{stop}}}{\alpha_5}=\eps L\in(0,1]$ and $e^{-t}\le 1-(1-e^{-1})t<1-0.6321 t$ on $[0,1]$ give
+\[
+  B_0 e^{-\eps L} \;\le\; (1+0.02\,\eps L)(1-0.6321\,\eps L) \;<\; 1 - 0.6121\,\eps L \;<\; 1 - 0.2528\,\eps L = c_{\mathrm{halt}},
+\]
+with uniform analytic gap $>0.359\,\eps L>0$ on $(0,1]$.
+
+(iv)~\emph{Shift removal, rounding, and corollaries:} Since $\alpha_5 m>\frac{4610}{12}\ln 5>618\gg 1$, invoking Proposition~\ref{prop:decoupled-peeling} as a black box with $(c_{\mathrm{mid}}=0.74,c_{\mathrm{act}}=0.85)$ outputs $w$ with $\mu_{\mathrm{sh}}\ge\frac{0.85}{1.5}\alpha_5(m-1)p'>\frac{1}{2}\alpha_5(m-1)p'$. Shift removal obeys $\frac{2\kappa}{\alpha_5}\le\frac{1}{20}\eps$ and rounding obeys $\frac{\eps^2}{192}d_{\min}\ge\frac{\eps^{5/2}}{4608\sqrt{L}}(m-1)p'>\ln(2n+1)$ ($4608<4610$), so Lemma~\ref{lem:bern-round} returns $|R|>\frac{7}{8}\alpha_5 m=\frac{7}{96}\sqrt{\frac{\eps}{L}}\,m>\frac{1}{14}\sqrt{\frac{\eps}{L}}\,m$. Running Lemma~\ref{lem:di}(2) at $E_5=240/\eps$ and Tur\'an balancing prove the dense and sparse corollaries.
+\end{proof}
+
+%-----------------------------------------------------------------------------
+\subsection{Sharpness and Non-Contradiction Audit Across Extremal Witnesses}\label{subsec:sharpness-thm1}
+
+\begin{remark}[Complete consistency with known extremal witnesses and Erd\H{o}s Problem~\#82]\label{rem:sharpness}
+We audit Theorem~\ref{thm:unilateral} (and Theorems~\ref{thm:lambda2}--\ref{thm:posrank}) against all six benchmark families in the literature:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=1.9em]
+  \item \emph{1D min-index graphon $W_{a(p)}(x,y)=e^{-a\min(x,y)}$~\cite{Cha26ub}:} Any non-increasing min-index kernel $W_q(x,y)=q(\min(x,y))$ satisfies the representation
+  \[
+    q(\min(x,y)) = q(0) - \int_0^1 \ind_{(t,1]}(x)\ind_{(t,1]}(y)\,d(-q(t)),
+    \qquad
+    \langle u,T_{W_q}u\rangle = -\int_0^1 \!\left(\int_t^1 u(s)\,ds\right)^2 d(-q(t)) \le 0
+  \]
+  for all $u\perp\ind$. Thus $W_{a(p)}$ is exact CND; its capacity $\Phi_{1+\eps}^+(W_{a(p)})=\Theta(\eps p)$ matches~\eqref{eq:cnd-rigidity} up to $p^\delta/\ln(1/\eps)$.
+  \item \emph{Bipartite geometric stars $W_{\mathrm{bg}}$ and $W_{\mathrm{bg}}^*$~\cite{Cha26ub}:} Both have $\lambda_{\max}(P_n A P_n)=\Theta(n)$ (non-CND). $W_{\mathrm{bg}}$ has rank~$2$ with signature $(+,-)$ ($\lambda_2\le 0$, captured by Theorem~\ref{thm:lambda2}), while $W_{\mathrm{bg}}^*$ has exact rank~$3$ with signature $(+,+,-)$ ($\lambda_2=\Theta(n)$, $\lambda_3\le 0$, sharply captured by Theorem~\ref{thm:posrank} at $r=2$; Proposition~\ref{prop:wbgstar}).
+  \item \emph{Periodic Riesz and interval CND barriers $W_{s,t}^\T, W_{\mathrm{abs},t}$~\cite{Cha26,Cha26sp}:} Exact CND ($\lambda_{\max}(P_n A P_n)\le 4\sqrt{n}$ w.h.p.); at linear cap $\eps_0=\Theta(\eps)$, $W_{s,t}^\T$ forbids $(1+\eps)$-nearly regular induced subgraphs of order $\ge\alpha_*(\eps)n$ with $\alpha_*(\eps)=\Theta(\eps^{(1+\gamma)/2})\ge\Theta(\eps)$ ($\gamma\in(0,1]$). Theorem~\ref{thm:unilateral}(1)--(2)'s mass $\alpha=\Theta(\frac{\eps}{\ln(1/\eps)})\ll\alpha_*(\eps)$ clears even the sharpest $\gamma=1$ boundary by $1/\ln(1/\eps)$.
+  \item \emph{Unbalanced complete bipartite $K_{(1-p/2)n,(p/2)n}$ vs.\ disjoint cliques $n^{1/2}\cdot K_{n^{1/2}}$, and $\beta=\frac{1}{2}$ sharpness status:}
+  For $G=K_{(1-p/2)n,(p/2)n}$, $A=J-\ind_A\ind_A^\top-\ind_B\ind_B^\top$ satisfies $P_n A P_n\preceq 0$ identically ($\lambda_{\max}(P_n A P_n)=0$), with exact combinatorial density $d(G)=p(1-\frac{p}{2})\frac{n}{n-1}=(1-O(p))p$ and exact positive-degree order $f^+(G,1+\eps)=\lfloor(1+\frac{\eps}{2})pn\rfloor$ (matching Theorem~\ref{thm:unilateral}(2a)'s $p^{1+\delta}n$ up to $p^\delta/\ln(1/\eps)$ and equaling $\Theta(n^{1/2})$ at $p=n^{-1/2}$), whereas its unconstrained order is $f(G,1+\eps)=\alpha(G)=(1-\frac{p}{2})n=\Theta(n)$. Conversely, the disjoint union $n^{1/2}\cdot K_{n^{1/2}}$ of $n^{1/2}$ equal cliques has $\lambda_{\max}(P_n A P_n)=n^{1/2}-1$ ($\beta=\frac{1}{2}$) and $d(G)\approx n^{-1/2}$; it is itself $(n^{1/2}-1)$-regular on all $n$ vertices (so $f^+(G,1)=f(G,1+\eps)=n$), while its homogeneous sets satisfy $\max(\alpha(G),\omega(G))=n^{1/2}$ (and each connected regular component has order $n^{1/2}$). For fixed $\eps>0$ at $\beta=\frac{1}{2}$, \emph{no} $\lambda_{\max}(P_n A P_n)\le n^{1/2}$ witness with unconstrained $f(G,1+\eps)=O(n^{1/2})$ is known: the $1/2$ cap in~\eqref{eq:g32-sparse} is sharp specifically for the \emph{Tur\'an-vs-$f^+$ dichotomy equilibrium} ($n^{1/2}\cdot K_{n^{1/2}}$ caps $\alpha(G)=n^{1/2}$ at $d\approx n^{-1/2}$, while $K_{(1-p/2)n,(p/2)n}$ caps $f^+(G,1+\eps)=\Theta(n^{1/2})$ at $p=n^{-1/2}$), leaving unconstrained $f(G,1+\eps)\ge n^{1/2+c}$ at $\beta=\frac{1}{2}$ open (Section~\ref{sec:open}).
+  \item \emph{Dyson--McKay $G_{\mathrm{DM}}$~\cite{DM26} and non-contradiction with Erd\H{o}s~\#82:} Because $W_{\mathrm{DM}}(x,y)=\frac{x+y}{2}$ obeys $P W_{\mathrm{DM}} P=0$, $G_{\mathrm{DM}}$ satisfies $\lambda_{\max}(P_n A P_n)\le 4\sqrt{n}$ ($\beta=\frac{1}{2}-o(1)$) w.h.p.\ while enforcing $F(G_{\mathrm{DM}})=O(\sqrt{n})$ and $f_{\mathrm{add}}(G_{\mathrm{DM}},K)=O(\sqrt{Kn})$~\cite{Cha26sp}. One can never plug $\eps\to 1/n$ into Theorem~\ref{thm:unilateral}(1a): on $G_{\mathrm{DM}}$ ($p=\frac{1}{2}$, $\Lambda=4\sqrt{n}$), the spectral threshold~\eqref{eq:g31-hyp} enforces $\eps\gtrsim n^{-1/4}\sqrt{\ln n}\gg 1/n$, Bernoulli rounding enforces $\eps\gtrsim n^{-1/3}(\ln n)^{2/3}\gg 1/n$, and sparse $n\ge n_1(\eps,\frac{1}{2})=\Omega(\eps^{-15})$ enforces $\eps=\Omega(n^{-1/15})$. At the minimum admissible $\eps_{\min}=\Theta(n^{-1/4}\sqrt{\ln n})$, Theorem~\ref{thm:unilateral}(1a) extracts $|R|=\Theta(n^{3/4}/\sqrt{\ln n})$ with additive spread $K=\eps_{\min}d_{\min}=\Theta(\sqrt{n})$, matching $f_{\mathrm{add}}(G_{\mathrm{DM}},\sqrt{n})=O(n^{3/4})$ up to $1/\sqrt{\ln n}$.
+  \item \emph{Universal rank-$1$ graph $G(n,w_i w_j)$~\cite{Cha26ub}:} Obeys $\lambda_{\max}(P_n A P_n)=\Theta(n)$ (outside Theorem~\ref{thm:unilateral}) and $\lambda_2(A)\le 4\sqrt{n}$ (inside Theorems~\ref{thm:lambda2} and~\ref{thm:posrank}(1) at $r=1$), with $f(G_n,1+\eps)\le(2+o(1))\frac{\ln(1+\eps)}{\ln n}n$. Theorem~\ref{thm:posrank}(1) at $r=1,\beta=\frac{1}{2}$ yields $n^{1/3-\delta'}\ll\frac{\eps n}{\ln n}$, and Theorem~\ref{thm:lambda2}(2) at $p=\Theta((\ln n)^{-2})$ yields $p^{E_{\lambda_2}(\eps)}n\ll n/\ln n$.
+\end{enumerate}
+\end{remark}
+
+%=============================================================================
+\section{Classical Second Eigenvalue \texorpdfstring{$\lambda_2(A)$}{lambda\_2(A)} Without Centered Projection (Theorem~\ref{thm:lambda2})}\label{sec:thm2}
+%=============================================================================
+
+As shown in Lemma~\ref{lem:interlacing}(2), the classical hypothesis $\lambda_2(A)\le\Lambda$ does not directly bound $\lambda_{\max}(P_n A P_n)$ on non-regular graphs because Perron-eigenvector misalignment $\|P_n v_1\|_2^2$ leaks $\lambda_1(A)\|P_n v_1\|_2^2=\Theta(n)$ into $\ind_n^\perp$. To eliminate the projector $P_n$ completely without $O(m^{-1})$ asymptotic caveats or tiny-set residuals, we prove a non-asymptotic finite-$m$ Master Degree Variance bound under the all-scale discrete cap~\eqref{eq:AC} and couple it to a five-line eigenbasis Perron-alignment reduction.
+
+%-----------------------------------------------------------------------------
+\subsection{Proof of Theorem~\ref{thm:lambda2}(1): Finite-\texorpdfstring{$m$}{m} Master Degree Variance (\texorpdfstring{$m\ge 40, E\ge 50$}{m >= 40, E >= 50})}\label{subsec:master-var}
+
+Throughout Section~\ref{subsec:master-var}, let $G'=G[U]$ be any finite simple graph on $m=|U|$ vertices with $p':=d(G')>0$ and average degree $\dbar:=(m-1)p'=\frac{1}{m}\sum_{v\in U}d_v>0$ ($d_v:=\deg_{G'}(v)$) obeying~\eqref{eq:AC} at parameter $E\ge 50$. Define the normalized degree deviations and upper tail distribution by
+\[
+  Z_v := \frac{d_v}{\dbar} - 1
+  \qquad\left(\frac{1}{m}\sum_{v\in U} Z_v = 0,\quad \Var\!\left(\frac{d}{\dbar}\right) = \frac{1}{m}\sum_{v\in U} Z_v^2\right),
+  \qquad
+  \mu(t) := \frac{1}{m}\bigl|\{v\in U : Z_v > t\}\bigr| \quad (t\ge 0).
+\]
+
+\begin{lemma}[Exact Lower Degree Floor $\delta_{\mathrm{low}}\equiv 0$ and Truncated Layer-Cake Variance Bound]\label{lem:low-floor}
+For every $m\ge 2$, $E\ge 1$, and every simple graph $G'=G[U]$ on $m$ vertices with $p'>0$ obeying~\eqref{eq:AC}:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=1.9em]
+  \item For every $v\in U$, $\frac{d_v}{\dbar}\ge 1-\frac{m-2}{2(m-1)E}>1-\frac{1}{2E}$, i.e., $Z_v>-\frac{1}{2E}$ ($\delta_{\mathrm{low}}(m,E)\equiv 0$).
+  \item For every $B\subseteq U$ of size $k=\beta m$, $\frac{1}{m}\sum_{v\in B} Z_v\le\frac{1-\beta}{2E}$, and $L_1:=\frac{1}{m}\sum_{v\in U}(Z_v)_+=\frac{1}{m}\sum_{v\in U}(Z_v)_-\le\frac{1}{2E}$.
+  \item For every $b_0>0$, $\Var(d/\dbar)\le\frac{1}{4E^2}+\frac{b_0}{2E}+\int_{b_0}^\infty 2t\,\mu(t)\,dt$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) If $m=2$, $G'=K_2$ gives $d_v/\dbar=1>1-\frac{1}{2E}$. For $m\ge 3$ and $v\in U$, applying~\eqref{eq:AC} to $S=U\setminus\{v\}$ ($|S|=m-1\ge 2$) yields $m(m-1)p'-2d_v=2e_{G'}(U\setminus\{v\})\le p'(\frac{m}{m-1})^{1/E}(m-1)(m-2)$. Dividing by $2\dbar=2(m-1)p'>0$ and using concavity $(1+t)^{1/E}\le 1+\frac{t}{E}$ ($E\ge 1$) at $t=\frac{1}{m-1}$ gives
+\[
+  \frac{m}{2} - \frac{d_v}{\dbar}
+  \;\le\; \frac{m-2}{2}\left(1+\frac{1}{m-1}\right)^{1/E}
+  \;\le\; \frac{m-2}{2}\left(1+\frac{1}{(m-1)E}\right)
+  = \frac{m}{2} - 1 + \frac{m-2}{2(m-1)E},
+\]
+whence $\frac{d_v}{\dbar}\ge 1-\frac{m-2}{2(m-1)E}>1-\frac{1}{2E}$.
+
+(2) Since $\sum_{v\in U}Z_v=0$, $\sum_{v\in B}Z_v=\sum_{v\in U\setminus B}(-Z_v)\le(m-k)\frac{1}{2E}$; dividing by $m$ gives Part~(2), and setting $B=\{Z_v>0\}$ yields $L_1\le\frac{1}{2E}$.
+
+(3) On $\{Z_v<0\}$, $0<-Z_v<\frac{1}{2E}$ yields $\frac{1}{m}\sum_{Z_v<0}Z_v^2\le\frac{1}{2E}L_1\le\frac{1}{4E^2}$. On $\{Z_v>0\}$, the identity $z^2=\min(z,b_0)^2+\int_{b_0}^\infty 2t\,\ind_{z>t}\,dt$ and $\min(z,b_0)^2\le b_0 z$ yield $\frac{1}{m}\sum_{Z_v>0}Z_v^2\le b_0 L_1+\int_{b_0}^\infty 2t\,\mu(t)\,dt\le\frac{b_0}{2E}+\int_{b_0}^\infty 2t\,\mu(t)\,dt$. Summing proves~(3).
+\end{proof}
+
+\begin{lemma}[Exact Discrete Retained-$e_1$ Master Inequality and Over-Cancellation $\Delta_{\mathrm{disc}}\le 0$]\label{lem:dmi-oc}
+Let $B\subseteq U$ satisfy $1\le k:=|B|\le m-2$, $r:=m-k\ge 2$, $\beta:=k/m$, and $b:=\frac{1}{k}\sum_{v\in B}Z_v>0$. For every integer $x\in\{1,\dots,r-1\}$, set $s:=\frac{x}{r}\in(0,1)$ and $\gamma:=\frac{k+x}{m}=\beta+s(1-\beta)\in(\beta,1)$. Then
+\begin{equation*}
+  (1-s)\beta\bigl[2sb - (1-s)\beta\bigr] \;\le\; \gamma^2\bigl(\gamma^{-1/E}-1\bigr) + \Delta_{\mathrm{disc}}, \tag{DMI}\label{eq:DMI}
+\end{equation*}
+where $\Delta_{\mathrm{disc}}:=\frac{s(1-s)}{r-1}-\frac{\gamma(1-\gamma)}{m-1}=(r-x)\bigl[\frac{x}{r^2(r-1)}-\frac{k+x}{m^2(m-1)}\bigr]$ satisfies $\Delta_{\mathrm{disc}}\le 0$ if and only if
+\begin{equation*}
+  s \;\le\; \frac{r(r-1)}{m^2+mr+r^2-m-r}. \tag{OC}\label{eq:OC}
+\end{equation*}
+In particular, whenever $m\ge 40$, $\beta<\frac{1}{28}$, and $s\le 0.30$, condition~\eqref{eq:OC} holds strictly and $\Delta_{\mathrm{disc}}\le 0$, giving
+\begin{equation*}
+  (1-s)\beta\bigl[2sb - (1-s)\beta\bigr] \;\le\; \gamma^2\bigl(\gamma^{-1/E}-1\bigr). \tag{MD-Clean}\label{eq:MD-clean}
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Partition $E(G')$ into $e_1:=e_{G'}(B)$, $e_2:=e_{G'}(B,U\setminus B)$, and $e_3:=e_{G'}(U\setminus B)$, so $2(e_1+e_2+e_3)=m\dbar$ and $2e_1+e_2=\beta(1+b)m\dbar$. Averaging $2e_{G'}(B\cup X)$ over all $\binom{r}{x}\ge 1$ subsets $X\subseteq U\setminus B$ of size~$x$ (using $\frac{x(x-1)}{r(r-1)}=s^2-\frac{s(1-s)}{r-1}$, valid also at $x=1$), dropping $2(1-s)^2 e_1\ge 0$, and using $2e_3\le m\dbar$ gives
+\begin{align*}
+  \frac{1}{\binom{r}{x}}\sum_{|X|=x} 2e_{G'}(B\cup X)
+  &= s^2 m\dbar + 2s(1-s)(2e_1+e_2) + 2(1-s)^2 e_1 - \frac{s(1-s)}{r-1}(2e_3)\\
+  &\ge m\dbar\left[s^2 + 2s(1-s)\beta(1+b) - \frac{s(1-s)}{r-1}\right].
+\end{align*}
+On the upper side, every $B\cup X$ has size $\gamma m=k+x\ge 2$, so~\eqref{eq:AC} gives
+\[
+  2e_{G'}(B\cup X)
+  \;\le\; p'\gamma^{-1/E}(\gamma m)(\gamma m - 1)
+  = m\dbar\left(\gamma^2 - \frac{\gamma(1-\gamma)}{m-1}\right)\gamma^{-1/E}
+  \;<\; m\dbar\left(\gamma^2\gamma^{-1/E} - \frac{\gamma(1-\gamma)}{m-1}\right),
+\]
+because $\gamma<1\implies\gamma^{-1/E}>1$. Dividing by $m\dbar>0$ and cancelling $s^2+2s(1-s)\beta$ against $\gamma^2=(s+(1-s)\beta)^2=s^2+2s(1-s)\beta+(1-s)^2\beta^2$ yields~\eqref{eq:DMI}.
+
+Substituting $s=x/r$, $1-s=(r-x)/r$, $\gamma=(k+x)/m$, and $1-\gamma=(r-x)/m$ gives $\Delta_{\mathrm{disc}}=(r-x)[\frac{x}{r^2(r-1)}-\frac{k+x}{m^2(m-1)}]$. Since $r-x\ge 1$, $\Delta_{\mathrm{disc}}\le 0\iff x(m^2(m-1)-r^2(r-1))\le kr^2(r-1)$; factoring $m^2(m-1)-r^2(r-1)=(m-r)(m^2+mr+r^2-m-r)$ and cancelling $m-r=k\ge 1$ proves~\eqref{eq:OC}. For $m\ge 40$ and $\beta<\frac{1}{28}$, $r>\frac{27}{28}m$, $r-1>(1-\frac{1}{28}-\frac{1}{40})m=\frac{263}{280}m$, and $m^2+mr+r^2-m-r<3m^2$, so the right-hand side of~\eqref{eq:OC} exceeds $\frac{27\cdot 263}{28\cdot 280\cdot 3}=\frac{7101}{23520}>0.3019>0.30$.
+\end{proof}
+
+\begin{lemma}[Zero-Residual Two-Zone Integer Rounding for All $k\ge 1$]\label{lem:two-zone}
+Assume $E\ge 50$ and $m\ge m_{\mathrm{var}}:=40$, and set $b_0:=\frac{2}{\sqrt{E}}$. Then for every $t\ge b_0$,
+\begin{equation}\label{eq:tail-Phi}
+  \mu(t) \;\le\; \begin{cases}
+    \Phi_1(t) := \dfrac{28}{27}\,\dfrac{t}{1+t}\left(1+\dfrac{5}{6}\,\dfrac{t^2}{(1+t)^2}\right)^{-E}, & t\in[b_0,1],\\[10pt]
+    \Phi_2(t) := \dfrac{1}{2}\left(\dfrac{100}{49t+75}\right)^E, & t > 1.
+  \end{cases}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix $t\ge b_0$ and let $B:=\{v\in U:Z_v>t\}$. If $B=\emptyset$ then $\mu(t)=0$. Otherwise $k:=|B|\ge 1$, $\beta:=k/m=\mu(t)>0$, $r:=m-k$, and $b:=\frac{1}{k}\sum_{v\in B}Z_v>t\ge b_0$. By Lemma~\ref{lem:low-floor}(2), $\beta b<\frac{1}{2E}$, so $\beta<\frac{1}{2Eb_0}=\frac{1}{4\sqrt{E}}\le\frac{1}{4\sqrt{50}}<0.03536<\frac{1}{28}$, forcing $r>\frac{27}{28}\cdot 40>38.57\implies r\ge 39\ge 2$.
+
+\emph{Zone 1 ($b\in(b_0,1]$).} Set $y:=\frac{k(1-\beta)}{b}=\frac{\beta}{b}r>0$, choose the ceiling integer $x:=\lceil y\rceil\ge 1$, and write $\lambda:=\frac{x}{y}\ge 1$, so $s=\frac{x}{r}=\lambda\frac{\beta}{b}$. First, $\lceil y\rceil<y+1$ and $\frac{\beta}{b}<\frac{1}{2Eb_0^2}=\frac{1}{8}$ give $s<\frac{\beta}{b}+\frac{1}{r}<\frac{1}{8}+\frac{1}{39}=\frac{47}{312}<\frac{1}{6}<0.30$, so $1\le x\le r-1$, $1-s>\frac{5}{6}$, and Lemma~\ref{lem:dmi-oc} gives~\eqref{eq:MD-clean}. Second, for \emph{every} integer $k\ge 1$ (including $k=1$), $1\le\lambda<1+\frac{b}{k(1-\beta)}<1+\frac{28}{27}b<1+2b+2b^2$. By the exact algebraic identity
+\[
+  \frac{2\lambda-1}{(\lambda+b)^2} - \frac{1}{(1+b)^2}
+  = \frac{(\lambda-1)(1+2b+2b^2-\lambda)}{(\lambda+b)^2(1+b)^2} \;\ge\; 0,
+\]
+ceiling rounding \emph{never degrades} $\frac{2\lambda-1}{(\lambda+b)^2}$ below $\frac{1}{(1+b)^2}$! Third, substituting $s=\lambda\frac{\beta}{b}$ and $\gamma=\beta\frac{b+\lambda(1-\beta)}{b}<\beta\frac{\lambda+b}{b}$ into~\eqref{eq:MD-clean} cancels $\beta^2$ identically:
+\[
+  \frac{5}{6}\beta^2(2\lambda-1) \;<\; (1-s)\beta^2(2\lambda-1+s) \;\le\; \gamma^2(\gamma^{-1/E}-1) \;<\; \beta^2\left(\frac{\lambda+b}{b}\right)^2(\gamma^{-1/E}-1),
+\]
+whence $\gamma^{-1/E}-1>\frac{5}{6}\frac{2\lambda-1}{(\lambda+b)^2}b^2\ge\frac{5}{6}\frac{b^2}{(1+b)^2}$, i.e., $\gamma\le(1+\frac{5}{6}\frac{b^2}{(1+b)^2})^{-E}$. Since $b+\lambda(1-\beta)\ge b+1-\beta>\frac{27}{28}(1+b)$, we obtain $\beta=\frac{b}{b+\lambda(1-\beta)}\gamma<\Phi_1(b)$. Fourth, in $u(t):=\frac{t}{1+t}$, $\frac{d}{du}\ln\bigl(u(1+\frac{5}{6}u^2)^{-E}\bigr)=\frac{1-(\frac{5}{3}E-\frac{5}{6})u^2}{u(1+\frac{5}{6}u^2)}<0$ on $t\ge b_0$ (as $b_0\le\frac{2}{\sqrt{50}}<0.283\implies u\ge\frac{2}{1.283\sqrt{E}}$ and $(\frac{5}{3}E-\frac{5}{6})u^2>4.00>1$), so $\Phi_1$ is strictly decreasing on $[b_0,\infty)$ and $\beta<\Phi_1(b)<\Phi_1(t)$.
+
+\emph{Zone 2 ($b>1$).} Choose the exact integer $x:=k\ge 1$. Since $b>1$ and $E\ge 50$, $\beta<\frac{1}{2Eb}<\frac{1}{100}$ (automatically forcing $m>100$ and $r>99$), so $s=\frac{\beta}{1-\beta}<0.0102<0.30$ and~\eqref{eq:MD-clean} holds with exact $\gamma=2\beta$. Since $1-\frac{\beta^2}{(1-\beta)^2}>1-\frac{1}{9801}>\frac{49}{50}$, cancelling $4\beta^2$ and dropping $+2\beta>0$ yields
+\[
+  (2\beta)^{-1/E} \;\ge\; 1 + \frac{49}{200}(2b-1) = \frac{49}{100}b + \frac{151}{200} \;>\; \frac{49b+75}{100}
+  \quad\Longrightarrow\quad \beta \;<\; \Phi_2(b).
+\]
+If $t>1$, then $\beta<\Phi_2(b)<\Phi_2(t)$. If $t\in[b_0,1]$, then $\beta<\Phi_2(1)=\frac{1}{2}(\frac{25}{31})^E<\frac{14}{27}(\frac{24}{29})^E=\Phi_1(1)\le\Phi_1(t)$ (since $27<28$ and $25\cdot 29=725<744=24\cdot 31$).
+\end{proof}
+
+\begin{proposition}[Proof of Theorem~\ref{thm:lambda2}(1)---Closed-Form Master Degree Variance]\label{prop:master-var}
+For every $E\ge 50$ and every finite simple graph $G'=G[U]$ on $m\ge 40$ vertices with $p'>0$ obeying~\eqref{eq:AC}, inequality~\eqref{eq:master-var-intro} holds with, setting $u_0(E):=\frac{2}{\sqrt{E}+2}$, $a_0:=\frac{90}{113}$, and $a:=a_0 E$,
+\begin{equation}\label{eq:Cvar-cf}
+  \Cvar(E) := 1 + \frac{1}{4\sqrt{E}}
+  + \frac{56}{27}E^{3/2}\!\left[\frac{u_0}{2a}+\frac{1}{4a^2 u_0}+\frac{57}{8}\frac{1+a u_0^2}{2a^2}\right]e^{-a u_0^2}
+  + \frac{224}{45}\frac{E^{3/2}}{E-1}\!\left(\frac{54}{59}\right)^{E-1}
+  + \frac{10{,}000}{2401}\frac{E^{3/2}}{E-2}\!\left(\frac{25}{31}\right)^{E-2}.
+\end{equation}
+Moreover, $\Cvar(E)$ is strictly decreasing on $[50,\infty)$ with $\lim_{E\to\infty}\Cvar(E)=1+\frac{56}{27}(\frac{1}{a_0}+\frac{1}{8a_0^2})e^{-4a_0}\approx 1.124560$ and exact checkpoints given in Table~\ref{tab:cvar-checkpoints}.
+\end{proposition}
+
+\begin{proof}
+By Lemmas~\ref{lem:low-floor}(3) and~\ref{lem:two-zone} at $b_0=\frac{2}{\sqrt{E}}$, $\Var(d/\dbar)\le\frac{1}{4E^2}+\frac{1}{E^{3/2}}+I_1(E)+I_2(E)$, where $I_1(E):=\int_{b_0}^1 2t\,\Phi_1(t)\,dt$ and $I_2(E):=\int_1^\infty 2t\,\Phi_2(t)\,dt$.
+
+\emph{Bound on $I_2(E)$.} Substituting $v:=\frac{49t+75}{100}$ ($v(1)=\frac{31}{25}$) gives $I_2(E)=\frac{100}{49^2}\bigl[\frac{100}{E-2}(\frac{25}{31})^{E-2}-\frac{75}{E-1}(\frac{25}{31})^{E-1}\bigr]<\frac{10{,}000}{2401(E-2)}(\frac{25}{31})^{E-2}$.
+
+\emph{Split of $I_1(E)$.} Substituting $u:=\frac{t}{1+t}\in[u_0,\frac{1}{2}]$ ($u_0<0.2205<\frac{1}{3}$) yields $I_1(E)=\frac{56}{27}\int_{u_0}^{1/2}\frac{u^2}{(1-u)^3}(1+\frac{5}{6}u^2)^{-E}\,du$.
+\begin{itemize}[leftmargin=1.5em]
+  \item On $[u_0,\frac{1}{3}]$: convexity of $(1-u)^{-3}$ gives $(1-u)^{-3}\le 1+\frac{57}{8}u$. On $x=\frac{5}{6}u^2\in[0,\frac{5}{54}]$, $\ln(1+x)\ge\frac{x}{1+x/2}$ yields $\ln(1+\frac{5}{6}u^2)\ge\frac{5/6}{1+5/108}u^2=\frac{90}{113}u^2=a_0 u^2$, so $(1+\frac{5}{6}u^2)^{-E}\le e^{-a u^2}$. Extending to $\infty$, integration by parts plus Mills's ratio ($\int_{u_0}^\infty e^{-a u^2}\,du\le\frac{1}{2a u_0}e^{-a u_0^2}$) and exact integration of $u^3 e^{-a u^2}$ give $\int_{u_0}^\infty u^2 e^{-a u^2}\,du\le(\frac{u_0}{2a}+\frac{1}{4a^2 u_0})e^{-a u_0^2}$ and $\int_{u_0}^\infty u^3 e^{-a u^2}\,du=\frac{1+a u_0^2}{2a^2}e^{-a u_0^2}$.
+  \item On $[\frac{1}{3},\frac{1}{2}]$: $\frac{u}{(1-u)^3}\le 4$, so integrating $u(1+\frac{5}{6}u^2)^{-E}$ directly yields $\le\frac{56}{27}\cdot 4\cdot\frac{3}{5(E-1)}(\frac{54}{59})^{E-1}=\frac{224}{45(E-1)}(\frac{54}{59})^{E-1}$.
+\end{itemize}
+Multiplying by $E^{3/2}$ yields~\eqref{eq:Cvar-cf}.
+
+\emph{Strict monotonicity on $[50,\infty)$.} Write $w(E):=\sqrt{E}\,u_0(E)=\frac{2}{1+2/\sqrt{E}}$ (strictly increasing in $E$). The $u^2$-term equals $\frac{56}{27}f_2(w)$ where $f_2(w):=(\frac{w}{2a_0}+\frac{1}{4a_0^2 w})e^{-a_0 w^2}$ obeys the exact cancellation $f_2'(w)=-(w^2+\frac{1}{4a_0^2 w^2})e^{-a_0 w^2}<0$; the $u^3$-term equals $\frac{56}{27}\cdot\frac{57}{8}\cdot\frac{1}{\sqrt{E}}\cdot\frac{(1+x)e^{-x}}{2a_0^2}$ at $x=a_0 w^2$ with $\frac{d}{dx}[(1+x)e^{-x}]=-x e^{-x}<0$; and the two exponential tails have log-derivatives $\frac{3}{2E}-\frac{1}{E-1}-\ln(\frac{59}{54})<0.01-0.0847<0$ and $\frac{3}{2E}-\frac{1}{E-2}-\ln(\frac{31}{25})<0.01-0.215<0$ for all $E\ge 50$.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{Exact component breakdown and strict monotonicity of $\Cvar(E)$ in~\eqref{eq:Cvar-cf} across key checkpoints (verified against \texttt{data/m1\_spec\_cert\_results.json} and independent quadrature).}
+\label{tab:cvar-checkpoints}
+\footnotesize
+\renewcommand{\arraystretch}{0.98}
+\setlength{\tabcolsep}{6.0pt}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$E$ & $1+\frac{1}{4\sqrt{E}}$ & Main $I_1$ ($[u_0,\frac{1}{3}]$) & Tail $I_1$ ($[\frac{1}{3},\frac{1}{2}]$) & Tail $I_2$ ($[1,\infty)$) & Closed-Form $\Cvar(E)$ \\
+\midrule
+$50$ & $1.0354$ & $1.0664$ & $0.4686$ & $0.0010$ & $2.571429$ ($<2.58$) \\
+$100$ & $1.0250$ & $0.7007$ & $0.0078$ & $0.0000$ & $1.733498$ \\
+$120.8$ & $1.0227$ & $0.6301$ & $0.0014$ & $0.0000$ & $1.654210$ ($<1.66$) \\
+$122.22$ & $1.0226$ & $0.6261$ & $0.0012$ & $0.0000$ & $1.649882$ \\
+$240$ & $1.0161$ & $0.4436$ & $0.0000$ & $0.0000$ & $1.459743$ ($<1.46$) \\
+$250$ & $1.0158$ & $0.4352$ & $0.0000$ & $0.0000$ & $1.451030$ \\
+$440$ & $1.0119$ & $0.3412$ & $0.0000$ & $0.0000$ & $1.353094$ ($<1.36$) \\
+$500$ & $1.0112$ & $0.3246$ & $0.0000$ & $0.0000$ & $1.335812$ ($<1.34$) \\
+$1{,}000$ & $1.0079$ & $0.2562$ & $0.0000$ & $0.0000$ & $1.264108$ \\
+$5{,}000$ & $1.0035$ & $0.1776$ & $0.0000$ & $0.0000$ & $1.181134$ \\
+$10{,}000$ & $1.0025$ & $0.1611$ & $0.0000$ & $0.0000$ & $1.163595$ \\
+$50{,}000$ & $1.0011$ & $0.1403$ & $0.0000$ & $0.0000$ & $1.141442$ \\
+\midrule
+$\to\infty$ & $1.0000$ & $0.1246$ & $0.0000$ & $0.0000$ & $1.124560$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%-----------------------------------------------------------------------------
+\subsection{Perron Alignment and Proof of Theorem~\ref{thm:lambda2}(2)}\label{subsec:perron-proof-thm2}
+
+\begin{lemma}[Tightened Five-Line Eigenbasis Perron-Alignment Reduction]\label{lem:perron-align}
+Let $G'=G[U]$ ($m\ge 2$, $\dbar=(m-1)p'>0$) satisfy $\Var(d/\dbar)\le V$ and $\lambda_2(A_U)\le\Lambda$ with $\Lambda_0:=\frac{\Lambda}{\dbar}\in[0,1)$. Whenever $s_{\max}^2:=\frac{V}{(1-\Lambda_0)^2}<1$,
+\begin{equation}\label{eq:perron-align}
+  \frac{\lambda_{\max}(P_U A_U P_U)}{\dbar} \;\le\; \Lambda_0 + \left(1+\frac{\sqrt{V}}{\sqrt{1-s_{\max}^2}}\right)\frac{V}{(1-\Lambda_0)^2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $W:=\frac{1}{\dbar}A_U$ have eigenvalues $\mu_1\ge\mu_2\ge\dots\ge\mu_m$ and orthonormal eigenbasis $v_1,\dots,v_m$. Decompose $e_0:=\frac{1}{\sqrt{m}}\ind_m=\sum_{j=1}^m c_j v_j$ ($c:=|c_1|$, $s^2:=\sum_{j=2}^m c_j^2=1-c^2=\|P_U v_1\|_2^2$).
+\begin{enumerate}[label=\textup{\arabic*.},leftmargin=1.6em]
+  \item $e_0^\top W e_0 = 1\implies\mu_1\ge 1$.
+  \item $\mu_j\le\mu_2\le\Lambda_0<1$ for every $j\ge 2$, so $(\mu_j-1)^2\ge(1-\Lambda_0)^2$.
+  \item $V\ge\|W e_0-e_0\|_2^2 = c^2(\mu_1-1)^2+\sum_{j=2}^m c_j^2(\mu_j-1)^2\ge c^2(\mu_1-1)^2+(1-\Lambda_0)^2 s^2$.
+  \item Hence $s^2\le\frac{V}{(1-\Lambda_0)^2}=s_{\max}^2<1$, $c=\sqrt{1-s^2}\ge\sqrt{1-s_{\max}^2}>0$, and $\mu_1-\Lambda_0=(1-\Lambda_0)+(\mu_1-1)\le 1+\frac{\sqrt{V}}{c}$.
+  \item For every unit $x\in\ind_U^\perp$, $(v_1^\top x)^2=((P_U v_1)^\top x)^2\le\|P_U v_1\|_2^2=s^2$, so $x^\top W x\le\Lambda_0+(\mu_1-\Lambda_0)s^2$, proving~\eqref{eq:perron-align}. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lambda2}(2)]
+\emph{Part (2a) (Upgraded adaptive exponent $E_{\lambda_2}(\eps)=\frac{240 L^{1/3}}{\eps}$).}
+Run Lemma~\ref{lem:di}(2) at $E=E_{\lambda_2}(\eps)\ge 240$, obtaining $G'=G[U]$ ($m\ge\mlb\ge m_0^{(5)}(\eps)\ge 8967\gg 40$, $\dbar=(m-1)p'\ge\mlb-1$) obeying~\eqref{eq:AC} at $E_{\lambda_2}(\eps)$ and $\lambda_2(A_U)\le\lambda_2(A)\le\Lambda$ by Cauchy interlacing. By Proposition~\ref{prop:master-var}, $\Cvar(E_{\lambda_2})\le\Cvar(240)<1.46$, so
+\[
+  V \;\le\; \frac{1.46}{E_{\lambda_2}^{3/2}} = \frac{1.46}{240^{3/2}}\frac{\eps^{3/2}}{\sqrt{L}} \;<\; 0.0003927\,\frac{\eps^{3/2}}{\sqrt{L}} \;<\; 0.00040.
+\]
+Here $\Lambda_0:=\frac{\Lambda}{\dbar}\le\frac{1}{960}\frac{\eps^{3/2}}{\sqrt{L}}\le\frac{1}{960}$, giving $(1-\Lambda_0)^{-2}<1.0021$, $s_{\max}^2<0.0003936\,\frac{\eps^{3/2}}{\sqrt{L}}$, $\sqrt{1-s_{\max}^2}>0.9998$, and $1+\frac{\sqrt{V}}{\sqrt{1-s_{\max}^2}}<1.0199$. Lemma~\ref{lem:perron-align} yields
+\[
+  \frac{\lambda_{\max}(P_U A_U P_U)}{\dbar}
+  \;<\; \left(\frac{1}{960}+1.0199\cdot 0.0003936\right)\frac{\eps^{3/2}}{\sqrt{L}}
+  \;<\; 0.0014431\,\frac{\eps^{3/2}}{\sqrt{L}}
+  \;<\; 0.693\,\kappa_{\max}^{(5)}(\eps) \;<\; \kappa_{\max}^{(5)}(\eps).
+\]
+Since $E_{\lambda_2}(\eps)\ge\frac{240}{\eps}$, all hypotheses of Theorem~\ref{thm:unilateral}(3b)'s Zero-Increment Core hold on $G'=G[U]$, returning $|R|>\frac{1}{14}\sqrt{\frac{\eps}{L}}\,m\ge\frac{1}{14}\sqrt{\frac{\eps}{L}}\,p^{E_{\lambda_2}(\eps)}n$. Tur\'an balancing at $p_0=n^{-a}$ ($a=\frac{3\beta}{4E_{\lambda_2}}$, $a'=\frac{2\beta}{3E_{\lambda_2}}$) proves the sparse dichotomy identically.
+
+\emph{Part (2b) (Exact \texttt{F3} baseline $E(\eps)=\Csp(\eps)$).}
+Run Lemma~\ref{lem:di}(2) at $E=\Csp(\eps)>\frac{120.8}{\eps}\ge 120.8$ (by~\eqref{eq:Csp-def}), giving $m\ge\mlb\ge m_0^{\mathrm{F3}}(\eps)>4462\gg 40$ and $\dbar\ge\mlb-1$. By Proposition~\ref{prop:master-var}, $\Cvar(\Csp(\eps))\le\Cvar(120.8)<1.66$, whence $V<\frac{1.66}{120.8^{3/2}}\eps^{3/2}<0.0012505\,\eps^{3/2}$. Since $\Lambda_0\le\frac{1}{680}\eps^{3/2}\le\frac{1}{680}$, $(1-\Lambda_0)^{-2}<1.00295$, $s_{\max}^2<0.0012542\,\eps^{3/2}$, $\sqrt{1-s_{\max}^2}>0.9993$, and $1+\frac{\sqrt{V}}{\sqrt{1-s_{\max}^2}}<1.0354$. Lemma~\ref{lem:perron-align} gives
+\[
+  \frac{\lambda_{\max}(P_U A_U P_U)}{\dbar}
+  \;<\; \bigl(0.0014706+1.0354\cdot 0.0012542\bigr)\eps^{3/2}
+  = 0.0027692\,\eps^{3/2} \;<\; \frac{1}{340}\,\eps^{3/2} \approx 0.0029412\,\eps^{3/2}.
+\]
+Moreover, \eqref{eq:AC} at $E=\Csp(\eps)$ enforces $d(G'[S])\le(1+\frac{3}{128}\eps)p'$ on all $|S|\ge\frac{\sqrt{\eps}}{12\sqrt{2}}m$, so Lemmas~\ref{lem:bern-cap}, \ref{lem:shifted-bw2}, \ref{lem:bern-round}, and Proposition~\ref{prop:decoupled-peeling} (at $\eta_{\mathrm{stop}}=\alpha=\frac{\sqrt{\eps}}{6\sqrt{2}}$, recovering \texttt{F3}'s Zero-Increment engine~\cite{Cha26sp}) return $|R|>\frac{1}{10}\sqrt{\eps}\,m\ge\frac{1}{10}\sqrt{\eps}\,p^{\Csp(\eps)}n$. In the sparse regime at $n\ge n_1^{\mathrm{F3}}(\eps,\beta)$, $x:=n^{\beta/4}>\frac{600{,}000}{\eps^{5/2}}$ and $\mlb=n^{1-\frac{3}{4}\beta}\ge x$ satisfy $\frac{n^{1-\beta}}{\mlb-1}\le\frac{2}{x}<\frac{1}{300{,}000}\eps^{5/2}\ll\frac{1}{680}\eps^{3/2}$, preserving \texttt{F3}'s exact sparse exponent and threshold.
+\end{proof}
+
+\begin{remark}[Asymptotic vs.\ moderate-$\eps$ crossover in Theorem~\ref{thm:lambda2}(2)]\label{rem:lambda2-crossover}
+Part~(2a)'s exponent $E_{\lambda_2}(\eps)=\frac{240(\ln(e/\eps))^{1/3}}{\eps}$ beats Part~(2b)'s $\Csp(\eps)\sim\frac{64}{3\eps}\ln\frac{1}{\eps}$ asymptotically by a factor $\Theta((\ln(1/\eps))^{2/3})$, crossing strictly below $\Csp(\eps)$ for all $\eps\le 1.5\times 10^{-13}$, whereas Part~(2b) achieves the smaller numerical constant across moderate $\eps\in[10^{-12},1]$ (e.g., $122.22$ vs.\ $240.00$ at $\eps=1$, and $21{,}907.9$ vs.\ $42{,}632.5$ at $\eps=0.01$). Retaining both parts therefore yields the sharp envelope $\min(E_{\lambda_2}(\eps),\Csp(\eps))$ across the entire range $\eps\in(0,1]$.
+\end{remark}
+
+%=============================================================================
+\section{Bounded Positive Excess Rank \texorpdfstring{$\lambda_{r+1}(A)$}{lambda\_\{r+1\}(A)} (Theorem~\ref{thm:posrank})}\label{sec:thm3}
+%=============================================================================
+
+\subsection{Proof of Theorem~\ref{thm:posrank}(1) and Sharp Capture of \texorpdfstring{$W_{\mathrm{bg}}^*$}{W\_bg\^{}*} at \texorpdfstring{$r=2$}{r=2}}\label{subsec:posrank-sparse}
+
+\begin{proof}[Proof of Theorem~\ref{thm:posrank}(1)]
+\emph{Step 1 (Spectral decomposition).} Under $\lambda_{r+1}(A)\le n^{1-\beta}$, let $u_1,\dots,u_r\in\R^n$ be orthonormal eigenvectors of $A$ for $\lambda_1\ge\dots\ge\lambda_r$ ($\lambda_j<n$), so $A\preceq n^{1-\beta}I_n+n\sum_{j=1}^r u_j u_j^\top$. (Under $\lambda_{r+1}^\perp(A)\le n^{1-\beta}$, take $u_1,\dots,u_r\in\ind_n^\perp$ to be orthonormal eigenvectors of $P_n A P_n|_{\ind_n^\perp}$ for $\lambda_1^\perp\ge\dots\ge\lambda_r^\perp<n$, giving $x^\top A x\le n^{1-\beta}\|x\|_2^2+n\sum_{j=1}^r\langle u_j,x\rangle^2$ for all $x\in\ind_n^\perp$; every step below tests only $x\in\ind_{B_*}^\perp\hookrightarrow\ind_n^\perp$ and retains the exact same~$r$.)
+
+\emph{Step 2 (Leverage truncation).} Set $\ell_i:=\sum_{j=1}^r u_{j,i}^2$ ($\sum_{i=1}^n\ell_i=r$). Deleting $S_{\mathrm{lev}}:=\{i\in[n]:\ell_i>\frac{2r}{n}\}$ ($|S_{\mathrm{lev}}|<\frac{n}{2}$ by Markov) leaves $V':=[n]\setminus S_{\mathrm{lev}}$ with $|V'|\ge\frac{n}{2}$ and $|u_{j,i}|\le\sqrt{2r/n}$ for all $i\in V',\,j\in[r]$.
+
+\emph{Step 3 ($r$-Dimensional grid bucketing).} Fix $\delta_0\in(0,\frac{\beta}{r+2}]$ (take $\delta_0:=\frac{\beta}{r+2}$ for~\eqref{eq:thm3-sparse-sharp}, or $\delta_0:=\min(\frac{\beta}{r+2},\frac{1}{r+4})$ for the high-$\beta$ sharpening) and set $L:=\lceil 2r n^{\delta_0}\rceil\le 3r n^{\delta_0}$ (for $n^{\delta_0}\ge 1/r$). Partition $[-\sqrt{2r/n},\sqrt{2r/n}]^r$ into $L^r$ sub-cubes of side $w:=\frac{2}{L}\sqrt{2r/n}$. By pigeonhole, some sub-cube $B_*\subseteq V'$ has size $m:=|B_*|\ge\frac{n}{2L^r}\ge c_r n^{1-r\delta_0}$, where $c_r:=\frac{1}{2(3r)^r}$.
+
+\emph{Step 4 (Box centered spectral cap).} For any unit $x\in\ind_{B_*}^\perp$ (zero-padded to $\R^n$), subtracting the cube midpoint $c_j$ leaves $\langle u_j,x\rangle$ invariant while $|u_{j,i}-c_j|\le\frac{w}{2}=\frac{\sqrt{2r}}{L\sqrt{n}}$ on $B_*$, so Cauchy--Schwarz gives $\langle u_j,x\rangle^2\le m\frac{2r}{L^2 n}$. Summing over $j=1,\dots,r$ cancels $n$ identically:
+\[
+  x^\top A_{B_*} x
+  \;\le\; n^{1-\beta} + n\cdot r\cdot\frac{2r m}{L^2 n}
+  = n^{1-\beta} + \frac{2r^2}{L^2}m
+  \;\le\; \left(\frac{1}{c_r}+\frac{1}{2}\right)n^{-2\delta_0}m,
+\]
+using $n^{1-\beta}\le n^{1-(r+2)\delta_0}=n^{-2\delta_0}n^{1-r\delta_0}\le\frac{1}{c_r}n^{-2\delta_0}m$ and $L^2\ge 4r^2 n^{2\delta_0}$.
+
+\emph{Step 5 (Exact $\theta$-cancellation and Theorem~\ref{thm:unilateral} black-box invocation).} Write $m=n^\theta$ ($\theta\in[1-r\delta_0-\frac{\ln(1/c_r)}{\ln n},1]$) and $\eta_n:=\frac{\ln(1/c_r+1/2)}{\ln n}>\frac{\ln(1/c_r)}{\ln n}$. Since $(r+2)\delta_0\le\beta\le 1$, we have $2\delta_0-\eta_n<1-r\delta_0-\frac{\ln(1/c_r)}{\ln n}\le\theta$, so $\beta_{\mathrm{eff}}:=\frac{2\delta_0-\eta_n}{\theta}\in(0,1)$ obeys $\theta\beta_{\mathrm{eff}}=2\delta_0-\eta_n$ identically and $\lambda_{\max}(P_{B_*}A_{B_*}P_{B_*})\le m^{1-\beta_{\mathrm{eff}}}$.
+\begin{itemize}[leftmargin=1.5em]
+  \item Invoking Theorem~\ref{thm:unilateral}(1a) (\texttt{G3-1}) on $G[B_*]$ at $\delta_0=\frac{\beta}{r+2}$ gives $f(G,1+\eps)\ge f(G[B_*],1+\eps)\ge m^{\frac{1}{4}\beta_{\mathrm{eff}}}=n^{\frac{1}{4}(2\delta_0-\eta_n)}=n^{\frac{\beta}{2(r+2)}-\frac{\eta_n}{4}}$.
+  \item Invoking Theorem~\ref{thm:unilateral}(2c) (\texttt{G3-2}) on $G[B_*]$ with parameter $\delta'':=\frac{1}{2}\delta'$ gives $f(G,1+\eps)\ge m^{\min(\beta_{\mathrm{eff}},1/2)-\delta''}=n^{\min(2\delta_0-\eta_n,\theta/2)-\theta\delta''}$. At $\delta_0=\frac{\beta}{r+2}$, $\frac{\theta}{2}\ge\frac{1}{2}-\frac{r\beta}{2(r+2)}-\frac{\eta_n}{2}$, proving~\eqref{eq:thm3-sparse-sharp} once $\eta_n\le\frac{1}{2}\delta'$. At $\delta_0=\min(\frac{\beta}{r+2},\frac{1}{r+4})$, $2\delta_0\le\frac{1-r\delta_0}{2}$ automatically, yielding $\min(2\delta_0,\frac{1-r\delta_0}{2})=\min(\frac{2\beta}{r+2},\frac{2}{r+4})$. \qedhere
+\end{itemize}
+\end{proof}
+
+We next prove that the record clique-capped bipartite geometric star $W_{\mathrm{bg}}^*$ of~\cite{Cha26ub}---which defeats both Theorem~\ref{thm:unilateral} and Theorem~\ref{thm:lambda2}---has exact rank~$3$ and signature $(+,+,-)$, making $r=2$ sharp.
+
+\begin{proposition}[Exact Rank-$3$ Signature $(+,+,-)$ of $W_{\mathrm{bg}}^*$---Sharp Capture at $r=2$]\label{prop:wbgstar}
+Let $W_{\mathrm{bg}}^*$ be the Clique-Capped Bipartite Geometric Star of~\cite{Cha26ub} on $[0,1]=A_0\sqcup A_1\sqcup\dots\sqcup A_{k-1}\sqcup B$ ($k\ge 3$, $r_0\in(0,\frac{1}{1+\eps})$, $\mu(A_0)=\delta_0=\frac{2+\eps}{1+\eps}\delta>0$, $\mu(A_j)=\delta>0$ for $1\le j\le k-1$, $\mu(B)=b>0$):
+\[
+  W_{\mathrm{bg}}^*(u,v) := \begin{cases}
+    1, & (u,v)\in A_0\times A_0,\\
+    r_0^j, & (u,v)\in(A_j\times B)\cup(B\times A_j),\; 0\le j\le k-1,\\
+    0, & \text{otherwise.}
+  \end{cases}
+\]
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=1.9em]
+  \item \textup{(Exact rank-$3$ polarization and $\lambda_3\le 0$.)} $W_{\mathrm{bg}}^*=f_1 f_1^\top+f_2 f_2^\top-f_3 f_3^\top$ with $f_1:=\ind_{A_0}$, $f_2:=\frac{\psi+\ind_B}{\sqrt{2}}$, $f_3:=\frac{\psi-\ind_B}{\sqrt{2}}$ ($\psi:=\sum_{j=0}^{k-1}r_0^j\ind_{A_j}$). Hence $\lambda_3(W_{\mathrm{bg}}^*)\le 0$, and on any finite discretization $[n]=A_0\sqcup\dots\sqcup A_{k-1}\sqcup B$, the zero-diagonal expected adjacency matrix $M:=W_{\mathrm{bg}}^*-\diag(W_{\mathrm{bg}}^*)$ obeys $\lambda_3(M)\le 0$, so $G_n\sim G(n,M)$ obeys $\lambda_3(A)\le 4\sqrt{n}$ w.p.\ $\ge 1-2e^{-1.8n}$ (captured by Theorem~\ref{thm:posrank} at $r=2$).
+  \item \textup{(Exact signature $(+,+,-)$ and sharpness of $r=1$ failure.)} $T_{W_{\mathrm{bg}}^*}$ has exact rank~$3$ with nonzero eigenvalues $\lambda_1>\mu(A_0)>\lambda_2>0>\lambda_3$; on any finite discretization with $|A_0|\ge 3$, $\lambda_2(M)>0$ ($\Theta(n)$), proving that both Theorem~\ref{thm:unilateral} and Theorem~\ref{thm:lambda2} fail on $G(n,W_{\mathrm{bg}}^*)$ and that $r=2$ is sharp.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Blockwise inspection confirms $W_{\mathrm{bg}}^*=\ind_{A_0}\ind_{A_0}^\top+\psi\ind_B^\top+\ind_B\psi^\top=f_1 f_1^\top+f_2 f_2^\top-f_3 f_3^\top$, whence $\langle x,T_{W_{\mathrm{bg}}^*}x\rangle=\langle f_1,x\rangle^2+\langle f_2,x\rangle^2-\langle f_3,x\rangle^2\le 0$ on the codimension-$2$ subspace $\{f_1,f_2\}^\perp$, certifying $\lambda_3(W_{\mathrm{bg}}^*)\le 0$. Since $\diag(W_{\mathrm{bg}}^*)=\ind_{A_0}\ge 0$, $x^\top M x\le x^\top W_{\mathrm{bg}}^* x$ for all $x\in\R^n$, giving $\lambda_3(M)\le 0$; Weyl's inequality and Lemma~\ref{lem:xlog-net}(2) yield $\lambda_3(A)\le 4\sqrt{n}$ w.p.\ $\ge 1-2e^{-1.8n}$.
+
+(2) Define the orthonormal triple $e_1:=a^{-1}\ind_{A_0}$, $e_2:=s^{-1}\tilde{\psi}$ ($\tilde{\psi}:=\sum_{j=1}^{k-1}r_0^j\ind_{A_j}$), $e_3:=c^{-1}\ind_B$ with positive norms $a:=\sqrt{\mu(A_0)}$, $s:=\sqrt{\sum_{j=1}^{k-1}r_0^{2j}\mu(A_j)}$, $c:=\sqrt{\mu(B)}$. Then $T_{W_{\mathrm{bg}}^*}$ vanishes on $\spn(e_1,e_2,e_3)^\perp$ and acts on $\spn(e_1,e_2,e_3)$ as
+\[
+  M_3 = \begin{pmatrix} a^2 & 0 & ac \\ 0 & 0 & sc \\ ac & sc & 0 \end{pmatrix},
+  \qquad
+  p(\lambda) := \det(\lambda I_3 - M_3) = \lambda^3 - a^2\lambda^2 - (a^2+s^2)c^2\lambda + a^2 s^2 c^2.
+\]
+Evaluating $p(-\infty)=-\infty$, $p(0)=+a^2 s^2 c^2>0$, $p(a^2)=-a^4 c^2<0$, and $p(+\infty)=+\infty$ forces $\lambda_1>a^2>\lambda_2>0>\lambda_3$. Equivalently (purely algebraically, without the Intermediate Value Theorem, as formalized in Lean~4), on the $2$-dimensional subspace $V_+:=\{u e_1+w(\frac{c}{s}e_2+e_3):(u,w)\in\R^2\}$, completion of the square gives $(u,\frac{c}{s}w,w)M_3(u,\frac{c}{s}w,w)^\top=(au+cw)^2+c^2 w^2>0$ for all $(u,w)\neq(0,0)$; on the finite discretization with $a^2=|A_0|\ge 3$, subtracting $\diag(W_{\mathrm{bg}}^*)=\ind_{A_0}$ gives $\bigl(\sqrt{a^2-1}\,u+\frac{ac}{\sqrt{a^2-1}}w\bigr)^2+c^2\frac{a^2-2}{a^2-1}w^2>0$, proving $\lambda_2(M)>0$, while $(e_3-e_2)^\top M_3(e_3-e_2)=-2sc<0$ proves $\lambda_3<0$.
+\end{proof}
+
+%-----------------------------------------------------------------------------
+\subsection{Gate~2 Paired-Box Structural Lemmas}\label{subsec:gate2-lemmas}
+
+Extracting \emph{dense linear-order positive-degree} $f^+(G,1+\eps)$ under $\lambda_{r+1}(A)\le\Lambda$ ($r\ge 2$) cannot stay inside a single grid cube $B_a$ (which may be an independent set in bipartite graphs such as $W_{\mathrm{bg}}^*$). Instead, we establish four structural lemmas controlling paired-box subgraphs $A'\sqcup B'$.
+
+\begin{lemma}[Five-Line All-Scale Spectral Radius Bound---\texttt{Lemma G2.1}]\label{lem:g21}
+Let $G'=G[U]$ ($m=|U|\ge 2$, $p'=d(G')>0$) obey~\eqref{eq:AC} for some $E>2$. Then
+\begin{equation}\label{eq:g21}
+  \lambda_1(A_U) \;\le\; \frac{4}{\sqrt{1-2/E}}\,m p'.
+\end{equation}
+In particular, at $E=E_1:=20$, $\lambda_1(A_U)\le C_0\,m p'$ with $C_0:=4.25$ ($\frac{4}{\sqrt{0.9}}=4.21637<4.25$).
+\end{lemma}
+
+\begin{proof}
+1.~Since $A_U\ge 0$ entrywise, $\lambda_1(A_U)=v^\top A_U v$ for a unit $v\in\R_{\ge 0}^m$. Relabel $U=[m]$ so $v_1\ge\dots\ge v_m\ge 0$, set $v_{m+1}:=0$, and $c_k:=v_k-v_{k+1}\ge 0$, giving $v=\sum_{k=1}^m c_k\ind_{[k]}$.
+
+2.~\emph{Prefix-pair bound:} We claim $\ind_{[k]}^\top A_U\ind_{[\ell]}\le 2p' m^{1/E}k^{1-1/E}\ell$ for all $1\le k\le\ell\le m$. For $\ell=1$, the left-hand side is~$0$. For $2\le\ell\le 2k$, $\ind_{[k]}^\top A_U\ind_{[\ell]}\le 2e([\ell])\le p' m^{1/E}\ell^{2-1/E}\le 2^{1-1/E}p' m^{1/E}k^{1-1/E}\ell<2p' m^{1/E}k^{1-1/E}\ell$. For $\ell>2k$, set $T:=[\ell]\setminus[k]$ ($|T|=\ell-k>k\ge 1$); averaging $e([k],B')$ over all $\binom{\ell-k}{k}$ subsets $B'\subseteq T$ of size~$k$ ($|[k]\cup B'|=2k\ge 2$) yields $\frac{k}{\ell-k}e([k],T)\le\max_{|B'|=k}e([k]\cup B')\le\frac{1}{2}p'(\frac{m}{2k})^{1/E}(2k)(2k-1)<2p' m^{1/E}k^{2-1/E}$, so $e([k],T)<2p' m^{1/E}k^{1-1/E}(\ell-k)$; adding $2e([k])\le p' m^{1/E}k^{2-1/E}$ gives $\ind_{[k]}^\top A_U\ind_{[\ell]}\le p' m^{1/E}k^{1-1/E}(2\ell-k)<2p' m^{1/E}k^{1-1/E}\ell$.
+
+3.~By symmetry, $v^\top A_U v\le 2\sum_{1\le k\le\ell\le m}c_k c_\ell\,\ind_{[k]}^\top A_U\ind_{[\ell]}\le 4p' m^{1/E}(\sum_{k=1}^m c_k k^{1-1/E})(\sum_{\ell=1}^m c_\ell\ell)$.
+
+4.~Summation by parts gives $\sum_{\ell=1}^m c_\ell\ell=\sum_{i=1}^m v_i\le\sqrt{m}$ and, using $i^{1-1/E}-(i-1)^{1-1/E}\le i^{-1/E}$ (since $(1-\frac{1}{i})^{1-1/E}\ge 1-\frac{1}{i}$ for $i\ge 1$), Cauchy--Schwarz, and $\sum_{i=1}^m i^{-2/E}\le\int_0^m x^{-2/E}\,dx=\frac{m^{1-2/E}}{1-2/E}$:
+\[
+  \sum_{k=1}^m c_k k^{1-1/E} = \sum_{i=1}^m v_i\bigl(i^{1-1/E}-(i-1)^{1-1/E}\bigr)
+  \;\le\; \sum_{i=1}^m v_i i^{-1/E} \;\le\; \sqrt{\frac{m^{1-2/E}}{1-2/E}}.
+\]
+
+5.~Multiplying cancels $m^{1/E}$ identically, yielding~\eqref{eq:g21}.
+\end{proof}
+
+\begin{lemma}[Post-DI Leverage Truncation, Paired-Box Bucketing, and Deterministic Rebalancing---\texttt{Lemma G2.2}]\label{lem:g22}
+Let $G'=G[U]$ ($m=|U|\ge 500$, $p'=d(G')>0$) obey~\eqref{eq:AC} at $E_1=20$ and $\lambda_{r+1}(A_U)\le\Lambda$ ($\Lambda\ge 0$), with top $r$ orthonormal eigenvectors $u_1,\dots,u_r\in\R^m$. Fix an integer $L\ge 1$ and set $M:=L^r$. Then:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=1.9em]
+  \item \textup{(Edge-preserving leverage truncation.)} Deleting $S_{\mathrm{lev}}:=\{i\in U:\sum_{j=1}^r u_{j,i}^2>\frac{6r}{m}\}$ leaves $V':=U\setminus S_{\mathrm{lev}}$ with $|V'|>\frac{5}{6}m$, $|u_{j,i}|\le\sqrt{6r/m}$ on $V'$, and $d(G'[V'])>\rho(G'[V'])>\frac{3}{4}\rho'>\frac{1}{2}p'$.
+  \item \textup{(Dense pair and deterministic rebalancing.)} Partitioning $[-\sqrt{6r/m},\sqrt{6r/m}]^r$ into $M=L^r$ cubes $B_1,\dots,B_M$ of side $w:=\frac{2}{L}\sqrt{6r/m}$ produces a pair $(B_a,B_b)$ and $W'\subseteq B_a\cup B_b$ ($W'=B_a$ if $a=b$; or $W'=B_a\sqcup B_b'$ with $B_b'\subseteq B_b$, $|B_b'|=|B_a|\le|B_b|$ if $a\neq b$) satisfying
+  \begin{equation}\label{eq:g22-rebal}
+    |W'| \;\ge\; \frac{p'}{10 M^2}\,m \qquad\text{and}\qquad d(G[W']) \;\ge\; \frac{1}{8}\,p'.
+  \end{equation}
+  \item \textup{(Hereditary sub-cube spectral control.)} For every $U'\subseteq W'$ with $A':=U'\cap B_a$, $B':=U'\cap B_b'$ ($B'=\emptyset$ if $a=b$), $H'':=\spn(\ind_{A'},\ind_{B'})$, and every unit $y\in H''^\perp$,
+  \begin{equation}\label{eq:g22-spec}
+    y^\top A_{U'} y \;\le\; \Lambda + \frac{6 C_0 r^2}{L^2}\,p'\,|U'| \qquad (C_0 = 4.25).
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Markov gives $|S_{\mathrm{lev}}|<\frac{m}{6}$ ($\eta<\frac{1}{6}$). On $|S|\ge\frac{3}{8}m$, \eqref{eq:AC} at $E_1=20$ gives $d(G'[S])\le(8/3)^{1/20}p'<(1+0.05027)p'$. Lemma~\ref{lem:bern-cap} at $(\gamma=\frac{1}{2},\gamma_0=\frac{3}{8})$ gives exact tail $\frac{9}{32}m^2 e^{-m/32}$; for all $m\ge 500$, $\frac{9}{32}\cdot 500^2 e^{-500/32}=0.011513<0.01152$, yielding $g_{A_U}(1/2)\le(1+0.05027+0.01152)\rho'<(1+0.0618)\rho'$. Plain B-W2 (Lemma~\ref{lem:shifted-bw2}(3) at $\kappa=0,\gamma_{\mathrm{cap}}=\frac{1}{2},\eta<\frac{1}{6}$) gives $\rho(G'[V'])/\rho'\ge 1-2(\frac{1}{5})^2-0.0618(\frac{7}{5})^2>0.7988>\frac{3}{4}$, hence $d(G'[V'])>\rho(G'[V'])>\frac{3}{4}(1-\frac{1}{500})p'>\frac{1}{2}p'$.
+
+(2) With $m_a:=|B_a|$, $e_{ab}:=\ind_{B_a}^\top A_U\ind_{B_b}$, $\rho_{ab}:=e_{ab}/(m_a m_b)\le 1$, we have $\sum_{a,b=1}^M e_{ab}=|V'|^2\rho(G'[V'])>\frac{1}{2}p'|V'|^2$. Pairs with $\rho_{ab}<\frac{1}{4}p'$ contribute $\le\frac{1}{4}p'|V'|^2$, and pairs with $m_a m_b<\frac{p'}{8M^2}|V'|^2$ contribute $\le\frac{1}{8}p'|V'|^2$. Since $\frac{1}{4}+\frac{1}{8}<\frac{1}{2}$, some $(a,b)$ obeys $\rho_{ab}\ge\frac{1}{4}p'$ and $m_a m_b\ge\frac{p'}{8M^2}|V'|^2$, forcing $\min(m_a,m_b)\ge\frac{p'}{8M^2}|V'|>\frac{5p'}{48M^2}m>\frac{p'}{10M^2}m$. If $a=b$, set $W':=B_a$ ($d(G[W'])>\rho_{aa}\ge\frac{1}{4}p'>\frac{1}{8}p'$). If $a\neq b$ (WLOG $m_a\le m_b$), averaging $e(B_a,B_b')$ over all $\binom{m_b}{m_a}$ subsets $B_b'\subseteq B_b$ of size $m_a$ gives $\E[e(B_a,B_b')]=m_a^2\rho_{ab}\ge\frac{1}{4}p' m_a^2$, yielding $B_b'\subseteq B_b$ ($|B_b'|=m_a$) with $e(B_a,B_b')\ge\frac{1}{4}p' m_a^2$, so $W':=B_a\sqcup B_b'$ has $|W'|=2m_a>\frac{p'}{5M^2}m$ and $d(G[W'])\ge\frac{2e(B_a,B_b')}{4m_a^2}\ge\frac{1}{8}p'$.
+
+(3) By Lemma~\ref{lem:g21}, $A_U\preceq\Lambda I_m+C_0 m p'\sum_{j=1}^r u_j u_j^\top$. For any unit $y\in H''^\perp$ (zero-padded to $\R^m$), subtracting cube midpoints on $A'\subseteq B_a$ and $B'\subseteq B_b$ leaves $\langle u_j,y\rangle$ invariant while $|u_{j,i}-c_{\cdot,j}|\le\frac{w}{2}=\frac{\sqrt{6r}}{L\sqrt{m}}$ on $U'$, so $\langle u_j,y\rangle^2\le|U'|\frac{6r}{L^2 m}$. Summing over $j=1,\dots,r$ cancels $m$ identically, proving~\eqref{eq:g22-spec}.
+\end{proof}
+
+\begin{lemma}[General Subcase~1 Single-Box DI Termination With Zero Extra $p$-Loss---\texttt{Lemma G2.3}]\label{lem:g23}
+Suppose $G''=G[U']$ ($m''=|U'|$, $p''=d(G'')>0$) obeys~\eqref{eq:AC} at exponent $E_2$. Fix fixed-scale DI target parameters $(\gamma_0,\eps_0)$ with $(1+\eps_0)\gamma_0<1$ and $E_{\mathrm{tgt}}:=\frac{\ln(1/\gamma_0)}{\ln(1+\eps_0)}$, and assume $E_2\ge 2E_{\mathrm{tgt}}$. Let $Q\subseteq U'$ satisfy $|Q|=\gamma_Q m''$ ($\gamma_Q\in[\frac{1}{3},1]$) and $d(G''[Q])\ge c_1 p''$ ($c_1\in(0,1]$), and assume $\msub:=\frac{1}{9}c_1^{2E_{\mathrm{tgt}}}m''\ge\max(40,\frac{2}{\gamma_0})$. Then fixed-scale combinatorial DI at $(\gamma_0,\eps_0)$ on $G''[Q]$ halts at an induced subgraph $G[T]$ ($T\subseteq Q$) satisfying:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=1.9em]
+  \item $m_T:=|T|\ge\gamma_Q^2 c_1^{2E_{\mathrm{tgt}}}m''\ge\msub$ and $p_T:=d(G[T])\ge c_1 p''$;
+  \item $(m_T-1)p_T\ge\frac{39}{40}m_T p_T\ge\frac{39}{40}c_1\msub p''$;
+  \item Every $S\subseteq T$ with $|S|\ge\gamma_0 m_T$ obeys $d(G[S])\le(1+\eps_0)p_T$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Initialize $H_0:=G''[Q]$ ($n_0=\gamma_Q m''$, $q_0=d(H_0)\ge c_1 p''$). Inductively at step~$i$, $n_i\ge\gamma_0^i\gamma_Q m''$ and $q_i\ge(1+\eps_0)^i c_1 p''$. Applying $U'$'s cap~\eqref{eq:AC} to $V(H_i)\subseteq U'$ cancels $p''>0$ identically:
+\[
+  (1+\eps_0)^i c_1 p'' \;\le\; q_i \;\le\; p''\left(\frac{m''}{n_i}\right)^{1/E_2}
+  \;\le\; p''\left(\frac{1}{\gamma_Q\gamma_0^i}\right)^{1/E_2}
+  \quad\Longrightarrow\quad
+  (1+\eps_0)^i c_1 \;\le\; \gamma_Q^{-1/E_2}\gamma_0^{-i/E_2}.
+\]
+Because $E_2\ge 2E_{\mathrm{tgt}}=\frac{2\ln(1/\gamma_0)}{\ln(1+\eps_0)}$, we have $\gamma_0^{-1/E_2}\le(1+\eps_0)^{1/2}$, whence $(1+\eps_0)^{i/2}\le\gamma_Q^{-1/E_2}/c_1$. Raising both sides to $2E_{\mathrm{tgt}}$ yields $\gamma_0^{-i}\le\gamma_Q^{-2E_{\mathrm{tgt}}/E_2}c_1^{-2E_{\mathrm{tgt}}}\le\gamma_Q^{-1}c_1^{-2E_{\mathrm{tgt}}}$, so $n_i\ge\gamma_0^i\gamma_Q m''\ge\gamma_Q^2 c_1^{2E_{\mathrm{tgt}}}m''\ge\msub\ge\max(40,2/\gamma_0)$. Strict decrease of $n_i$ forces termination at $T:=V(H_k)$ obeying (1)--(3) (with $m_T\ge 40\implies m_T-1\ge\frac{39}{40}m_T$).
+\end{proof}
+
+\begin{lemma}[Six-Line Paired-Box Cut-Vector $\lambda_{\max}(P_{U'} A_{U'} P_{U'})$ Bound---\texttt{Lemma G2.4}]\label{lem:g24}
+Let $G''=G[U']$ ($m''=|U'|\ge 40$, $p''=d(G'')>0$, $\dbar'':=(m''-1)p''=m''\rho''$) be partitioned as $U'=A'\sqcup B'$ with $\gamma:=|A'|/m''\in[\frac{1}{3},\frac{2}{3}]$. Assume:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=1.9em]
+  \item $d(G''[A'])<c_1 p''$ and $d(G''[B'])<c_1 p''$ for some $c_1\in(0,0.001]$;
+  \item $\Var(d_{U'}/\dbar''):=\frac{1}{m''}\sum_{v\in U'}(d_{U'}(v)/\dbar''-1)^2\le V$;
+  \item $\max_{y\in H''^\perp,\,\|y\|_2=1} y^\top A_{U'} y\le\Lbox$ for some $\Lbox\ge 0$, where $H'':=\spn(\ind_{A'},\ind_{B'})$.
+\end{enumerate}
+Then directly on the full centered tangent space $\ind_{U'}^\perp$,
+\begin{equation}\label{eq:g24}
+  \frac{\lambda_{\max}(P_{U'} A_{U'} P_{U'})}{\dbar''}
+  \;\le\; \frac{\Lbox}{\dbar''} + \frac{\frac{200}{3}\,c_1 + 13.0\,V}{1-\frac{40}{39}c_1}
+  \;\le\; \frac{\Lbox}{\dbar''} + 67.4\,c_1 + 13.14\,V.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $z:=\frac{(1-\gamma)\ind_{A'}-\gamma\ind_{B'}}{\sqrt{\gamma(1-\gamma)m''}}\in\ind_{U'}^\perp$ ($\|z\|_2=1$), so $\ind_{U'}^\perp=\spn(z)\oplus H''^\perp$ orthogonally.
+
+1.~\emph{Cut-vector quadratic form:} Since $\rho(A')<d(A')<c_1 p''=\frac{m''}{m''-1}c_1\rho''\le\frac{40}{39}c_1\rho''$ (and identically for $B'$), the exact identity $z^\top A_{U'} z=(\gamma\frac{\rho(A')}{\rho''}+(1-\gamma)\frac{\rho(B')}{\rho''}-1)\dbar''$ yields $z^\top A_{U'} z\le-(1-\frac{40}{39}c_1)\dbar''=:-\Delta_z\dbar''$ ($\Delta_z>0.998$).
+
+2.~\emph{Exact block projection of $A_{U'}z$:} Writing $z=\frac{\ind_{A'}}{\sqrt{\gamma(1-\gamma)m''}}-\sqrt{\frac{\gamma}{(1-\gamma)m''}}\ind_{U'}=-\frac{\ind_{B'}}{\sqrt{\gamma(1-\gamma)m''}}+\sqrt{\frac{1-\gamma}{\gamma m''}}\ind_{U'}$ and projecting onto $\ind_{A'}^\perp$ and $\ind_{B'}^\perp$ gives $P_{H''^\perp}(A_{U'}z)=(v_A,v_B)$ with $v_A=\frac{1}{\sqrt{\gamma(1-\gamma)m''}}P_{\ind_{A'}^\perp}d_{A'}-\sqrt{\frac{\gamma}{(1-\gamma)m''}}P_{\ind_{A'}^\perp}(d_{U'}-\dbar'')|_{A'}$ and symmetrically for $v_B$.
+
+3.~\emph{Bounding $X_A:=\frac{\|d_{A'}\|_2}{\sqrt{m''}\dbar''}$:} Setting $V_A:=\frac{1}{m''}\sum_{v\in A'}(d_{U'}(v)/\dbar''-1)^2$ ($V_A+V_B=V$), $0\le d_{A'}(v)\le d_{U'}(v)$ and $\sum_{v\in A'}d_{A'}(v)=2e(A')<\frac{40}{39}\gamma^2 c_1 m''\dbar''$ yield
+\[
+  \|d_{A'}\|_2^2 \;\le\; \sum_{v\in A'} d_{A'}(v) d_{U'}(v)
+  = \dbar''\sum_{v\in A'}d_{A'}(v) + \sum_{v\in A'}d_{A'}(v)\bigl(d_{U'}(v)-\dbar''\bigr)
+  \;\le\; \frac{40}{39}\gamma^2 c_1 m''(\dbar'')^2 + \|d_{A'}\|_2\sqrt{m'' V_A}\,\dbar''.
+\]
+Dividing by $m''(\dbar'')^2$ yields $X_A^2-\sqrt{V_A}X_A-\frac{40}{39}\gamma^2 c_1\le 0\implies X_A\le\sqrt{V_A}+\sqrt{\frac{40}{39}}\gamma\sqrt{c_1}$ (symmetrically for $X_B$).
+
+4.~\emph{Triangle inequality and weighted AM--GM at $\tau=0.04$:} $\frac{\|v_A\|_2}{\dbar''}\le\sqrt{\frac{40}{39}\frac{\gamma}{1-\gamma}c_1}+\frac{1+\gamma}{\sqrt{\gamma(1-\gamma)}}\sqrt{V_A}$. Applying $(u+w)^2\le 26 u^2+1.04 w^2$ ($1+\tau^{-1}=26$, $1+\tau=1.04$) to $v_A$ and $v_B$, and using on $\gamma\in[\frac{1}{3},\frac{2}{3}]$ both $\frac{\gamma}{1-\gamma}+\frac{1-\gamma}{\gamma}\le\frac{5}{2}$ and $\max(\frac{(1+\gamma)^2}{\gamma(1-\gamma)},\frac{(2-\gamma)^2}{\gamma(1-\gamma)})=12.5$ ($1.04\times 12.5=13.0$ exact):
+\[
+  \frac{\|P_{H''^\perp}(A_{U'}z)\|_2^2}{(\dbar'')^2}
+  = \frac{\|v_A\|_2^2+\|v_B\|_2^2}{(\dbar'')^2}
+  \;\le\; 26\cdot\frac{40}{39}\cdot\frac{5}{2}\,c_1 + 13.0\,(V_A+V_B)
+  = \frac{200}{3}\,c_1 + 13.0\,V.
+\]
+
+5.~\emph{Completing the square (using $\Lbox\ge 0$):} For any unit $x=\alpha z+\beta y$ ($\alpha^2+\beta^2=1$, $y\in H''^\perp$, $\|y\|_2=1$), setting $B:=\|P_{H''^\perp}(A_{U'}z)\|_2$,
+\begin{align*}
+  x^\top A_{U'} x
+  &\;\le\; -\Delta_z\dbar''\alpha^2 + 2|\alpha||\beta|B + \Lbox\beta^2
+   = \Lbox - (\Delta_z\dbar''+\Lbox)\alpha^2 + 2|\alpha||\beta|B\\
+  &\;\le\; \Lbox + \frac{B^2}{\Delta_z\dbar''+\Lbox}
+   \;\le\; \Lbox + \frac{B^2}{\Delta_z\dbar''}.
+\end{align*}
+
+6.~Dividing by $\dbar''$ yields~\eqref{eq:g24} (since $\frac{200/3}{0.998}<67.4$ and $\frac{13.0}{0.998}<13.14$).
+\end{proof}
+
+%-----------------------------------------------------------------------------
+\subsection{Proofs of Theorem~\ref{thm:posrank}(2A) and Theorem~\ref{thm:posrank}(2B)}\label{subsec:proof-thm3-2}
+
+\begin{proof}[Proof of Theorem~\ref{thm:posrank}(2A) (Primary Synergy: Gate~2 $\times$ Gate~3)]
+\emph{Steps 1--3.} Run Lemma~\ref{lem:di}(2) at $E_1=20$ ($G\to G'=G[U]$, $p'\ge p$, $(p')^{20}m\ge p^{20}n$, $m\ge p^{20}n>\msub^{\mathrm{syn}}\ge m_0^{(5)}(\eps)\ge 8967>500$, $\lambda_{r+1}(A_U)\le\Lambda$), apply Lemma~\ref{lem:g22} with $L=\Lsyn(r,\eps)$ ($M=\Lsyn^r$) to obtain $W'\subseteq B_a\cup B_b$ ($|W'|\ge\frac{p'}{10M^2}m$, $d(G[W'])\ge\frac{1}{8}p'$), and run Lemma~\ref{lem:di}(2) on $G[W']$ at $\Esyn(\eps)\ge 500$ to obtain $G''=G[U']$ ($m'':=|U'|$, $p'':=d(G'')\ge\frac{1}{8}p'$) obeying~\eqref{eq:AC} at $\Esyn(\eps)$ and
+\[
+  (p'')^{\Esyn}m''
+  \;\ge\; \left(\frac{p'}{8}\right)^{\Esyn}\frac{p'}{10M^2}m
+  = c_{\mathrm{lb}}^{\mathrm{syn}}(r,\eps)(p')^{\Esyn-19}\bigl((p')^{20}m\bigr)
+  \;\ge\; \mlb^{\mathrm{syn}} := c_{\mathrm{lb}}^{\mathrm{syn}}(r,\eps)\,p^{\Esyn+1}n.
+\]
+Hence $m''\ge\mlb^{\mathrm{syn}}>\msub^{\mathrm{syn}}\ge m_0^{(5)}(\eps)\ge 8967$, $m''p''\ge\mlb^{\mathrm{syn}}$, and Lemma~\ref{lem:g22}(3) with $p'\le 8p''$ yields $y^\top A_{U'}y\le\Lambda+\frac{48 C_0 r^2}{\Lsyn^2}p'' m''=:\Lbox\ge 0$ for all unit $y\in H''^\perp$ ($A':=U'\cap B_a$, $B':=U'\cap B_b'$, $\gamma:=|A'|/m''$).
+
+\emph{Subcase 1 ($a=b$, or $\gamma\notin[\frac{1}{3},\frac{2}{3}]$, or $\max(d(G''[A']),d(G''[B']))\ge c_1^{\mathrm{syn}}p''$).}
+Extract a single-box $Q\subseteq U'$ with $|Q|\ge\frac{1}{3}m''$ and $d(G''[Q])\ge c_1^{\mathrm{syn}}p''$: set $Q:=U'$ if $a=b$; set $Q:=B'$ (or $A'$) if $\gamma<\frac{1}{3}$ (or $\gamma>\frac{2}{3}$), noting that $m''>8967>4462$ and $\Esyn\ge 500>244$ give Lemma~\ref{lem:bern-cap} tail $\frac{9}{32}(m'')^2 e^{-m''/32}<10^{-110}$ and plain B-W2 density $d(G''[B'])>0.48 p''>c_1^{\mathrm{syn}}p''$; otherwise take $Q\in\{A',B'\}$ attaining the maximum. Apply Lemma~\ref{lem:g23} with \texttt{G3-1}'s constant target $(\gamma_0=\frac{1}{4},\eps_0=1,E_{\mathrm{tgt}}=2)$ (valid since $\Esyn\ge 500>4=2E_{\mathrm{tgt}}$ and $\msub^{\mathrm{syn}}\ge 8967>1400>8=2/\gamma_0$), obtaining $T\subseteq Q$ inside a single cube with $m_T\ge\msub^{\mathrm{syn}}>1400$, $p_T\ge c_1^{\mathrm{syn}}p''$, $(m_T-1)p_T\ge\frac{39}{40}c_1^{\mathrm{syn}}\msub^{\mathrm{syn}}\ge\frac{185{,}000\ln(40/\eps)}{\eps^3}\ln(2n+1)$, and $d(G[S])\le 2p_T$ on $|S|\ge\frac{1}{4}m_T$. By Lemma~\ref{lem:g22}(3) and $\Lsyn\ge 1{,}300{,}000\,r\,\eps^{-7/4}L^{1/4}\sqrt{\ln(40/\eps)}$:
+\[
+  \frac{\lambda_{\max}(P_T A_T P_T)}{(m_T-1)p_T}
+  \;\le\; \frac{\Lambda}{\frac{39}{40}c_1^{\mathrm{syn}}\msub^{\mathrm{syn}}} + \frac{48\cdot 4.25\cdot\frac{40}{39}r^2}{\Lsyn^2\,c_1^{\mathrm{syn}}}
+  \;\le\; \bigl(0.5 + 0.4755\bigr)\frac{\eps^2}{19{,}200\ln(40/\eps)} \;<\; \frac{\eps^2}{19{,}200\ln(40/\eps)}.
+\]
+Theorem~\ref{thm:unilateral}(1a)'s Zero-Increment Refinement on $G[T]$ returns $R\subseteq T$ with $\delta(G[R])\ge 1$ and $|R|>\frac{\eps}{92\ln(40/\eps)}m_T\ge\cpoly(\eps)\,8^{-\Esyn}p^{\Esyn+1}n$.
+
+\emph{Subcase 2 ($a\neq b$, $\gamma\in[\frac{1}{3},\frac{2}{3}]$, and $d(G''[A'])<c_1^{\mathrm{syn}}p''$, $d(G''[B'])<c_1^{\mathrm{syn}}p''$).}
+By Proposition~\ref{prop:master-var} ($\Esyn\ge 500$, $m''>8967\gg 40$), $\Cvar(\Esyn)\le\Cvar(500)<1.3359<1.34$, so $V:=\frac{1.34}{\Esyn^{3/2}}=\frac{1.34}{500^{3/2}}\frac{\eps^{3/2}}{\sqrt{L}}$. Lemma~\ref{lem:g24} with $\Lbox\ge 0$ and $\dbar''=(m''-1)p''\ge\frac{39}{40}\mlb^{\mathrm{syn}}$ (noting $\frac{\Lambda}{\dbar''}<10^{-10}\kappa_{\max}^{(5)}$ and $\frac{48 C_0(40/39)r^2}{\Lsyn^2}<10^{-7}\kappa_{\max}^{(5)}$) yields
+\begin{align*}
+  \frac{\lambda_{\max}(P_{U'} A_{U'} P_{U'})}{\dbar''}
+  &\;\le\; \frac{\Lambda}{\dbar''} + \frac{48 C_0\frac{40}{39}r^2}{\Lsyn^2} + 67.4\,c_1^{\mathrm{syn}} + 13.14\,V\\
+  &\;<\; (0.0001+0.1618+0.7560)\kappa_{\max}^{(5)}(\eps)
+   \;<\; 0.918\,\kappa_{\max}^{(5)}(\eps) \;<\; \kappa_{\max}^{(5)}(\eps).
+\end{align*}
+Since $\Esyn(\eps)\ge\frac{500}{\eps}>\frac{240}{\eps}$, $m''>m_0^{(5)}(\eps)$, and $\dbar''>\frac{39}{40}c_1^{\mathrm{syn}}\msub^{\mathrm{syn}}\ge\frac{185{,}000\ln(40/\eps)}{\eps^3}\ln(2n+1)>\frac{4610\sqrt{L}}{\eps^{5/2}}\ln(2n+1)$, Theorem~\ref{thm:unilateral}(3b)'s Zero-Increment Core on $G''$ returns $R\subseteq U'$ with $\delta(G[R])\ge 1$ and $|R|>\frac{1}{14}\sqrt{\frac{\eps}{L}}\,m''>\frac{\eps}{92\ln(40/\eps)}\msub^{\mathrm{syn}}=\cpoly(\eps)\,8^{-\Esyn}p^{\Esyn+1}n$, proving~\eqref{eq:thm3-syn-general}. For $p\le\frac{1}{2}$, $8^{-\Esyn}\ge p^{3\Esyn}$ gives~\eqref{eq:thm3-syn-half}. Tur\'an balancing at $a=\frac{3\beta}{4(\Esyn+1)}$, $a'=\frac{2\beta}{3(\Esyn+1)}$, $p_0=n^{-a}$ gives $\msub^{\mathrm{syn}}/\Lambda=c_{\mathrm{sub}}^{\mathrm{syn}}(r,\eps)n^{\beta/4}\to\infty$, proving the sparse bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:posrank}(2B) (Standalone Gate~2)]
+Run Steps~1--3 identically with $L=L(r,\eps)$ and $E_2=E_2(\eps)\ge 440$, yielding $G''=G[U']$ with $m''\ge\mlb^{(2)}:=c_{\mathrm{lb}}(r,\eps)p^{E_2+1}n>\msub\ge m_0^{\mathrm{F3}}(\eps)>4462$.
+\begin{itemize}[leftmargin=1.5em]
+  \item \emph{Subcase 1:} When $\gamma<\frac{1}{3}$ (symmetrically $\gamma>\frac{2}{3}$), $E_2\ge 244$ and $m''>4462$ give Lemma~\ref{lem:bern-cap} tail $\frac{9}{32}(m'')^2 e^{-m''/32}<10^{-53}$, $\tilde{\eps}_0\le(8/3)^{1/244}-1+10^{-53}<0.0041$, and plain B-W2 density $\rho(G''[B'])/\rho''\ge 1-2(\frac{1}{2})^2-0.0041(2)^2=0.4836>0.483$, whence $d(G''[B'])>0.483(1-\frac{1}{4462})p''>0.45p''>c_1 p''$. Lemma~\ref{lem:g23} at \texttt{F3}'s target $(\gamma_0=\frac{\sqrt{\eps}}{12\sqrt{2}},\eps_0=\frac{3}{128}\eps,E_{\mathrm{tgt}}=\Csp(\eps))$ ($E_2\ge 2\Csp(\eps)$) returns single-cube $T\subseteq Q$ with $m_T\ge\msub\ge m_0^{\mathrm{F3}}(\eps)$ and
+  \[
+    \frac{\lambda_{\max}(P_T A_T P_T)}{(m_T-1)p_T}
+    \;\le\; \frac{\Lambda}{\frac{39}{40}c_1\msub} + \frac{48\cdot 4.25\cdot\frac{40}{39}r^2}{L^2 c_1}
+    \;\le\; \frac{1}{680}\eps^{3/2} + \frac{0.9034}{680}\eps^{3/2} \;<\; \frac{1}{340}\eps^{3/2}.
+  \]
+  \texttt{F3} Zero-Increment returns $|R|>\frac{1}{10}\sqrt{\eps}\,m_T\ge c_r(\eps)p^{E_2+1}n$.
+  \item \emph{Subcase 2:} By Proposition~\ref{prop:master-var} ($E_2\ge 440$, $m''>4462\gg 40$), $\Cvar(E_2)\le\Cvar(440)=1.3531<1.36$, so $V<\frac{1.36}{E_2^{3/2}}\le\frac{1.36}{440^{3/2}}\eps^{3/2}$. Lemma~\ref{lem:g24} gives
+  \[
+    \frac{\lambda_{\max}(P_{U'}A_{U'}P_{U'})}{\dbar''}
+    \;<\; \left(\frac{0.125}{1020}+\frac{0.001}{1020}+\frac{0.246}{1020}+\frac{1.975}{1020}\right)\eps^{3/2}
+    = \frac{2.347}{1020}\eps^{3/2} \;<\; \frac{0.783}{340}\eps^{3/2} \;<\; \frac{1}{340}\eps^{3/2}.
+  \]
+  Since $E_2\ge 2\Csp(\eps)>\Csp(\eps)$, \texttt{F3} Zero-Increment on $G''$ returns $|R|>\frac{1}{10}\sqrt{\eps}\,m''>c_r(\eps)p^{E_2+1}n$.
+\end{itemize}
+Tur\'an balancing at $a=\frac{3\beta}{4(E_2+1)}$, $a'=\frac{2\beta}{3(E_2+1)}$ proves the sparse bound identically.
+\end{proof}
+
+%-----------------------------------------------------------------------------
+\subsection{Sharpness (Weighted \texorpdfstring{$P_4$}{P\_4}), Unbounded-Rank Barriers, and Orthogonality to Sun--Wang--Zeng}\label{subsec:posrank-barriers}
+
+\begin{remark}[Sharpness of Lemma~\ref{lem:g24}, spectral-rank boundaries, and exact non-overlap with~\cite{SWZ26}]\label{rem:posrank-boundary}
+\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=1.9em]
+  \item \emph{Sharpness of $c_1=\Theta(\eps^{3/2})$ via weighted $P_4$:} On the $4$-block weighted path $A_1 - A_2 - B_2 - B_1$ with masses $(\frac{c_1}{2},\frac{1-c_1}{2},\frac{1-c_1}{2},\frac{c_1}{2})$ ($A'=A_1\sqcup A_2$, $B'=B_2\sqcup B_1$, $\gamma=\frac{1}{2}$) and uniform edge weight $\frac{1}{2}$ along $(A_1,A_2)$, $(A_2,B_2)$, and $(B_2,B_1)$ (zero elsewhere), we have $A_{U'}|_{H''^\perp}\preceq 0$ identically ($\lambda_{\max}(A_{U'}|_{H''^\perp})=0$), while $d(A')=d(B')=\Theta(c_1 p'')$ and $\lambda_{\max}(P_{U'} A_{U'} P_{U'})/\dbar''=(1-O(c_1))c_1$. Thus the linear $c_1$-term in Lemma~\ref{lem:g24} is sharp up to a constant factor, showing that $c_1=\Theta(\eps^{3/2})$ (or $\Theta(\eps^{3/2}/\sqrt{L})$) is forced in Subcase~2. (Likewise, Theorem~\ref{thm:unilateral}(3a) cannot pair with Subcase~2 at $O(1/\eps)$, because its spectral cap $\kappa=O(\eps^2)$ combined with $V=O(E_2^{-3/2})$ forces $E_2=\Omega(\eps^{-4/3})$.)
+  \item \emph{Why bounded positive excess rank $r$ is the natural boundary:} Without bounding the excess positive rank~$r$, three explicit dense constructions obstruct all-graph positive-mode dichotomies: (i)~a $3$-block $\frac{1}{2}$-regular kernel $W_{\mathrm{neg}}(2\kappa)$ with $\lambda_{\max}(PWP)=\kappa p$ has negative density increment on every level-set cut of $v_1$ and global fractional excess $\eps_{\max}=\frac{6\kappa^2}{1+4\kappa-8\kappa^2}<6\kappa^2$, forcing $E_{\min}=\Omega(\kappa^{-2})$; (ii)~tiling $K=\frac{\theta}{4\kappa}$ disjoint repulsion pairs ($W_{\mathrm{trap\text{-}neg}}(K,2\kappa)$) creates multiplicity-$K$ eigenvalue $\kappa p$ with excision mass $\eta_{\mathrm{exc}}\ge\frac{1}{2}\theta(1-\frac{\tau}{\kappa p})$, colliding at $\theta=\Theta(\sqrt{\eps}),\kappa=\Theta(\eps^{3/2})$ with both $\eps^2$ and Lemma~\ref{lem:shifted-bw2}'s $-\eta_{\mathrm{exc}}^2$ density drop; and (iii)~unbounded $r(\tau)=\Theta(1/\tau)$ drives grid packing $L^{r(\tau)}$ into a tower. Crucially, $W_{\mathrm{neg}}(2\kappa)$ ($r=1$) and fixed-$K$ $W_{\mathrm{trap\text{-}neg}}(K,2\kappa)$ ($r=K$) are completely captured by Theorems~\ref{thm:lambda2} and~\ref{thm:posrank}.
+  \item \emph{Exact two-axis orthogonality to Sun--Wang--Zeng~\cite{SWZ26}:} In~\cite{SWZ26} (sharpening~\cite{NSS23}), Sun, Wang, and Zeng prove $\max(\omega(G),\alpha(G))\ge n^{(Cd)^{-d}}$ for graphs of VC-dimension at most~$d$, covering bounded \emph{total} adjacency rank, semialgebraic, and NIP graphs. Theorem~\ref{thm:posrank} is strictly orthogonal along two independent axes:
+  \begin{itemize}[leftmargin=1.4em]
+    \item \emph{Spectral and VC-dimension axis:} Capping only the \emph{positive} excess rank $\lambda_{r+1}(A)\le n^{1-\beta}$ permits unbounded negative rank (total adjacency rank $\Theta(n)$), unbounded VC-dimension $\Omega(\log n)$, $\max(\omega(G),\alpha(G))=O(\log n)$, and $\lambda_{\min}(A)=-\Theta(n)$---witnessed by $r$-community stochastic block models with Paley~\cite{Pal33} or CND blocks, noisy unbalanced multipartite graphs, and $G(n,W_{\mathrm{bg}}^*)$ mixed with CND Riesz kernels---all strictly outside~\cite{SWZ26}.
+    \item \emph{Dense linear-order positive-degree axis:} Even inside low-rank or bounded-VC classes, Erd\H{o}s--Hajnal guarantees only sublinear homogeneous sets $n^{c(d)}\ll n$ (potentially degree-$0$ independent sets), whereas Theorem~\ref{thm:posrank}(2A)--(2B) guarantees \emph{linear-order $\Theta(n)$ positive-degree} ($\delta(G[R])\ge 1$) nearly regular induced subgraphs $f^+(G,1+\eps)$.
+  \end{itemize}
+\end{enumerate}
+\end{remark}
+
+%=============================================================================
+\section{Standalone Lean~4 Formalization and Computational Certification}\label{sec:cert}
+%=============================================================================
+
+\subsection{Standalone Lean~4 Formalization Manifest and Honest Scope Boundary}\label{subsec:lean-manifest}
+
+All finite-graph results of Theorems~\ref{thm:unilateral}, \ref{thm:lambda2}, and~\ref{thm:posrank}---together with the exact algebraic rank-$3$ signature $(+,+,-)$ of $W_{\mathrm{bg}}^*$ (Proposition~\ref{prop:wbgstar})---are formalized end-to-end in a standalone Lean~4 (\texttt{v4.33.1})~\cite{dMU21} + Mathlib (\texttt{v4.33.1})~\cite{Mathlib20} library (\texttt{M1SpecAKS}, zero external local dependencies) totaling $18{,}568$ lines across $14$ files ($18{,}433$ library lines plus $135$ axiom-audit lines in \texttt{VerifyCore.lean} and \texttt{VerifyAxioms.lean}). Both \texttt{lake build --wfail} and the standalone audit file \texttt{M1SpecAKS/VerifyAxioms.lean} (compiled under \texttt{-D warningAsError=true}) exit with status~$0$, zero warnings, zero \texttt{sorry}, zero \texttt{admit}, and zero custom axioms: \texttt{\#print axioms} confirms that all $77$ audited headline theorems depend strictly on Lean's standard axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\paragraph{Honest non-overclaim boundary.}
+To maintain exact fidelity between the manuscript and the Lean~4 kernel, we state the verification boundary explicitly:
+\begin{itemize}[leftmargin=1.5em]
+  \item \emph{Unconditionally kernel-verified in Lean~4:} Every finite-graph theorem in Theorem~\ref{thm:unilateral}(1a, 1b, 2a, 2c, 3a, 3b), Theorem~\ref{thm:lambda2}(1, 2a, 2b), and Theorem~\ref{thm:posrank}(1, 2A, 2B)---including first-principles finite-powerset proofs of Hoeffding and multiplicative Chernoff concentration (Lemmas~\ref{lem:bern-cap} and~\ref{lem:bern-round}), the exact finite-$m$ Master Degree Variance for $m\ge 40, E\ge 50$, Perron alignment, paired-box cut-vector spectral bounds, and the algebraic rank-$3$ $(+,+,-)$ signature of both continuum $M_3$ and finite zero-diagonal $W_{\mathrm{bg}}^*$ ($|A_0|\ge 3$).
+  \item \emph{Analytic prose corollaries (not formalized in Lean~4):} The measure-theoretic continuum $L^2$-compactness CND Graphon Rigidity Corollary (Theorem~\ref{thm:unilateral}(2b)) and the random-graph $G(n,M)$ sub-Gaussian spectral norm concentration bound (Lemma~\ref{lem:xlog-net}(2), used in Theorem~\ref{thm:unilateral}(2b) and Proposition~\ref{prop:wbgstar}(1)) are proved analytically in prose in Sections~\ref{sec:thm1} and~\ref{sec:thm3} and independently verified computationally in Section~\ref{subsec:py-cert}.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Standalone Lean~4 + Mathlib (\texttt{v4.33.1}) formalization manifest for \texttt{M1SpecAKS} ($14$ files, $18{,}568$ lines total $= 18{,}433$ library plus $135$ audit; $77$ headline theorems verified in \texttt{VerifyAxioms.lean}, zero \texttt{sorry}, zero warnings, strictly \texttt{[propext, Classical.choice, Quot.sound]}).}
+\label{tab:lean-manifest}
+\scriptsize
+\renewcommand{\arraystretch}{0.86}
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Manuscript Result & Module (LOC) & Representative Verified \texttt{M1SpecAKS.*} Declarations \\
+\midrule
+Graph \& density bridges & \texttt{Defs.lean} ($353$) & \lean{degIn\_eq\_induce\_degree}, \lean{quadDensity\_eq\_combDensity}, \\
+ & & \lean{doubleEdgeCount\_eq\_two\_mul\_edgeCount} \\
+Lemma~\ref{lem:interlacing} (Interlacing) & \texttt{Interlacing.lean} ($100$) & \lean{lemma1\_1\_graph\_interlacing} \\
+Lemma~\ref{lem:shifted-bw2} (\texttt{Shifted B-W2}) & \texttt{ShiftedBW2.lean} ($532$) & \lean{lemma2\_1\_master\_family}, \lean{lemma2\_1\_unconditional\_closed\_form} \\
+Lemma~\ref{lem:di}(1), Tur\'an, Lem.~\ref{lem:xlog-net}(1) & \texttt{DensityIncrement.lean} ($473$) & \lean{lemma3\_1\_density\_increment}, \lean{turan\_indep\_set}, \lean{claim\_x\_div\_log\_3x} \\
+Lemmas~\ref{lem:bern-cap}--\ref{lem:bern-round} (Bridges) & \texttt{BernoulliBridges.lean} ($1{,}166$) & \lean{lemma3\_2\_bernoulli\_cap\_general}, \\
+ & & \lean{lemma3\_3\_bernoulli\_rounding\_general} \\
+KKT \& concave peeling core & \texttt{Peeling.lean} ($583$) & \lean{kkt\_optimality}, \lean{concave\_peeling\_descent} \\
+Lemma~\ref{lem:scale-transfer}, Prop.~\ref{prop:decoupled-peeling} & \texttt{ScaleTransfer.lean} ($884$) & \lean{lemma\_g3\_0\_scale\_transfer}, \lean{decoupled\_peeling\_halting}, \\
+ & & \lean{decoupled\_peeling\_shift\_removal}, \lean{core\_extract\_decoupled} \\
+\addlinespace[1.5pt]
+Theorem~\ref{thm:unilateral}(1)--(2) & \texttt{Theorem1Core.lean} ($2{,}069$) & \lean{theorem\_g3\_1\_dense\_nonasymptotic}, \lean{theorem\_g3\_1\_zero\_increment}, \\
+\quad (\texttt{G3-1}, \texttt{G3-3}, \texttt{G3-2}) & & \lean{theorem\_g3\_1\_sparse\_unconditional}, \lean{theorem\_g3\_1\_beta\_half}, \\
+ & & \lean{theorem\_g3\_3\_dense\_nonasymptotic}, \lean{theorem\_g3\_3\_sparse\_unconditional}, \\
+ & & \lean{theorem\_g3\_2\_dense\_nonasymptotic}, \lean{theorem\_g3\_2\_sparse\_unconditional} \\
+\addlinespace[1.5pt]
+Theorem~\ref{thm:unilateral}(3) & \texttt{Theorem1.lean} ($2{,}539$) & \lean{lemma\_p3\_2\_adaptive\_density\_increment}, \\
+\quad (\eqref{eq:AC}, \texttt{G3-4}, \texttt{G3-5}, \texttt{F3}) & & \lean{theorem\_g3\_4\_dense\_nonasymptotic}, \lean{theorem\_g3\_4\_sparse\_unconditional}, \\
+ & & \lean{theorem\_g3\_5\_zero\_increment\_core}, \lean{theorem\_g3\_5\_dense\_nonasymptotic}, \\
+ & & \lean{theorem\_g3\_5\_sparse\_unconditional}, \lean{C\_sp\_bounds}, \\
+ & & \lean{core\_extract\_f3\_from\_all\_scale\_cap} \\
+\addlinespace[1.5pt]
+Theorem~\ref{thm:lambda2} & \texttt{MasterVarianceLambda2.lean} & \lean{lemma2\_1\_deg\_lower\_floor}, \lean{lemma2\_2\_discrete\_master\_ineq}, \\
+\quad (Gate~1 \& $\lambda_2(A)$) & ($3{,}957$) & \lean{lemma2\_3\_tail\_bound}, \lean{prop2\_4\_master\_degree\_variance}, \\
+ & & \lean{C\_var\_cf\_strictAnti}, \lean{lemma2\_5\_perron\_alignment}, \\
+ & & \lean{theorem2\_2\_1\_dense\_upgraded}, \lean{theorem2\_2\_1\_sparse\_upgraded}, \\
+ & & \lean{theorem2\_2\_2\_dense\_f3\_baseline}, \lean{theorem2\_2\_2\_sparse\_f3\_baseline} \\
+\addlinespace[1.5pt]
+Theorem~\ref{thm:posrank} \& Prop.~\ref{prop:wbgstar} & \texttt{PosRankAndWbgStar.lean} & \lean{theorem3\_1\_g3\_1\_eigenvalueLe}, \lean{theorem3\_1\_g3\_2\_eigenvalueLe}, \\
+\quad (Pos.\ rank \& $W_{\mathrm{bg}}^*$) & ($5{,}766$) & \lean{theorem3\_1\_g3\_2\_high\_beta\_sharpening}, \lean{wbgStarMat\_quadForm\_rank3}, \\
+ & & \lean{wbgStar\_captured\_at\_r2}, \lean{wbgStarZeroDiag\_exact\_signature\_2pos\_1neg}, \\
+ & & \lean{lemma\_g2\_1\_spectral\_radius}, \lean{lemma\_g2\_2\_paired\_box\_rebalancing}, \\
+ & & \lean{lemma\_g2\_3\_single\_box\_di\_termination}, \lean{lemma\_g2\_4\_cut\_vector\_cap}, \\
+ & & \lean{theorem3\_2A\_dense\_synergy}, \lean{theorem3\_2A\_sparse\_synergy}, \\
+ & & \lean{theorem3\_2B\_dense\_standalone}, \lean{theorem3\_2B\_sparse\_standalone} \\
+\addlinespace[1.5pt]
+Root \& axiom audits & \texttt{M1SpecAKS.lean} ($11$), & $16$ core + $77$ full \texttt{\#print axioms} checks: strictly \\
+ & \texttt{VerifyCore.lean} ($33$), & \texttt{[propext, Classical.choice, Quot.sound]} \\
+ & \texttt{VerifyAxioms.lean} ($102$) & (\textbf{Total: $18{,}568$ LOC} across $14$ files; $0$ \texttt{sorry}, $0$ warnings) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%-----------------------------------------------------------------------------
+\subsection{Deterministic Python Certification Summary}\label{subsec:py-cert}
+
+The deterministic script \texttt{scripts/certify\_m1\_spec\_aks.py} (master seed \texttt{20261220}), producing the JSON artifact \texttt{data/m1\_spec\_cert\_results.json}, independently certifies every analytic inequality, finite-$0/1$ peeling run, variance checkpoint, and extremal witness across four suites with \textbf{$0$ total violations} (exact byte-for-byte SHA-256 reproducibility across repeated runs):
+\begin{itemize}[leftmargin=1.5em]
+  \item \emph{Suite~1 (CND falsification and Scale-Transfer Lemma~\ref{lem:scale-transfer}):} Verifies \eqref{eq:wstep-sharp} ($W_{\mathrm{step}}$ reaches $0.995375$ of the Lemma~\ref{lem:scale-transfer} upper bound at $\eps=0.001$), exact saturation $1.000000$ of adaptive caps by $W_{\mathrm{pow}}$, $10$ discretized $n=120$ CND families (max $\lmaxp=1.326\times 10^{-14}$), adversarial Powell optimization ($18.999997\le 19.0$), and $200$ random plus $6$ extreme hosts ($40$ finite $0/1$ graphs with $\lambda_+>0$, max $\kappa=2.102011$; overall max tightness $0.998737$).
+  \item \emph{Suite~2 (Theorem~\ref{thm:unilateral} constants, peeling, and witnesses):} Cancellation-free checks on $600$ grid points $\eps\in[10^{-12},1]$ for \texttt{G3-1} (min halting gap $0.061856$), \texttt{G3-2} ($\delta\in\{0.05,0.1,0.25,0.5,1.0\}$, min halting gap $0.238272$), \texttt{G3-3} (min gap $0.773208$, $24.819\times$ margin), \texttt{G3-4} ($\max(E\eps)=45.051012<46$), and \texttt{G3-5} ($\min\text{gap}/(\eps L)=0.390751>0.359$); $10$ multi-round decoupled peeling runs on $n=300$ CND hosts; dyadic halving diagnostic ($4.8695\times$ excess amplification vs.\ $1$-round decoupled halt); $5$ finite $0/1$ graphs ($n=774\text{--}800$, including Paley~\cite{Pal33} join $\mathrm{PaleyJoin}(313,461)$ yielding $|R|=103$, $R_{\mathrm{int}}=1.188406$) with independent Bernoulli rounding; and all $6$ extremal consistency checks of Remark~\ref{rem:sharpness}.
+  \item \emph{Suite~3 (Theorem~\ref{thm:lambda2} Gate~1 variance and $\lambda_2(A)$):} Checks $\delta_{\mathrm{low}}\equiv 0$ on $48$ pairs, discrete over-cancellation $\Delta_{\mathrm{disc}}\le 0$ on $2{,}497$ pairs ($\max\Delta_{\mathrm{disc}}=-7.007\times 10^{-10}$, analytic bound $0.301913>0.30$), raw~\eqref{eq:DMI} across $1{,}661$ Zone~1--2 tuples (including both $m=40, E=50, k=1$ endpoints), independent numerical quadrature of $\Cvar(E)$ across $120$ log-spaced $E\in[50,50{,}000]$ (strictly decreasing, Table~\ref{tab:cvar-checkpoints}), $25$ empirical eigenbasis Perron-alignment graphs (max ratio $0.66236$), and $604$ $\eps$-grid checks of Theorem~\ref{thm:lambda2}(2a) ($\max\kappa_{\mathrm{eff}}/\kappa_{\max}^{(5)}=0.692588<1$).
+  \item \emph{Suite~4 (Theorem~\ref{thm:posrank} bounded positive rank and $W_{\mathrm{bg}}^*$):} Verifies continuum ($5$ parameter tuples, polarization error $2.22\times 10^{-16}$) and finite zero-diagonal ($n\in\{160,240,360,480\}$, Table~\ref{tab:cert-highlights}) rank-$3$ $(+,+,-)$ spectra of $W_{\mathrm{bg}}^*$, weighted $P_4$ sharpness ($0.998008\to 1$ at $c_1=0.002$), $400$ random finite $0/1$ paired-box trials for Lemma~\ref{lem:g24} (max ratio $0.584847$), deterministic rebalancing recovery ($3.23\times\text{--}17.30\times$), and $400$ $\eps$-grid checks of Theorem~\ref{thm:posrank}(2A) (Subcase~1 max grid ratio $0.950824<1$, Subcase~2 max ratio $0.905552<1$) and Theorem~\ref{thm:posrank}(2B) (Subcase~1 $0.903346$, Subcase~2 $0.770618$).
+\end{itemize}
+
+Tables~\ref{tab:posrank-sparse} and~\ref{tab:cert-highlights} display key certified numerical checkpoints from \texttt{data/m1\_spec\_cert\_results.json}.
+
+\begin{table}[htbp]
+\centering
+\caption{Sparse exponent comparison across excess positive rank $r\in\{1,2,3,5,10\}$ at $\beta=\frac{1}{2}$ and $\eps=0.001$ (\texttt{data/m1\_spec\_cert\_results.json}, Suite~4; note \texttt{Improved AKS}~\cite{Cha26} gives $\frac{4\eps^2}{27}=1.4815\times 10^{-7}$).}
+\label{tab:posrank-sparse}
+\footnotesize
+\renewcommand{\arraystretch}{0.98}
+\setlength{\tabcolsep}{5.2pt}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$r$ & Thm~\ref{thm:posrank}(1b) & Thm~\ref{thm:posrank}(1a) & Thm~\ref{thm:posrank}(2B) & Thm~\ref{thm:posrank}(2A) & \texttt{F3} Grid & Gain of (2B) \\
+ & $\min(\frac{2\beta}{r+2},\frac{1}{2}-\frac{r\beta}{2(r+2)})$ & $\frac{\beta}{2(r+2)}$ & $r$-indep.\ $\frac{2\beta}{3(E_2+1)}$ & Synergy $\frac{2\beta}{3(\Esyn+1)}$ & $\frac{4\beta}{3(r+2)\Csp}$ & vs.\ \texttt{F3} Grid \\
+\midrule
+$1$ & $0.333333$ & $0.083333$ & $6.2148\times 10^{-7}$ & $3.3462\times 10^{-7}$ & $8.2864\times 10^{-7}$ & $0.75\times$ \\
+$2$ & $0.250000$ & $0.062500$ & $6.2148\times 10^{-7}$ & $3.3462\times 10^{-7}$ & $6.2148\times 10^{-7}$ & $1.00\times$ \\
+$3$ & $0.200000$ & $0.050000$ & $6.2148\times 10^{-7}$ & $3.3462\times 10^{-7}$ & $4.9718\times 10^{-7}$ & $1.25\times$ \\
+$5$ & $0.142857$ & $0.035714$ & $6.2148\times 10^{-7}$ & $3.3462\times 10^{-7}$ & $3.5513\times 10^{-7}$ & $1.75\times$ \\
+$10$ & $0.083333$ & $0.020833$ & $6.2148\times 10^{-7}$ & $3.3462\times 10^{-7}$ & $2.0716\times 10^{-7}$ & $3.00\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Selected quantitative certification checkpoints from \texttt{data/m1\_spec\_cert\_results.json} (Panel~A: \texttt{G3-2} $\delta$-sweep in Suite~2; Panel~B: finite zero-diagonal $W_{\mathrm{bg}}^*$ signature $(+,+,-)$ in Suite~4; $0$ total violations across all $4$ suites).}
+\label{tab:cert-highlights}
+\scriptsize
+\renewcommand{\arraystretch}{0.98}
+\setlength{\tabcolsep}{5.2pt}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+\multicolumn{7}{@{}l}{\textbf{Panel A: Theorem~\ref{thm:unilateral}(2) (\texttt{G3-2}) Non-Asymptotic Halting Margin Across $\delta\in[0.05,1.0]$}} \\
+$\delta$ & $E_0=1+\delta$ & $\gamma_0(\delta)$ & $\log_{10} m_0(\delta)$ & Min $d_{\mathrm{sh}}/\rho'$ LB & Max $B_0 e^{-z}$ & Min Halting Gap \\
+\midrule
+$0.05$ & $1.05$ & $2.2737\times 10^{-13}$ & $27.6987$ & $0.238899$ & $2.8520\times 10^{-15}$ & $0.238899$ \\
+$0.10$ & $1.10$ & $2.3842\times 10^{-7}$ & $15.4139$ & $0.238434$ & $1.7802\times 10^{-9}$ & $0.238434$ \\
+$0.25$ & $1.25$ & $9.7656\times 10^{-4}$ & $7.9284$ & $0.238276$ & $4.3107\times 10^{-6}$ & $0.238272$ \\
+$0.50$ & $1.50$ & $1.5625\times 10^{-2}$ & $5.3810$ & $0.247525$ & $5.1934\times 10^{-5}$ & $0.247473$ \\
+$1.00$ & $2.00$ & $6.2500\times 10^{-2}$ & $4.0859$ & $0.283055$ & $1.6244\times 10^{-4}$ & $0.282893$ \\
+\midrule
+\multicolumn{7}{@{}l}{\textbf{Panel B: Finite Zero-Diagonal $W_{\mathrm{bg}}^*$ Spectrum ($M=W_{\mathrm{bg}}^*-\diag(W_{\mathrm{bg}}^*)$), Confirming Sharp $r=2$ Capture}} \\
+$n$ & $(\eps,p,k)$ & $|A_0|$ & $\lambda_1(M)$ & $\lambda_2(M)>0$ & $\lambda_3(M)\le 0$ & $\lambda_{\min}(M)$ \\
+\midrule
+$160$ & $(1.00, 0.05, 6)$ & $3$ & $24.06005$ & $0.36295$ & $6.93\times 10^{-15}$ & $-22.42300$ \\
+$240$ & $(0.50, 0.08, 8)$ & $5$ & $41.19362$ & $1.29144$ & $5.37\times 10^{-14}$ & $-38.48505$ \\
+$360$ & $(0.25, 0.15, 10)$ & $11$ & $82.36154$ & $4.85849$ & $1.40\times 10^{-13}$ & $-77.22004$ \\
+$480$ & $(0.25, 0.05, 12)$ & $4$ & $59.28827$ & $1.40531$ & $2.62\times 10^{-13}$ & $-57.69358$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%=============================================================================
+\section{Open Problems}\label{sec:open}
+%=============================================================================
+
+The results of this paper sharpen four concrete open questions at the boundary of spectral and extremal combinatorics:
+
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.0em]
+  \item \emph{Lifting decoupled-budget scale transfer to $k$-uniform hypergraphs (\texttt{F2}~\cite{Cha26hyp}):}
+  In our companion hypergraph paper~\cite{Cha26hyp}, a uniform $(k-2)$-link centered spectral cap $\max_{e'}\lambda_{\max}(P_n A_{L(e')}P_n)\le\Lambda$ breaks $\eps^2$ to $\eps/\ln(k/\eps)$ via Maclaurin concavification and fixed-budget shifted peeling. Does an appropriate $k$-uniform tensor analogue of Lemma~\ref{lem:scale-transfer} and Proposition~\ref{prop:decoupled-peeling} collapse the hypergraph link-spectral dense exponent all the way to an $\eps$-independent constant $E_0(k)=O(k)$ (and sparse exponent $n^{\Omega_k(\beta)}$), and does a hypergraph Master Degree Variance remove the centered projector on link adjacency matrices?
+
+  \item \emph{Removing $p^\delta/\ln(1/\eps)$ on CND graphons toward full Conjecture~5.1 of~\cite{Cha26ub}:}
+  Theorem~\ref{thm:unilateral}(2b) proves $\Phi_{1+\eps}^+(W)\ge c_\delta\frac{\eps}{\ln(1/\eps)}p^{1+\delta}$ for every CND graphon $W$ of density~$p$, matching $W_{a(p)}$'s exact capacity $\Theta(\eps p)$ up to $p^\delta/\ln(1/\eps)$ (while Theorem~\ref{thm:unilateral}(3a) removes $\ln(1/\eps)$ at the cost of $p^{46/\eps}$). Can one simultaneously achieve $\delta=0$ and zero $\ln(1/\eps)$---proving $\Phi_{1+\eps}^+(W)\ge c\,\eps p$ for every CND graphon $W$---and more ambitiously, can one lift Linear Variational Rigidity $\Psi^+(p,\eps)=\Theta(\eps p)$ (Conjecture~5.1 of~\cite{Cha26ub}) from CND graphons to \emph{all} symmetric measurable graphons?
+
+  \item \emph{Breaking the $1/\eps$ dense exponent barrier for classical $\lambda_2(A)$ and bounded positive excess rank $\lambda_{r+1}(A)$:}
+  Theorem~\ref{thm:unilateral} achieves $\eps$-independent constant dense exponents $E_0=2$ and $E_0=1+\delta$ under $\lambda_{\max}(P_n A P_n)\le\Lambda$, whereas Theorem~\ref{thm:lambda2}(2) ($\lambda_2(A)\le\Lambda$) and Theorem~\ref{thm:posrank}(2) ($\lambda_{r+1}(A)\le\Lambda$) still require dense exponents $\Theta((\ln(e/\eps))^{1/3}/\eps)$ because Perron-alignment control (Proposition~\ref{prop:master-var} + Lemma~\ref{lem:perron-align}) couples $\kappa\sim\Var(d/\dbar)=O(E^{-3/2})$ to $\kappa_{\max}=\Theta(\eps^{3/2}/\sqrt{L})$, and Lemma~\ref{lem:g24}'s sharp weighted-$P_4$ barrier forces $c_1=\Theta(\eps^{3/2})$. Can one bypass global degree-variance regularization and achieve an $\eps$-independent dense exponent $f^+(G,1+\eps)\ge c(\eps)p^{O(1)}n$ under $\lambda_2(A)\le n^{1-\beta}$ (or $\lambda_{r+1}(A)\le n^{1-\beta}$)? Even removing the $(\ln(e/\eps))^{1/3}$ factor to pure $O(1/\eps)$ in Theorem~\ref{thm:lambda2}(2a) and Theorem~\ref{thm:posrank}(2A), or eliminating the $8^{-\Esyn}$ factor as $p\to 1$ in~\eqref{eq:thm3-syn-general}, would represent significant progress.
+
+  \item \emph{Unconstrained $f(G,1+\eps)\ge n^{1/2+c}$ at $\beta=\frac{1}{2}$ and quantitative Erd\H{o}s Problem~\#82:}
+  As audited in Remark~\ref{rem:sharpness}(4), the $1/2$ ceiling in Theorem~\ref{thm:unilateral}(2c)'s $f(G,1+\eps)\ge n^{\min(\beta,1/2)-\delta'}$ reflects the exact Tur\'an-vs-$f^+$ equilibrium between $n^{1/2}\cdot K_{n^{1/2}}$ ($\alpha=n^{1/2}$, $f^+=n$) and $K_{(1-p/2)n,(p/2)n}$ ($\alpha=\Theta(n)$, $f^+=\Theta(n^{1/2})$ at $p=n^{-1/2}$). Does every $n$-vertex graph with $\lambda_{\max}(P_n A P_n)\le n^{1/2}$ satisfy $f(G,1+\eps)\ge n^{1/2+c}$ for some absolute $c>0$ (or $c(\eps)>0$)? Separately, following the qualitative December~12, 2026 Lean~4 proof of $F(n)/\log n\to\infty$~\cite{HHKK26}, obtaining \emph{any} explicit quantitative lower bound on $F(n)$ or constant-spread $f_{\mathrm{add}}(n,1)$ (such as $(\log n)^{1+\delta}$ or $n^c$)---even under $\lambda_{\max}(P_n A P_n)\le 4\sqrt{n}$, where $G_{\mathrm{DM}}$~\cite{DM26} caps $F(G_{\mathrm{DM}})=O(\sqrt{n})$ and Bernoulli rounding stalls at additive spread $\Theta(\sqrt{d_{\min}\ln n})$---remains wide open.
+\end{enumerate}
+
+\section*{Acknowledgments}
+The author acknowledges the use of large language models in an AI-assisted proof-exploration, verification, and formalization workflow; all finite-graph theorems (Theorems~\ref{thm:unilateral}(1, 2a, 2c, 3), \ref{thm:lambda2}, and~\ref{thm:posrank}) together with the algebraic rank-$3$ signature of $W_{\mathrm{bg}}^*$ (Proposition~\ref{prop:wbgstar}) are independently machine-checked end-to-end in standalone Lean~4 + Mathlib ($14$ files, $18{,}568$ lines, $77$ audited headline theorems, zero \texttt{sorry}, standard axioms only), and all analytic constants, quadrature tables, and extremal witnesses are independently verified by standalone deterministic Python certification scripts.
+
+{\small
+\let\oldthebibliography\thebibliography
+\renewcommand\thebibliography[1]{\oldthebibliography{#1}\setlength{\itemsep}{1.5pt plus 0.5pt}\setlength{\parskip}{0pt}}
+\bibliographystyle{abbrv}
+\bibliography{refs}
+}
+
+\end{document}
